@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-12-01 19:08:42",
+  "validation_seconds": 331.9,
+  "all_validation_checks_passed": true,
+  "validation_checks": {
+    "total_clean_events_non_bot": 108084093,
+    "clean_users_non_bot": 5315458,
+    "clean_sessions_non_bot": 18656561,
+    "bad_ts": 0,
+    "bad_event_type": 0,
+    "bad_ids": 0,
+    "bad_price": 0,
+    "null_imputed_cols": 0,
+    "non_monotonic_ts": 0,
+    "broken_event_pos": 0,
+    "invalid_inter_event_gap": 0,
+    "remaining_exact_duplicates": 0,
+    "customer_overlap_train_val": 0,
+    "customer_overlap_train_test": 0,
+    "customer_overlap_val_test": 0
+  },
+  "cleaning_summary": {
+    "cleaning_seconds": 368.5,
+    "peak_process_rss_mb": 2054.07,
+    "shard_stats": {
+      "raw_row_count": 109950743,
+      "num_shards": 16,
+      "shard_seconds": 155.84
+    },
+    "totals": {
+      "n_raw": 109950743,
+      "bad_ts": 0,
+      "bad_evt": 0,
+      "bad_prod": 0,
+      "bad_cat": 0,
+      "bad_user": 0,
+      "bad_price": 0,
+      "zero_price_raw": 256761,
+      "null_session_raw": 12,
+      "null_cat_code_raw": 35413780,
+      "null_brand_raw": 15331243,
+      "n_after_dedup": 109820004,
+      "duplicates_removed": 130739,
+      "unique_users": 5316649,
+      "bot_users": 1191,
+      "bot_events": 1735911
+    }
+  },
+  "session_reconstruction_summary": {
+    "reconstruction_seconds": 525.9,
+    "peak_process_rss_mb": 2200.79,
+    "raw_uuid_diagnostics": {
+      "total_raw_uuids_non_bot": 22753081,
+      "uuids_split_by_30m_inactivity": 401299,
+      "max_raw_uuid_span_sec": 5248873.0
+    },
+    "splits": {
+      "excluded_returning_user": {
+        "n_sessions": 7233926,
+        "n_purchase_sessions": 506382,
+        "n_len_ge_5": 2784003,
+        "n_len_ge_5_purch": 212532,
+        "max_duration_sec": 32964.0
+      },
+      "val": {
+        "n_sessions": 612801,
+        "n_purchase_sessions": 34641,
+        "n_len_ge_5": 155582,
+        "n_len_ge_5_purch": 12061,
+        "max_duration_sec": 34527.0
+      },
+      "test_outage": {
+        "n_sessions": 473999,
+        "n_purchase_sessions": 7642,
+        "n_len_ge_5": 215323,
+        "n_len_ge_5_purch": 3247,
+        "max_duration_sec": 22765.0
+      },
+      "excluded_bot": {
+        "n_sessions": 99493,
+        "n_purchase_sessions": 7767,
+        "n_len_ge_5": 60424,
+        "n_len_ge_5_purch": 3573,
+        "max_duration_sec": 37743.0
+      },
+      "train": {
+        "n_sessions": 6076240,
+        "n_purchase_sessions": 458936,
+        "n_len_ge_5": 1940485,
+        "n_len_ge_5_purch": 164255,
+        "max_duration_sec": 27375.0
+      },
+      "test_clean": {
+        "n_sessions": 4259361,
+        "n_purchase_sessions": 275101,
+        "n_len_ge_5": 1201052,
+        "n_len_ge_5_purch": 117151,
+        "max_duration_sec": 43744.0
+      },
+      "excluded_boundary_span": {
+        "n_sessions": 234,
+        "n_purchase_sessions": 19,
+        "n_len_ge_5": 195,
+        "n_len_ge_5_purch": 13,
+        "max_duration_sec": 10044.0
+      }
+    }
+  },
+  "split_summary": [
+    {
+      "split_name": "excluded_bot",
+      "n_sessions": 99493,
+      "n_users": 1191,
+      "min_start": "2019-10-01 00:06:16",
+      "max_end": "2019-11-30 23:59:58",
+      "purchase_sessions": 7767,
+      "purchase_rate_pct": 7.8066,
+      "len_ge_5_sessions": 60424,
+      "len_ge_5_purchase_sessions": 3573,
+      "len_ge_5_purchase_rate_pct": 5.9132,
+      "mean_len": 17.4476,
+      "median_len": 8.0,
+      "max_len": 4128,
+      "mean_duration_sec": 1071.4,
+      "max_duration_sec": 37743.0
+    },
+    {
+      "split_name": "excluded_boundary_span",
+      "n_sessions": 234,
+      "n_users": 234,
+      "min_start": "2019-10-24 22:19:20",
+      "max_end": "2019-11-01 00:46:16",
+      "purchase_sessions": 19,
+      "purchase_rate_pct": 8.1197,
+      "len_ge_5_sessions": 195,
+      "len_ge_5_purchase_sessions": 13,
+      "len_ge_5_purchase_rate_pct": 6.6667,
+      "mean_len": 18.8376,
+      "median_len": 13.0,
+      "max_len": 153,
+      "mean_duration_sec": 1423.82,
+      "max_duration_sec": 10044.0
+    },
+    {
+      "split_name": "excluded_returning_user",
+      "n_sessions": 7233926,
+      "n_users": 1522395,
+      "min_start": "2019-10-25 00:00:04",
+      "max_end": "2019-11-30 23:59:59",
+      "purchase_sessions": 506382,
+      "purchase_rate_pct": 7.0001,
+      "len_ge_5_sessions": 2784003,
+      "len_ge_5_purchase_sessions": 212532,
+      "len_ge_5_purchase_rate_pct": 7.634,
+      "mean_len": 6.567,
+      "median_len": 3.0,
+      "max_len": 505,
+      "mean_duration_sec": 436.01,
+      "max_duration_sec": 32964.0
+    },
+    {
+      "split_name": "test_clean",
+      "n_sessions": 4259361,
+      "n_users": 2190184,
+      "min_start": "2019-11-01 00:00:01",
+      "max_end": "2019-11-30 23:59:59",
+      "purchase_sessions": 275101,
+      "purchase_rate_pct": 6.4587,
+      "len_ge_5_sessions": 1201052,
+      "len_ge_5_purchase_sessions": 117151,
+      "len_ge_5_purchase_rate_pct": 9.754,
+      "mean_len": 4.9904,
+      "median_len": 2.0,
+      "max_len": 679,
+      "mean_duration_sec": 343.66,
+      "max_duration_sec": 43744.0
+    },
+    {
+      "split_name": "test_outage",
+      "n_sessions": 473999,
+      "n_users": 304102,
+      "min_start": "2019-11-13 16:50:04",
+      "max_end": "2019-11-16 12:18:05",
+      "purchase_sessions": 7642,
+      "purchase_rate_pct": 1.6122,
+      "len_ge_5_sessions": 215323,
+      "len_ge_5_purchase_sessions": 3247,
+      "len_ge_5_purchase_rate_pct": 1.508,
+      "mean_len": 7.9897,
+      "median_len": 4.0,
+      "max_len": 451,
+      "mean_duration_sec": 613.71,
+      "max_duration_sec": 22765.0
+    },
+    {
+      "split_name": "train",
+      "n_sessions": 6076240,
+      "n_users": 2558722,
+      "min_start": "2019-10-01 00:00:00",
+      "max_end": "2019-10-24 23:59:57",
+      "purchase_sessions": 458936,
+      "purchase_rate_pct": 7.553,
+      "len_ge_5_sessions": 1940485,
+      "len_ge_5_purchase_sessions": 164255,
+      "len_ge_5_purchase_rate_pct": 8.4646,
+      "mean_len": 5.4,
+      "median_len": 3.0,
+      "max_len": 465,
+      "mean_duration_sec": 348.07,
+      "max_duration_sec": 27375.0
+    },
+    {
+      "split_name": "val",
+      "n_sessions": 612801,
+      "n_users": 462418,
+      "min_start": "2019-10-25 00:00:05",
+      "max_end": "2019-10-31 23:59:59",
+      "purchase_sessions": 34641,
+      "purchase_rate_pct": 5.6529,
+      "len_ge_5_sessions": 155582,
+      "len_ge_5_purchase_sessions": 12061,
+      "len_ge_5_purchase_rate_pct": 7.7522,
+      "mean_len": 4.4381,
+      "median_len": 2.0,
+      "max_len": 589,
+      "mean_duration_sec": 287.74,
+      "max_duration_sec": 34527.0
+    }
+  ]
+}

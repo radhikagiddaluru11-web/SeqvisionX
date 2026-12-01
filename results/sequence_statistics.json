@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-12-01 19:55:16",
+  "all_sequence_checks_passed": true,
+  "leakage_checks": {
+    "purchase_events_in_inputs": 0,
+    "post_purchase_ts_events": 0,
+    "customer_overlap_train_val": 0,
+    "customer_overlap_train_test": 0,
+    "customer_overlap_val_test": 0
+  },
+  "prefix_checks": {
+    "test_clean": {
+      "rows": 320000,
+      "bad_sequence_lengths": 0,
+      "non_pre_purchase_tokens": 0,
+      "invalid_positive_horizon": 0
+    },
+    "test_outage": {
+      "rows": 80000,
+      "bad_sequence_lengths": 0,
+      "non_pre_purchase_tokens": 0,
+      "invalid_positive_horizon": 0
+    },
+    "train": {
+      "rows": 480000,
+      "bad_sequence_lengths": 0,
+      "non_pre_purchase_tokens": 0,
+      "invalid_positive_horizon": 0
+    },
+    "val": {
+      "rows": 160000,
+      "bad_sequence_lengths": 0,
+      "non_pre_purchase_tokens": 0,
+      "invalid_positive_horizon": 0
+    }
+  },
+  "build_stats": {
+    "build_seconds": 17.75,
+    "process_rss_mb": 27.74,
+    "pre_purchase_events_materialized": 3109633,
+    "sampled_sessions": {
+      "sampled_sessions_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\datasets\\processed\\sequences\\sampled_sessions.parquet",
+      "split_stats": {
+        "train": {
+          "eligible_population": 1796297,
+          "eligible_pos": 164255,
+          "eligible_pos_rate_pct": 9.1441,
+          "sampled_sessions": 120000,
+          "sampled_pos": 10973,
+          "sampled_pos_rate_pct": 9.1442
+        },
+        "val": {
+          "eligible_population": 129891,
+          "eligible_pos": 12061,
+          "eligible_pos_rate_pct": 9.2855,
+          "sampled_sessions": 40000,
+          "sampled_pos": 3714,
+          "sampled_pos_rate_pct": 9.285
+        },
+        "test_clean": {
+          "eligible_population": 1114888,
+          "eligible_pos": 117151,
+          "eligible_pos_rate_pct": 10.5079,
+          "sampled_sessions": 80000,
+          "sampled_pos": 8406,
+          "sampled_pos_rate_pct": 10.5075
+        },
+        "test_outage": {
+          "eligible_population": 206926,
+          "eligible_pos": 3247,
+          "eligible_pos_rate_pct": 1.5692,
+          "sampled_sessions": 20000,
+          "sampled_pos": 314,
+          "sampled_pos_rate_pct": 1.57
+        }
+      }
+    },
+    "vocabularies": {
+      "vocab_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\checkpoints\\vocab\\sequence_vocabs.json",
+      "vocab_sizes": {
+        "event_type": 3,
+        "category_l1": 15,
+        "category_l2": 59,
+        "brand": 302
+      }
+    }
+  },
+  "prefix_stats": {
+    "prefix_generation_seconds": 47.47,
+    "process_rss_mb": 1899.02,
+    "total_prefixes": 1040000,
+    "by_split": {
+      "test_clean": {
+        "prefix_rows": 320000,
+        "positive_rows": 33624,
+        "positive_rate_pct": 10.5075,
+        "skipped_outside_24h_horizon": 0,
+        "by_ratio": {
+          "0.2": {
+            "count": 80000,
+            "mean_prefix_len": 2.06,
+            "pos_rate_pct": 10.5075
+          },
+          "0.4": {
+            "count": 80000,
+            "mean_prefix_len": 4.4,
+            "pos_rate_pct": 10.5075
+          },
+          "0.6": {
+            "count": 80000,
+            "mean_prefix_len": 6.77,
+            "pos_rate_pct": 10.5075
+          },
+          "0.8": {
+            "count": 80000,
+            "mean_prefix_len": 9.11,
+            "pos_rate_pct": 10.5075
+          }
+        }
+      },
+      "test_outage": {
+        "prefix_rows": 80000,
+        "positive_rows": 1256,
+        "positive_rate_pct": 1.57,
+        "skipped_outside_24h_horizon": 0,
+        "by_ratio": {
+          "0.2": {
+            "count": 20000,
+            "mean_prefix_len": 2.63,
+            "pos_rate_pct": 1.57
+          },
+          "0.4": {
+            "count": 20000,
+            "mean_prefix_len": 5.57,
+            "pos_rate_pct": 1.57
+          },
+          "0.6": {
+            "count": 20000,
+            "mean_prefix_len": 8.54,
+            "pos_rate_pct": 1.57
+          },
+          "0.8": {
+            "count": 20000,
+            "mean_prefix_len": 11.48,
+            "pos_rate_pct": 1.57
+          }
+        }
+      },
+      "train": {
+        "prefix_rows": 480000,
+        "positive_rows": 43892,
+        "positive_rate_pct": 9.1442,
+        "skipped_outside_24h_horizon": 0,
+        "by_ratio": {
+          "0.2": {
+            "count": 120000,
+            "mean_prefix_len": 2.03,
+            "pos_rate_pct": 9.1442
+          },
+          "0.4": {
+            "count": 120000,
+            "mean_prefix_len": 4.35,
+            "pos_rate_pct": 9.1442
+          },
+          "0.6": {
+            "count": 120000,
+            "mean_prefix_len": 6.7,
+            "pos_rate_pct": 9.1442
+          },
+          "0.8": {
+            "count": 120000,
+            "mean_prefix_len": 9.02,
+            "pos_rate_pct": 9.1442
+          }
+        }
+      },
+      "val": {
+        "prefix_rows": 160000,
+        "positive_rows": 14856,
+        "positive_rate_pct": 9.285,
+        "skipped_outside_24h_horizon": 0,
+        "by_ratio": {
+          "0.2": {
+            "count": 40000,
+            "mean_prefix_len": 1.94,
+            "pos_rate_pct": 9.285
+          },
+          "0.4": {
+            "count": 40000,
+            "mean_prefix_len": 4.17,
+            "pos_rate_pct": 9.285
+          },
+          "0.6": {
+            "count": 40000,
+            "mean_prefix_len": 6.42,
+            "pos_rate_pct": 9.285
+          },
+          "0.8": {
+            "count": 40000,
+            "mean_prefix_len": 8.65,
+            "pos_rate_pct": 9.285
+          }
+        }
+      }
+    }
+  },
+  "sample_inspection_sequences": [
+    {
+      "split": "test_clean",
+      "session_id": "353600697_6",
+      "target": 1,
+      "completion_ratio": 0.2,
+      "pre_purchase_len": 32,
+      "prefix_len": 6,
+      "time_to_purchase_sec": 2959.0,
+      "observed_event_tokens": [
+        "view",
+        "view",
+        "view",
+        "view",
+        "view",
+        "view"
+      ],
+      "observed_prices": [
+        89.84,
+        86.23,
+        79.02,
+        95.24,
+        104.25,
+        89.84
+      ],
+      "observed_inter_event_sec": [
+        0.0,
+        77.0,
+        34.0,
+        35.0,
+        62.0,
+        43.0
+      ]
+    },
+    {
+      "split": "test_clean",
+      "session_id": "149382035_1",
+      "target": 0,
+      "completion_ratio": 0.2,
+      "pre_purchase_len": 6,
+      "prefix_len": 1,
+      "time_to_purchase_sec": -1.0,
+      "observed_event_tokens": [
+        "view"
+      ],
+      "observed_prices": [
+        32.69
+      ],
+      "observed_inter_event_sec": [
+        0.0
+      ]
+    },
+    {
+      "split": "train",
+      "session_id": "450275087_3",
+      "target": 1,
+      "completion_ratio": 0.2,
+      "pre_purchase_len": 19,
+      "prefix_len": 3,
+      "time_to_purchase_sec": 539.0,
+      "observed_event_tokens": [
+        "view",
+        "view",
+        "cart"
+      ],
+      "observed_prices": [
+        132.05,
+        132.05,
+        132.05
+      ],
+      "observed_inter_event_sec": [
+        0.0,
+        48.0,
+        28.0
+      ]
+    },
+    {
+      "split": "train",
+      "session_id": "244951053_4",
+      "target": 0,
+      "completion_ratio": 0.2,
+      "pre_purchase_len": 7,
+      "prefix_len": 1,
+      "time_to_purchase_sec": -1.0,
+      "observed_event_tokens": [
+        "view"
+      ],
+      "observed_prices": [
+        282.84
+      ],
+      "observed_inter_event_sec": [
+        0.0
+      ]
+    }
+  ]
+}

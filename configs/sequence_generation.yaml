@@ -1,0 +1,32 @@
+random_seed: 42
+processed_dir: C:/Users/radhi/final year project/SeqVisionX/datasets/processed
+sequences_dir: C:/Users/radhi/final year project/SeqVisionX/datasets/processed/sequences
+artifacts_dir: C:/Users/radhi/final year project/SeqVisionX/checkpoints/vocab
+
+min_pre_purchase_len: 5
+max_seq_len: 50
+prefix_ratios:
+  - 0.2
+  - 0.4
+  - 0.6
+  - 0.8
+prediction_horizon_seconds: 86400
+
+# Right-censoring safe end bounds (24h before split end so negative labels have full 24h verification)
+split_censor_bounds:
+  train_max_end: "2019-10-23 23:59:59"
+  val_max_end: "2019-10-30 23:59:59"
+  test_clean_max_end: "2019-11-29 23:59:59"
+  test_outage_max_end: "2019-11-16 23:59:59"
+
+# Deterministic stratified session sampling per split (preserves natural class imbalance)
+session_sample_caps:
+  train: 120000
+  val: 40000
+  test_clean: 80000
+  test_outage: 20000
+
+vocab:
+  top_cat_l1_k: 30
+  top_cat_l2_k: 120
+  top_brand_k: 300

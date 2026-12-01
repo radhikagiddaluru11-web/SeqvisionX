@@ -1,0 +1,2508 @@
+{
+  "generated_at": "2026-12-01 21:21:14",
+  "runtime_seconds": 33.73,
+  "process_rss_mb": 648.21,
+  "consistency_metrics": {
+    "spearman_lgb_vs_xgb_global_shap": 0.9159,
+    "spearman_lgb_vs_seqdt_global_shap": 0.7271,
+    "spearman_lgb_20pct_vs_80pct": 0.9462,
+    "mean_easp_attention_vs_perturbation_spearman": 0.282
+  },
+  "global_shap_lightgbm_top20": [
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.1816,
+      "mean_signed_shap": 0.00034
+    },
+    {
+      "feature": "std_nonzero_price",
+      "mean_abs_shap": 0.16794,
+      "mean_signed_shap": 0.00427
+    },
+    {
+      "feature": "category_entropy",
+      "mean_abs_shap": 0.11003,
+      "mean_signed_shap": 0.00426
+    },
+    {
+      "feature": "missing_brand_ratio",
+      "mean_abs_shap": 0.07352,
+      "mean_signed_shap": 0.01048
+    },
+    {
+      "feature": "last_prod_repeat_count",
+      "mean_abs_shap": 0.06743,
+      "mean_signed_shap": 0.01055
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.05971,
+      "mean_signed_shap": 0.0069
+    },
+    {
+      "feature": "max_product_repeat_count",
+      "mean_abs_shap": 0.05432,
+      "mean_signed_shap": 0.00819
+    },
+    {
+      "feature": "last_price_vs_mean_ratio",
+      "mean_abs_shap": 0.05339,
+      "mean_signed_shap": -0.0002
+    },
+    {
+      "feature": "missing_cat_ratio",
+      "mean_abs_shap": 0.05142,
+      "mean_signed_shap": -0.00448
+    },
+    {
+      "feature": "n_carts",
+      "mean_abs_shap": 0.0469,
+      "mean_signed_shap": 0.01438
+    },
+    {
+      "feature": "prefix_duration_sec",
+      "mean_abs_shap": 0.04465,
+      "mean_signed_shap": 0.00853
+    },
+    {
+      "feature": "cart_decay_300s",
+      "mean_abs_shap": 0.04266,
+      "mean_signed_shap": 0.01216
+    },
+    {
+      "feature": "first_inter_event_sec",
+      "mean_abs_shap": 0.03952,
+      "mean_signed_shap": -0.01252
+    },
+    {
+      "feature": "n_unique_brands",
+      "mean_abs_shap": 0.03948,
+      "mean_signed_shap": 0.00195
+    },
+    {
+      "feature": "mean_nonzero_price",
+      "mean_abs_shap": 0.03889,
+      "mean_signed_shap": 0.00157
+    },
+    {
+      "feature": "cart_decay_1800s",
+      "mean_abs_shap": 0.0333,
+      "mean_signed_shap": 0.01056
+    },
+    {
+      "feature": "late_prod_revisit_ratio",
+      "mean_abs_shap": 0.03248,
+      "mean_signed_shap": 0.00386
+    },
+    {
+      "feature": "has_cart_flag",
+      "mean_abs_shap": 0.03081,
+      "mean_signed_shap": 0.00963
+    },
+    {
+      "feature": "max_nonzero_price",
+      "mean_abs_shap": 0.03069,
+      "mean_signed_shap": -0.01352
+    },
+    {
+      "feature": "product_exploration_diversity",
+      "mean_abs_shap": 0.0303,
+      "mean_signed_shap": -0.00165
+    }
+  ],
+  "global_shap_xgboost_top20": [
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.17567,
+      "mean_signed_shap": -0.02117
+    },
+    {
+      "feature": "std_nonzero_price",
+      "mean_abs_shap": 0.14902,
+      "mean_signed_shap": -0.01171
+    },
+    {
+      "feature": "category_entropy",
+      "mean_abs_shap": 0.10595,
+      "mean_signed_shap": -0.01447
+    },
+    {
+      "feature": "cart_decay_300s",
+      "mean_abs_shap": 0.09229,
+      "mean_signed_shap": -0.00283
+    },
+    {
+      "feature": "last_prod_repeat_count",
+      "mean_abs_shap": 0.07029,
+      "mean_signed_shap": -0.00435
+    },
+    {
+      "feature": "missing_brand_ratio",
+      "mean_abs_shap": 0.06995,
+      "mean_signed_shap": 0.00036
+    },
+    {
+      "feature": "cart_decay_60s",
+      "mean_abs_shap": 0.06682,
+      "mean_signed_shap": -0.00146
+    },
+    {
+      "feature": "max_product_repeat_count",
+      "mean_abs_shap": 0.06334,
+      "mean_signed_shap": -0.00703
+    },
+    {
+      "feature": "last_price_vs_mean_ratio",
+      "mean_abs_shap": 0.0574,
+      "mean_signed_shap": -0.01378
+    },
+    {
+      "feature": "missing_cat_ratio",
+      "mean_abs_shap": 0.05355,
+      "mean_signed_shap": -0.01378
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.05039,
+      "mean_signed_shap": -0.00711
+    },
+    {
+      "feature": "first_inter_event_sec",
+      "mean_abs_shap": 0.04733,
+      "mean_signed_shap": -0.02488
+    },
+    {
+      "feature": "n_unique_brands",
+      "mean_abs_shap": 0.04477,
+      "mean_signed_shap": -0.00347
+    },
+    {
+      "feature": "prefix_duration_sec",
+      "mean_abs_shap": 0.04128,
+      "mean_signed_shap": -0.00054
+    },
+    {
+      "feature": "mean_nonzero_price",
+      "mean_abs_shap": 0.04016,
+      "mean_signed_shap": -0.00047
+    },
+    {
+      "feature": "late_prod_revisit_ratio",
+      "mean_abs_shap": 0.03998,
+      "mean_signed_shap": -0.00517
+    },
+    {
+      "feature": "same_prod_v_to_v",
+      "mean_abs_shap": 0.0392,
+      "mean_signed_shap": 0.00064
+    },
+    {
+      "feature": "max_nonzero_price",
+      "mean_abs_shap": 0.03754,
+      "mean_signed_shap": -0.02037
+    },
+    {
+      "feature": "product_exploration_diversity",
+      "mean_abs_shap": 0.0349,
+      "mean_signed_shap": 0.00052
+    },
+    {
+      "feature": "cart_to_view_ratio",
+      "mean_abs_shap": 0.03361,
+      "mean_signed_shap": -0.00519
+    }
+  ],
+  "global_shap_seqdt_top20": [
+    {
+      "feature": "cart_share",
+      "mean_abs_shap": 0.05952,
+      "mean_signed_shap": -0.00689
+    },
+    {
+      "feature": "std_nonzero_price",
+      "mean_abs_shap": 0.04842,
+      "mean_signed_shap": -0.00321
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.04117,
+      "mean_signed_shap": -0.0041
+    },
+    {
+      "feature": "category_entropy",
+      "mean_abs_shap": 0.02828,
+      "mean_signed_shap": -0.00178
+    },
+    {
+      "feature": "last_prod_repeat_count",
+      "mean_abs_shap": 0.02129,
+      "mean_signed_shap": 0.00124
+    },
+    {
+      "feature": "missing_brand_ratio",
+      "mean_abs_shap": 0.01514,
+      "mean_signed_shap": -0.00105
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.01343,
+      "mean_signed_shap": -0.0005
+    },
+    {
+      "feature": "missing_cat_ratio",
+      "mean_abs_shap": 0.01037,
+      "mean_signed_shap": 0.00085
+    },
+    {
+      "feature": "max_nonzero_price",
+      "mean_abs_shap": 0.00942,
+      "mean_signed_shap": -0.00404
+    },
+    {
+      "feature": "min_nonzero_price",
+      "mean_abs_shap": 0.00739,
+      "mean_signed_shap": -0.00126
+    },
+    {
+      "feature": "time_since_last_cart_sec",
+      "mean_abs_shap": 0.00673,
+      "mean_signed_shap": -0.00017
+    },
+    {
+      "feature": "prefix_duration_sec",
+      "mean_abs_shap": 0.00506,
+      "mean_signed_shap": -0.00199
+    },
+    {
+      "feature": "first_inter_event_sec",
+      "mean_abs_shap": 0.00415,
+      "mean_signed_shap": -0.00221
+    },
+    {
+      "feature": "last_price_vs_mean_ratio",
+      "mean_abs_shap": 0.00396,
+      "mean_signed_shap": -0.00073
+    },
+    {
+      "feature": "late_prod_revisit_ratio",
+      "mean_abs_shap": 0.00388,
+      "mean_signed_shap": -0.00168
+    },
+    {
+      "feature": "median_inter_event_sec",
+      "mean_abs_shap": 0.00322,
+      "mean_signed_shap": 0.00011
+    },
+    {
+      "feature": "last2_cart_count",
+      "mean_abs_shap": 0.00314,
+      "mean_signed_shap": -0.0025
+    },
+    {
+      "feature": "n_unique_brands",
+      "mean_abs_shap": 0.00286,
+      "mean_signed_shap": -0.00014
+    },
+    {
+      "feature": "max_product_repeat_count",
+      "mean_abs_shap": 0.0028,
+      "mean_signed_shap": -0.00048
+    },
+    {
+      "feature": "last_price",
+      "mean_abs_shap": 0.00258,
+      "mean_signed_shap": -0.00075
+    }
+  ],
+  "permutation_importance_lightgbm_top15": [
+    {
+      "feature": "hour_sin",
+      "mean_pr_auc_drop": 0.013976,
+      "std_pr_auc_drop": 0.001314
+    },
+    {
+      "feature": "missing_cat_ratio",
+      "mean_pr_auc_drop": 0.006053,
+      "std_pr_auc_drop": 0.000461
+    },
+    {
+      "feature": "max_product_repeat_count",
+      "mean_pr_auc_drop": 0.005689,
+      "std_pr_auc_drop": 0.000514
+    },
+    {
+      "feature": "std_nonzero_price",
+      "mean_pr_auc_drop": 0.004941,
+      "std_pr_auc_drop": 0.000753
+    },
+    {
+      "feature": "category_entropy",
+      "mean_pr_auc_drop": 0.003858,
+      "std_pr_auc_drop": 0.001919
+    },
+    {
+      "feature": "first_inter_event_sec",
+      "mean_pr_auc_drop": 0.003528,
+      "std_pr_auc_drop": 0.000926
+    },
+    {
+      "feature": "missing_brand_ratio",
+      "mean_pr_auc_drop": 0.003214,
+      "std_pr_auc_drop": 0.001194
+    },
+    {
+      "feature": "hour_cos",
+      "mean_pr_auc_drop": 0.00316,
+      "std_pr_auc_drop": 0.000777
+    },
+    {
+      "feature": "last_prod_repeat_count",
+      "mean_pr_auc_drop": 0.002732,
+      "std_pr_auc_drop": 0.000472
+    },
+    {
+      "feature": "cart_to_view_ratio",
+      "mean_pr_auc_drop": 0.002673,
+      "std_pr_auc_drop": 0.000635
+    },
+    {
+      "feature": "cart_decay_1800s",
+      "mean_pr_auc_drop": 0.002438,
+      "std_pr_auc_drop": 0.001726
+    },
+    {
+      "feature": "cart_decay_300s",
+      "mean_pr_auc_drop": 0.002061,
+      "std_pr_auc_drop": 0.001581
+    },
+    {
+      "feature": "min_nonzero_price",
+      "mean_pr_auc_drop": 0.002022,
+      "std_pr_auc_drop": 0.000779
+    },
+    {
+      "feature": "late_prod_revisit_ratio",
+      "mean_pr_auc_drop": 0.001834,
+      "std_pr_auc_drop": 0.000207
+    },
+    {
+      "feature": "n_unique_brands",
+      "mean_pr_auc_drop": 0.001581,
+      "std_pr_auc_drop": 0.000411
+    }
+  ],
+  "easp_gate_by_completion": {
+    "20%": {
+      "sequence_gate_weight": 0.5239,
+      "tabular_gate_weight": 0.4761,
+      "mean_tree_routing_entropy": 0.0675
+    },
+    "40%": {
+      "sequence_gate_weight": 0.5017,
+      "tabular_gate_weight": 0.4983,
+      "mean_tree_routing_entropy": 0.0602
+    },
+    "60%": {
+      "sequence_gate_weight": 0.4937,
+      "tabular_gate_weight": 0.5063,
+      "mean_tree_routing_entropy": 0.0582
+    },
+    "80%": {
+      "sequence_gate_weight": 0.4817,
+      "tabular_gate_weight": 0.5183,
+      "mean_tree_routing_entropy": 0.0595
+    }
+  },
+  "local_examples": [
+    {
+      "session_id": "353600697_6",
+      "true_target": 1,
+      "completion_ratio": 0.2,
+      "prefix_len": 6,
+      "lightgbm_shap_explanation": {
+        "predicted_probability": 0.46342,
+        "decision_threshold": 0.61089,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Moderate",
+        "top_influential_features": [
+          {
+            "feature": "std_nonzero_price",
+            "value": 7.7684,
+            "shap_value": 0.17888
+          },
+          {
+            "feature": "hour_sin",
+            "value": 0.7688,
+            "shap_value": 0.16156
+          },
+          {
+            "feature": "missing_brand_ratio",
+            "value": 0.1667,
+            "shap_value": -0.12486
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.07992
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.06036
+          },
+          {
+            "feature": "last_price_vs_mean_ratio",
+            "value": 0.9793,
+            "shap_value": 0.05641
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "std_nonzero_price",
+            "value": 7.7684,
+            "shap_value": 0.17888
+          },
+          {
+            "feature": "hour_sin",
+            "value": 0.7688,
+            "shap_value": 0.16156
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.07992
+          },
+          {
+            "feature": "last_price_vs_mean_ratio",
+            "value": 0.9793,
+            "shap_value": 0.05641
+          },
+          {
+            "feature": "mean_nonzero_price",
+            "value": 90.7367,
+            "shap_value": 0.05348
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.6394,
+            "shap_value": 0.03791
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "missing_brand_ratio",
+            "value": 0.1667,
+            "shap_value": -0.12486
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.06036
+          },
+          {
+            "feature": "n_unique_brands",
+            "value": 3.0,
+            "shap_value": -0.04987
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.04862
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 0.0,
+            "shap_value": -0.03753
+          },
+          {
+            "feature": "min_nonzero_price",
+            "value": 79.02,
+            "shap_value": -0.03257
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "seqdt_decision_path": [
+        {
+          "node_id": 0,
+          "is_leaf": false,
+          "feature": "cart_share",
+          "value": 0.0,
+          "threshold": 0.0043,
+          "condition": "cart_share (0.000) <= 0.004"
+        },
+        {
+          "node_id": 1,
+          "is_leaf": false,
+          "feature": "std_nonzero_price",
+          "value": 7.7684,
+          "threshold": 37.9711,
+          "condition": "std_nonzero_price (7.768) <= 37.971"
+        },
+        {
+          "node_id": 2,
+          "is_leaf": false,
+          "feature": "last_prod_repeat_count",
+          "value": 1.0,
+          "threshold": 2.5,
+          "condition": "last_prod_repeat_count (1.000) <= 2.500"
+        },
+        {
+          "node_id": 3,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": 0.7688,
+          "threshold": -0.2356,
+          "condition": "hour_sin (0.769) > -0.236"
+        },
+        {
+          "node_id": 103,
+          "is_leaf": false,
+          "feature": "missing_brand_ratio",
+          "value": 0.1667,
+          "threshold": 0.1206,
+          "condition": "missing_brand_ratio (0.167) > 0.121"
+        },
+        {
+          "node_id": 151,
+          "is_leaf": false,
+          "feature": "repeated_events_total",
+          "value": 0.0,
+          "threshold": 2.5,
+          "condition": "repeated_events_total (0.000) <= 2.500"
+        },
+        {
+          "node_id": 152,
+          "is_leaf": false,
+          "feature": "hour_cos",
+          "value": -0.6394,
+          "threshold": 0.7148,
+          "condition": "hour_cos (-0.639) <= 0.715"
+        },
+        {
+          "node_id": 153,
+          "is_leaf": false,
+          "feature": "category_entropy",
+          "value": -0.0,
+          "threshold": 0.6763,
+          "condition": "category_entropy (-0.000) <= 0.676"
+        },
+        {
+          "node_id": 154,
+          "is_leaf": false,
+          "feature": "mean_inter_event_sec",
+          "value": 50.2,
+          "threshold": 54.8167,
+          "condition": "mean_inter_event_sec (50.200) <= 54.817"
+        },
+        {
+          "node_id": 155,
+          "is_leaf": false,
+          "feature": "price_trend_late_minus_early",
+          "value": 11.4133,
+          "threshold": 38.6125,
+          "condition": "price_trend_late_minus_early (11.413) <= 38.613"
+        },
+        {
+          "node_id": 156,
+          "is_leaf": true,
+          "leaf_weighted_pos_share": 0.4375,
+          "samples": 11558
+        }
+      ],
+      "easp_net_explanation": {
+        "predicted_probability": 0.37162,
+        "decision_threshold": 0.57965,
+        "prediction_category": "Low Purchase Likelihood",
+        "prediction_confidence": "Moderate",
+        "mean_adaptive_gate_seq_weight": 0.64,
+        "mean_adaptive_gate_tab_weight": 0.36,
+        "attention_perturbation_spearman": -0.4286,
+        "event_contributions": [
+          {
+            "step": 1,
+            "event_type": "view",
+            "price": 89.84,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.20551,
+            "leave_one_out_prob_delta": 0.0
+          },
+          {
+            "step": 2,
+            "event_type": "view",
+            "price": 86.23,
+            "inter_event_sec": 77.0,
+            "attention_weight": 0.16422,
+            "leave_one_out_prob_delta": -0.0
+          },
+          {
+            "step": 3,
+            "event_type": "view",
+            "price": 79.02,
+            "inter_event_sec": 34.0,
+            "attention_weight": 0.15473,
+            "leave_one_out_prob_delta": -0.0
+          },
+          {
+            "step": 4,
+            "event_type": "view",
+            "price": 95.24,
+            "inter_event_sec": 35.0,
+            "attention_weight": 0.14997,
+            "leave_one_out_prob_delta": -0.0
+          },
+          {
+            "step": 5,
+            "event_type": "view",
+            "price": 104.25,
+            "inter_event_sec": 62.0,
+            "attention_weight": 0.16407,
+            "leave_one_out_prob_delta": -0.0
+          },
+          {
+            "step": 6,
+            "event_type": "view",
+            "price": 89.84,
+            "inter_event_sec": 43.0,
+            "attention_weight": 0.1615,
+            "leave_one_out_prob_delta": -0.0
+          }
+        ],
+        "tree_routing_paths": [
+          {
+            "tree_id": 0,
+            "dominant_leaf": 4,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.5135,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 1,
+            "dominant_leaf": 4,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.5027,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 2,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 0.9998,
+            "leaf_log_odds": -0.5806,
+            "routing_entropy": 0.0015
+          },
+          {
+            "tree_id": 3,
+            "dominant_leaf": 2,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.5043,
+            "routing_entropy": 0.0
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "hour_sin",
+            "value": 0.7688,
+            "attribution": 0.00012
+          },
+          {
+            "feature": "n_unique_products",
+            "value": 6.0,
+            "attribution": 4e-05
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 7.7684,
+            "attribution": 4e-05
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 0.0,
+            "attribution": 4e-05
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "value": 251.0,
+            "attribution": 2e-05
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "max_product_repeat_count",
+            "value": 1.0,
+            "attribution": -0.00016
+          },
+          {
+            "feature": "view_decay_300s",
+            "value": 4.1913,
+            "attribution": -4e-05
+          },
+          {
+            "feature": "n_unique_brands",
+            "value": 3.0,
+            "attribution": -2e-05
+          },
+          {
+            "feature": "repeated_product_views",
+            "value": 0.0,
+            "attribution": -2e-05
+          },
+          {
+            "feature": "repeated_events_total",
+            "value": 0.0,
+            "attribution": -2e-05
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "lightgbm_counterfactual": {
+        "original_probability": 0.46342,
+        "counterfactual_probability": 0.83236,
+        "decision_threshold": 0.61089,
+        "crosses_threshold": true,
+        "proposed_behavioural_changes": [
+          "Observe 1 focal-product add-to-cart action (view -> cart)"
+        ]
+      }
+    },
+    {
+      "session_id": "512414092_5",
+      "true_target": 1,
+      "completion_ratio": 0.6,
+      "prefix_len": 3,
+      "lightgbm_shap_explanation": {
+        "predicted_probability": 0.88006,
+        "decision_threshold": 0.61089,
+        "prediction_category": "High Purchase Likelihood",
+        "prediction_confidence": "High",
+        "top_influential_features": [
+          {
+            "feature": "n_carts",
+            "value": 1.0,
+            "shap_value": 0.32491
+          },
+          {
+            "feature": "cart_decay_300s",
+            "value": 0.7972,
+            "shap_value": 0.27012
+          },
+          {
+            "feature": "cart_to_view_ratio",
+            "value": 0.3333,
+            "shap_value": 0.25492
+          },
+          {
+            "feature": "has_cart_flag",
+            "value": 1.0,
+            "shap_value": 0.23233
+          },
+          {
+            "feature": "cart_decay_1800s",
+            "value": 0.9629,
+            "shap_value": 0.2062
+          },
+          {
+            "feature": "last2_cart_count",
+            "value": 1.0,
+            "shap_value": 0.14254
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "n_carts",
+            "value": 1.0,
+            "shap_value": 0.32491
+          },
+          {
+            "feature": "cart_decay_300s",
+            "value": 0.7972,
+            "shap_value": 0.27012
+          },
+          {
+            "feature": "cart_to_view_ratio",
+            "value": 0.3333,
+            "shap_value": 0.25492
+          },
+          {
+            "feature": "has_cart_flag",
+            "value": 1.0,
+            "shap_value": 0.23233
+          },
+          {
+            "feature": "cart_decay_1800s",
+            "value": 0.9629,
+            "shap_value": 0.2062
+          },
+          {
+            "feature": "last2_cart_count",
+            "value": 1.0,
+            "shap_value": 0.14254
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "product_exploration_diversity",
+            "value": 0.3333,
+            "shap_value": -0.03844
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.2546,
+            "shap_value": -0.03644
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "value": 89.0,
+            "shap_value": -0.01393
+          },
+          {
+            "feature": "category_diversity",
+            "value": 0.3333,
+            "shap_value": -0.0078
+          },
+          {
+            "feature": "time_since_last_cart_sec",
+            "value": 68.0,
+            "shap_value": -0.0071
+          },
+          {
+            "feature": "n_unique_products",
+            "value": 1.0,
+            "shap_value": -0.00298
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "seqdt_decision_path": [
+        {
+          "node_id": 0,
+          "is_leaf": false,
+          "feature": "cart_share",
+          "value": 0.3333,
+          "threshold": 0.0043,
+          "condition": "cart_share (0.333) > 0.004"
+        },
+        {
+          "node_id": 578,
+          "is_leaf": false,
+          "feature": "category_entropy",
+          "value": -0.0,
+          "threshold": 0.497,
+          "condition": "category_entropy (-0.000) <= 0.497"
+        },
+        {
+          "node_id": 579,
+          "is_leaf": false,
+          "feature": "last2_cart_count",
+          "value": 1.0,
+          "threshold": 0.5,
+          "condition": "last2_cart_count (1.000) > 0.500"
+        },
+        {
+          "node_id": 631,
+          "is_leaf": false,
+          "feature": "cart_decay_1800s",
+          "value": 0.9629,
+          "threshold": 1.4693,
+          "condition": "cart_decay_1800s (0.963) <= 1.469"
+        },
+        {
+          "node_id": 632,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": -0.2546,
+          "threshold": -0.0196,
+          "condition": "hour_sin (-0.255) <= -0.020"
+        },
+        {
+          "node_id": 633,
+          "is_leaf": false,
+          "feature": "min_nonzero_price",
+          "value": 196.3,
+          "threshold": 1003.975,
+          "condition": "min_nonzero_price (196.300) <= 1003.975"
+        },
+        {
+          "node_id": 634,
+          "is_leaf": false,
+          "feature": "first_inter_event_sec",
+          "value": 21.0,
+          "threshold": 34.5,
+          "condition": "first_inter_event_sec (21.000) <= 34.500"
+        },
+        {
+          "node_id": 635,
+          "is_leaf": false,
+          "feature": "view_decay_60s",
+          "value": 1.2269,
+          "threshold": 1.8606,
+          "condition": "view_decay_60s (1.227) <= 1.861"
+        },
+        {
+          "node_id": 636,
+          "is_leaf": false,
+          "feature": "log_prefix_duration",
+          "value": 4.4998,
+          "threshold": 2.6736,
+          "condition": "log_prefix_duration (4.500) > 2.674"
+        },
+        {
+          "node_id": 638,
+          "is_leaf": false,
+          "feature": "max_product_repeat_count",
+          "value": 3.0,
+          "threshold": 3.5,
+          "condition": "max_product_repeat_count (3.000) <= 3.500"
+        },
+        {
+          "node_id": 639,
+          "is_leaf": true,
+          "leaf_weighted_pos_share": 0.8577,
+          "samples": 853
+        }
+      ],
+      "easp_net_explanation": {
+        "predicted_probability": 0.72379,
+        "decision_threshold": 0.57965,
+        "prediction_category": "Moderate-High Purchase Likelihood",
+        "prediction_confidence": "Moderate",
+        "mean_adaptive_gate_seq_weight": 0.2829,
+        "mean_adaptive_gate_tab_weight": 0.7171,
+        "attention_perturbation_spearman": -0.5,
+        "event_contributions": [
+          {
+            "step": 1,
+            "event_type": "view",
+            "price": 196.3,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.29895,
+            "leave_one_out_prob_delta": -0.0
+          },
+          {
+            "step": 2,
+            "event_type": "cart",
+            "price": 196.3,
+            "inter_event_sec": 21.0,
+            "attention_weight": 0.10286,
+            "leave_one_out_prob_delta": 0.0
+          },
+          {
+            "step": 3,
+            "event_type": "view",
+            "price": 196.3,
+            "inter_event_sec": 68.0,
+            "attention_weight": 0.59819,
+            "leave_one_out_prob_delta": -0.0
+          }
+        ],
+        "tree_routing_paths": [
+          {
+            "tree_id": 0,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": 0.7644,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 1,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 0.9999,
+            "leaf_log_odds": 1.0531,
+            "routing_entropy": 0.0008
+          },
+          {
+            "tree_id": 2,
+            "dominant_leaf": 4,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": 1.0868,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 3,
+            "dominant_leaf": 7,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": 0.9493,
+            "routing_entropy": 0.0
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "last2_cart_count",
+            "value": 1.0,
+            "attribution": 2e-05
+          },
+          {
+            "feature": "trans_v_to_c_rate",
+            "value": 0.5,
+            "attribution": 1e-05
+          },
+          {
+            "feature": "cart_decay_300s",
+            "value": 0.7972,
+            "attribution": 1e-05
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "time_since_last_cart_sec",
+            "value": 68.0,
+            "attribution": -2e-05
+          },
+          {
+            "feature": "trans_c_to_v",
+            "value": 1.0,
+            "attribution": -1e-05
+          },
+          {
+            "feature": "trans_v_to_v_rate",
+            "value": 0.0,
+            "attribution": -1e-05
+          },
+          {
+            "feature": "same_cat_v_to_c",
+            "value": 1.0,
+            "attribution": -1e-05
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 1.0,
+            "attribution": -1e-05
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "lightgbm_counterfactual": null
+    },
+    {
+      "session_id": "512876729_2",
+      "true_target": 1,
+      "completion_ratio": 0.6,
+      "prefix_len": 18,
+      "lightgbm_shap_explanation": {
+        "predicted_probability": 0.56658,
+        "decision_threshold": 0.61089,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Low (Near Decision Boundary)",
+        "top_influential_features": [
+          {
+            "feature": "prefix_duration_sec",
+            "value": 1015.0,
+            "shap_value": 0.15323
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.10455
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 34.0622,
+            "shap_value": 0.08646
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.796,
+            "shap_value": 0.07578
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 0.0,
+            "shap_value": -0.07423
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.6053,
+            "shap_value": -0.0646
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "prefix_duration_sec",
+            "value": 1015.0,
+            "shap_value": 0.15323
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.10455
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 34.0622,
+            "shap_value": 0.08646
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.796,
+            "shap_value": 0.07578
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 3.0,
+            "shap_value": 0.06391
+          },
+          {
+            "feature": "last_price_vs_mean_ratio",
+            "value": 0.9809,
+            "shap_value": 0.05579
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 0.0,
+            "shap_value": -0.07423
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.6053,
+            "shap_value": -0.0646
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.05934
+          },
+          {
+            "feature": "n_unique_brands",
+            "value": 4.0,
+            "shap_value": -0.03373
+          },
+          {
+            "feature": "price_focus_shift_std",
+            "value": 20.5925,
+            "shap_value": -0.0325
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 2.0,
+            "shap_value": -0.01623
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "seqdt_decision_path": [
+        {
+          "node_id": 0,
+          "is_leaf": false,
+          "feature": "cart_share",
+          "value": 0.0,
+          "threshold": 0.0043,
+          "condition": "cart_share (0.000) <= 0.004"
+        },
+        {
+          "node_id": 1,
+          "is_leaf": false,
+          "feature": "std_nonzero_price",
+          "value": 34.0622,
+          "threshold": 37.9711,
+          "condition": "std_nonzero_price (34.062) <= 37.971"
+        },
+        {
+          "node_id": 2,
+          "is_leaf": false,
+          "feature": "last_prod_repeat_count",
+          "value": 1.0,
+          "threshold": 2.5,
+          "condition": "last_prod_repeat_count (1.000) <= 2.500"
+        },
+        {
+          "node_id": 3,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": -0.6053,
+          "threshold": -0.2356,
+          "condition": "hour_sin (-0.605) <= -0.236"
+        },
+        {
+          "node_id": 4,
+          "is_leaf": false,
+          "feature": "category_entropy",
+          "value": -0.0,
+          "threshold": 0.5912,
+          "condition": "category_entropy (-0.000) <= 0.591"
+        },
+        {
+          "node_id": 5,
+          "is_leaf": false,
+          "feature": "hour_cos",
+          "value": -0.796,
+          "threshold": -0.6344,
+          "condition": "hour_cos (-0.796) <= -0.634"
+        },
+        {
+          "node_id": 6,
+          "is_leaf": false,
+          "feature": "trans_v_to_v",
+          "value": 17.0,
+          "threshold": 7.5,
+          "condition": "trans_v_to_v (17.000) > 7.500"
+        },
+        {
+          "node_id": 22,
+          "is_leaf": false,
+          "feature": "late_prod_revisit_ratio",
+          "value": 0.0,
+          "threshold": 0.2265,
+          "condition": "late_prod_revisit_ratio (0.000) <= 0.226"
+        },
+        {
+          "node_id": 23,
+          "is_leaf": false,
+          "feature": "first_inter_event_sec",
+          "value": 108.0,
+          "threshold": 22.5,
+          "condition": "first_inter_event_sec (108.000) > 22.500"
+        },
+        {
+          "node_id": 25,
+          "is_leaf": false,
+          "feature": "mean_inter_event_sec",
+          "value": 59.7059,
+          "threshold": 38.8194,
+          "condition": "mean_inter_event_sec (59.706) > 38.819"
+        },
+        {
+          "node_id": 27,
+          "is_leaf": true,
+          "leaf_weighted_pos_share": 0.5366,
+          "samples": 594
+        }
+      ],
+      "easp_net_explanation": {
+        "predicted_probability": 0.56586,
+        "decision_threshold": 0.57965,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Low (Near Decision Boundary)",
+        "mean_adaptive_gate_seq_weight": 0.4542,
+        "mean_adaptive_gate_tab_weight": 0.5458,
+        "attention_perturbation_spearman": 0.4014,
+        "event_contributions": [
+          {
+            "step": 1,
+            "event_type": "view",
+            "price": 134.94,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.00023,
+            "leave_one_out_prob_delta": -0.00052
+          },
+          {
+            "step": 2,
+            "event_type": "view",
+            "price": 170.12,
+            "inter_event_sec": 108.0,
+            "attention_weight": 8e-05,
+            "leave_one_out_prob_delta": -0.00052
+          },
+          {
+            "step": 3,
+            "event_type": "view",
+            "price": 199.14,
+            "inter_event_sec": 47.0,
+            "attention_weight": 0.08634,
+            "leave_one_out_prob_delta": -0.00079
+          },
+          {
+            "step": 4,
+            "event_type": "view",
+            "price": 154.42,
+            "inter_event_sec": 123.0,
+            "attention_weight": 0.0703,
+            "leave_one_out_prob_delta": -0.00065
+          },
+          {
+            "step": 5,
+            "event_type": "view",
+            "price": 195.29,
+            "inter_event_sec": 81.0,
+            "attention_weight": 0.05699,
+            "leave_one_out_prob_delta": 0.00042
+          },
+          {
+            "step": 6,
+            "event_type": "view",
+            "price": 164.7,
+            "inter_event_sec": 14.0,
+            "attention_weight": 0.04437,
+            "leave_one_out_prob_delta": -9e-05
+          },
+          {
+            "step": 7,
+            "event_type": "view",
+            "price": 199.46,
+            "inter_event_sec": 48.0,
+            "attention_weight": 0.07301,
+            "leave_one_out_prob_delta": -0.00103
+          },
+          {
+            "step": 8,
+            "event_type": "view",
+            "price": 187.57,
+            "inter_event_sec": 30.0,
+            "attention_weight": 0.06689,
+            "leave_one_out_prob_delta": -0.00121
+          },
+          {
+            "step": 9,
+            "event_type": "view",
+            "price": 199.47,
+            "inter_event_sec": 31.0,
+            "attention_weight": 0.06478,
+            "leave_one_out_prob_delta": -0.00124
+          },
+          {
+            "step": 10,
+            "event_type": "view",
+            "price": 143.83,
+            "inter_event_sec": 47.0,
+            "attention_weight": 0.06403,
+            "leave_one_out_prob_delta": -0.00125
+          },
+          {
+            "step": 11,
+            "event_type": "view",
+            "price": 256.74,
+            "inter_event_sec": 35.0,
+            "attention_weight": 0.06383,
+            "leave_one_out_prob_delta": -0.00071
+          },
+          {
+            "step": 12,
+            "event_type": "view",
+            "price": 164.88,
+            "inter_event_sec": 77.0,
+            "attention_weight": 0.0641,
+            "leave_one_out_prob_delta": -0.00019
+          },
+          {
+            "step": 13,
+            "event_type": "view",
+            "price": 164.88,
+            "inter_event_sec": 142.0,
+            "attention_weight": 0.06712,
+            "leave_one_out_prob_delta": -0.00021
+          },
+          {
+            "step": 14,
+            "event_type": "view",
+            "price": 164.88,
+            "inter_event_sec": 94.0,
+            "attention_weight": 0.06981,
+            "leave_one_out_prob_delta": -0.00019
+          },
+          {
+            "step": 15,
+            "event_type": "view",
+            "price": 112.36,
+            "inter_event_sec": 25.0,
+            "attention_weight": 0.05689,
+            "leave_one_out_prob_delta": -4e-05
+          },
+          {
+            "step": 16,
+            "event_type": "view",
+            "price": 153.87,
+            "inter_event_sec": 13.0,
+            "attention_weight": 0.04227,
+            "leave_one_out_prob_delta": -0.00016
+          },
+          {
+            "step": 17,
+            "event_type": "view",
+            "price": 238.99,
+            "inter_event_sec": 28.0,
+            "attention_weight": 0.04067,
+            "leave_one_out_prob_delta": -0.00025
+          },
+          {
+            "step": 18,
+            "event_type": "view",
+            "price": 174.26,
+            "inter_event_sec": 72.0,
+            "attention_weight": 0.06827,
+            "leave_one_out_prob_delta": -0.00052
+          }
+        ],
+        "tree_routing_paths": [
+          {
+            "tree_id": 0,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": 0.7644,
+            "routing_entropy": 0.0001
+          },
+          {
+            "tree_id": 1,
+            "dominant_leaf": 2,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.562,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 2,
+            "dominant_leaf": 6,
+            "leaf_route_prob": 0.9942,
+            "leaf_log_odds": -0.0679,
+            "routing_entropy": 0.0358
+          },
+          {
+            "tree_id": 3,
+            "dominant_leaf": 7,
+            "leaf_route_prob": 0.9785,
+            "leaf_log_odds": 0.9493,
+            "routing_entropy": 0.1037
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "trans_v_to_v",
+            "value": 17.0,
+            "attribution": 0.02494
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "value": 1015.0,
+            "attribution": 0.02389
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 3.0,
+            "attribution": 0.01785
+          },
+          {
+            "feature": "n_events_prefix",
+            "value": 18.0,
+            "attribution": 0.00957
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.796,
+            "attribution": 0.00527
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "hour_sin",
+            "value": -0.6053,
+            "attribution": -0.01807
+          },
+          {
+            "feature": "time_since_last_cart_sec",
+            "value": 2815.0,
+            "attribution": -0.01416
+          },
+          {
+            "feature": "view_decay_300s",
+            "value": 5.9048,
+            "attribution": -0.00992
+          },
+          {
+            "feature": "n_unique_products",
+            "value": 16.0,
+            "attribution": -0.00953
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 2.0,
+            "attribution": -0.00808
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "lightgbm_counterfactual": {
+        "original_probability": 0.56658,
+        "counterfactual_probability": 0.82408,
+        "decision_threshold": 0.61089,
+        "crosses_threshold": true,
+        "proposed_behavioural_changes": [
+          "Observe 1 focal-product add-to-cart action (view -> cart)"
+        ]
+      }
+    },
+    {
+      "session_id": "149382035_1",
+      "true_target": 0,
+      "completion_ratio": 0.6,
+      "prefix_len": 3,
+      "lightgbm_shap_explanation": {
+        "predicted_probability": 0.45097,
+        "decision_threshold": 0.61089,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Moderate",
+        "top_influential_features": [
+          {
+            "feature": "missing_brand_ratio",
+            "value": 1.0,
+            "shap_value": -0.26801
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 1.7615,
+            "shap_value": 0.22497
+          },
+          {
+            "feature": "hour_sin",
+            "value": 0.9799,
+            "shap_value": 0.18351
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.06133
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.05026
+          },
+          {
+            "feature": "mean_nonzero_price",
+            "value": 35.1767,
+            "shap_value": 0.04815
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "std_nonzero_price",
+            "value": 1.7615,
+            "shap_value": 0.22497
+          },
+          {
+            "feature": "hour_sin",
+            "value": 0.9799,
+            "shap_value": 0.18351
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.06133
+          },
+          {
+            "feature": "mean_nonzero_price",
+            "value": 35.1767,
+            "shap_value": 0.04815
+          },
+          {
+            "feature": "hour_cos",
+            "value": 0.1994,
+            "shap_value": 0.04251
+          },
+          {
+            "feature": "last_price_vs_mean_ratio",
+            "value": 1.0103,
+            "shap_value": 0.03492
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "missing_brand_ratio",
+            "value": 1.0,
+            "shap_value": -0.26801
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.05026
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "value": 14.0,
+            "shap_value": -0.03619
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 1.0,
+            "shap_value": -0.03512
+          },
+          {
+            "feature": "dwell_acceleration",
+            "value": 0.6,
+            "shap_value": -0.02546
+          },
+          {
+            "feature": "min_nonzero_price",
+            "value": 32.69,
+            "shap_value": -0.02193
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "seqdt_decision_path": [
+        {
+          "node_id": 0,
+          "is_leaf": false,
+          "feature": "cart_share",
+          "value": 0.0,
+          "threshold": 0.0043,
+          "condition": "cart_share (0.000) <= 0.004"
+        },
+        {
+          "node_id": 1,
+          "is_leaf": false,
+          "feature": "std_nonzero_price",
+          "value": 1.7615,
+          "threshold": 37.9711,
+          "condition": "std_nonzero_price (1.762) <= 37.971"
+        },
+        {
+          "node_id": 2,
+          "is_leaf": false,
+          "feature": "last_prod_repeat_count",
+          "value": 1.0,
+          "threshold": 2.5,
+          "condition": "last_prod_repeat_count (1.000) <= 2.500"
+        },
+        {
+          "node_id": 3,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": 0.9799,
+          "threshold": -0.2356,
+          "condition": "hour_sin (0.980) > -0.236"
+        },
+        {
+          "node_id": 103,
+          "is_leaf": false,
+          "feature": "missing_brand_ratio",
+          "value": 1.0,
+          "threshold": 0.1206,
+          "condition": "missing_brand_ratio (1.000) > 0.121"
+        },
+        {
+          "node_id": 151,
+          "is_leaf": false,
+          "feature": "repeated_events_total",
+          "value": 0.0,
+          "threshold": 2.5,
+          "condition": "repeated_events_total (0.000) <= 2.500"
+        },
+        {
+          "node_id": 152,
+          "is_leaf": false,
+          "feature": "hour_cos",
+          "value": 0.1994,
+          "threshold": 0.7148,
+          "condition": "hour_cos (0.199) <= 0.715"
+        },
+        {
+          "node_id": 153,
+          "is_leaf": false,
+          "feature": "category_entropy",
+          "value": -0.0,
+          "threshold": 0.6763,
+          "condition": "category_entropy (-0.000) <= 0.676"
+        },
+        {
+          "node_id": 154,
+          "is_leaf": false,
+          "feature": "mean_inter_event_sec",
+          "value": 7.0,
+          "threshold": 54.8167,
+          "condition": "mean_inter_event_sec (7.000) <= 54.817"
+        },
+        {
+          "node_id": 155,
+          "is_leaf": false,
+          "feature": "price_trend_late_minus_early",
+          "value": 3.73,
+          "threshold": 38.6125,
+          "condition": "price_trend_late_minus_early (3.730) <= 38.613"
+        },
+        {
+          "node_id": 156,
+          "is_leaf": true,
+          "leaf_weighted_pos_share": 0.4375,
+          "samples": 11558
+        }
+      ],
+      "easp_net_explanation": {
+        "predicted_probability": 0.47764,
+        "decision_threshold": 0.57965,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Moderate",
+        "mean_adaptive_gate_seq_weight": 0.5509,
+        "mean_adaptive_gate_tab_weight": 0.4491,
+        "attention_perturbation_spearman": 0.5,
+        "event_contributions": [
+          {
+            "step": 1,
+            "event_type": "view",
+            "price": 32.69,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.21735,
+            "leave_one_out_prob_delta": 0.00065
+          },
+          {
+            "step": 2,
+            "event_type": "view",
+            "price": 36.29,
+            "inter_event_sec": 9.0,
+            "attention_weight": 0.3401,
+            "leave_one_out_prob_delta": 0.00302
+          },
+          {
+            "step": 3,
+            "event_type": "view",
+            "price": 36.55,
+            "inter_event_sec": 5.0,
+            "attention_weight": 0.44255,
+            "leave_one_out_prob_delta": 0.00123
+          }
+        ],
+        "tree_routing_paths": [
+          {
+            "tree_id": 0,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 0.9874,
+            "leaf_log_odds": 0.7644,
+            "routing_entropy": 0.0692
+          },
+          {
+            "tree_id": 1,
+            "dominant_leaf": 2,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.562,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 2,
+            "dominant_leaf": 6,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.0679,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 3,
+            "dominant_leaf": 0,
+            "leaf_route_prob": 0.9997,
+            "leaf_log_odds": -0.4771,
+            "routing_entropy": 0.0026
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "hour_sin",
+            "value": 0.9799,
+            "attribution": 0.01128
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 0.0,
+            "attribution": 0.00398
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 1.7615,
+            "attribution": 0.00397
+          },
+          {
+            "feature": "max_nonzero_price",
+            "value": 36.55,
+            "attribution": 0.00231
+          },
+          {
+            "feature": "n_unique_brands",
+            "value": 1.0,
+            "attribution": 0.00223
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "max_product_repeat_count",
+            "value": 1.0,
+            "attribution": -0.00863
+          },
+          {
+            "feature": "hour_cos",
+            "value": 0.1994,
+            "attribution": -0.00524
+          },
+          {
+            "feature": "mean_inter_event_sec",
+            "value": 7.0,
+            "attribution": -0.0018
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "value": 14.0,
+            "attribution": -0.00168
+          },
+          {
+            "feature": "missing_cat_ratio",
+            "value": 1.0,
+            "attribution": -0.00137
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "lightgbm_counterfactual": {
+        "original_probability": 0.45097,
+        "counterfactual_probability": 0.85166,
+        "decision_threshold": 0.61089,
+        "crosses_threshold": true,
+        "proposed_behavioural_changes": [
+          "Observe 1 focal-product add-to-cart action (view -> cart)"
+        ]
+      }
+    },
+    {
+      "session_id": "366726206_3",
+      "true_target": 0,
+      "completion_ratio": 0.8,
+      "prefix_len": 5,
+      "lightgbm_shap_explanation": {
+        "predicted_probability": 0.86248,
+        "decision_threshold": 0.61089,
+        "prediction_category": "High Purchase Likelihood",
+        "prediction_confidence": "High",
+        "top_influential_features": [
+          {
+            "feature": "n_carts",
+            "value": 1.0,
+            "shap_value": 0.33544
+          },
+          {
+            "feature": "cart_decay_300s",
+            "value": 1.0,
+            "shap_value": 0.3023
+          },
+          {
+            "feature": "cart_decay_1800s",
+            "value": 1.0,
+            "shap_value": 0.27445
+          },
+          {
+            "feature": "has_cart_flag",
+            "value": 1.0,
+            "shap_value": 0.25272
+          },
+          {
+            "feature": "cart_to_view_ratio",
+            "value": 0.2,
+            "shap_value": 0.19222
+          },
+          {
+            "feature": "last2_cart_count",
+            "value": 1.0,
+            "shap_value": 0.16757
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "n_carts",
+            "value": 1.0,
+            "shap_value": 0.33544
+          },
+          {
+            "feature": "cart_decay_300s",
+            "value": 1.0,
+            "shap_value": 0.3023
+          },
+          {
+            "feature": "cart_decay_1800s",
+            "value": 1.0,
+            "shap_value": 0.27445
+          },
+          {
+            "feature": "has_cart_flag",
+            "value": 1.0,
+            "shap_value": 0.25272
+          },
+          {
+            "feature": "cart_to_view_ratio",
+            "value": 0.2,
+            "shap_value": 0.19222
+          },
+          {
+            "feature": "last2_cart_count",
+            "value": 1.0,
+            "shap_value": 0.16757
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "n_unique_brands",
+            "value": 3.0,
+            "shap_value": -0.03477
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 2.0,
+            "shap_value": -0.02545
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 0.0,
+            "shap_value": -0.02451
+          },
+          {
+            "feature": "first_inter_event_sec",
+            "value": 33.0,
+            "shap_value": -0.01818
+          },
+          {
+            "feature": "min_nonzero_price",
+            "value": 79.02,
+            "shap_value": -0.01394
+          },
+          {
+            "feature": "n_unique_products",
+            "value": 4.0,
+            "shap_value": -0.00397
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "seqdt_decision_path": [
+        {
+          "node_id": 0,
+          "is_leaf": false,
+          "feature": "cart_share",
+          "value": 0.2,
+          "threshold": 0.0043,
+          "condition": "cart_share (0.200) > 0.004"
+        },
+        {
+          "node_id": 578,
+          "is_leaf": false,
+          "feature": "category_entropy",
+          "value": -0.0,
+          "threshold": 0.497,
+          "condition": "category_entropy (-0.000) <= 0.497"
+        },
+        {
+          "node_id": 579,
+          "is_leaf": false,
+          "feature": "last2_cart_count",
+          "value": 1.0,
+          "threshold": 0.5,
+          "condition": "last2_cart_count (1.000) > 0.500"
+        },
+        {
+          "node_id": 631,
+          "is_leaf": false,
+          "feature": "cart_decay_1800s",
+          "value": 1.0,
+          "threshold": 1.4693,
+          "condition": "cart_decay_1800s (1.000) <= 1.469"
+        },
+        {
+          "node_id": 632,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": 0.9998,
+          "threshold": -0.0196,
+          "condition": "hour_sin (1.000) > -0.020"
+        },
+        {
+          "node_id": 652,
+          "is_leaf": false,
+          "feature": "min_nonzero_price",
+          "value": 79.02,
+          "threshold": 109.425,
+          "condition": "min_nonzero_price (79.020) <= 109.425"
+        },
+        {
+          "node_id": 653,
+          "is_leaf": false,
+          "feature": "cart_decay_300s",
+          "value": 1.0,
+          "threshold": 0.8973,
+          "condition": "cart_decay_300s (1.000) > 0.897"
+        },
+        {
+          "node_id": 655,
+          "is_leaf": false,
+          "feature": "hour_cos",
+          "value": -0.0175,
+          "threshold": -0.89,
+          "condition": "hour_cos (-0.017) > -0.890"
+        },
+        {
+          "node_id": 657,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": 0.9998,
+          "threshold": 0.8278,
+          "condition": "hour_sin (1.000) > 0.828"
+        },
+        {
+          "node_id": 659,
+          "is_leaf": false,
+          "feature": "view_decay_300s",
+          "value": 2.6938,
+          "threshold": 1.8666,
+          "condition": "view_decay_300s (2.694) > 1.867"
+        },
+        {
+          "node_id": 661,
+          "is_leaf": true,
+          "leaf_weighted_pos_share": 0.7775,
+          "samples": 246
+        }
+      ],
+      "easp_net_explanation": {
+        "predicted_probability": 0.66886,
+        "decision_threshold": 0.57965,
+        "prediction_category": "Moderate-High Purchase Likelihood",
+        "prediction_confidence": "Low (Near Decision Boundary)",
+        "mean_adaptive_gate_seq_weight": 0.4808,
+        "mean_adaptive_gate_tab_weight": 0.5192,
+        "attention_perturbation_spearman": 0.4,
+        "event_contributions": [
+          {
+            "step": 1,
+            "event_type": "view",
+            "price": 124.84,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.26539,
+            "leave_one_out_prob_delta": 0.00551
+          },
+          {
+            "step": 2,
+            "event_type": "view",
+            "price": 79.02,
+            "inter_event_sec": 33.0,
+            "attention_weight": 0.19721,
+            "leave_one_out_prob_delta": -0.01226
+          },
+          {
+            "step": 3,
+            "event_type": "view",
+            "price": 89.84,
+            "inter_event_sec": 61.0,
+            "attention_weight": 0.18163,
+            "leave_one_out_prob_delta": -0.00782
+          },
+          {
+            "step": 4,
+            "event_type": "view",
+            "price": 89.84,
+            "inter_event_sec": 79.0,
+            "attention_weight": 0.17978,
+            "leave_one_out_prob_delta": -0.00715
+          },
+          {
+            "step": 5,
+            "event_type": "cart",
+            "price": 89.84,
+            "inter_event_sec": 28.0,
+            "attention_weight": 0.176,
+            "leave_one_out_prob_delta": -0.00521
+          }
+        ],
+        "tree_routing_paths": [
+          {
+            "tree_id": 0,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 0.8006,
+            "leaf_log_odds": 0.7644,
+            "routing_entropy": 0.7023
+          },
+          {
+            "tree_id": 1,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 0.9792,
+            "leaf_log_odds": 1.0531,
+            "routing_entropy": 0.1232
+          },
+          {
+            "tree_id": 2,
+            "dominant_leaf": 2,
+            "leaf_route_prob": 0.6678,
+            "leaf_log_odds": 0.1346,
+            "routing_entropy": 0.8414
+          },
+          {
+            "tree_id": 3,
+            "dominant_leaf": 7,
+            "leaf_route_prob": 0.9931,
+            "leaf_log_odds": 0.9493,
+            "routing_entropy": 0.0446
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "time_since_last_cart_sec",
+            "value": 0.0,
+            "attribution": 0.21238
+          },
+          {
+            "feature": "same_cat_v_to_c",
+            "value": 1.0,
+            "attribution": 0.07834
+          },
+          {
+            "feature": "same_prod_v_to_c",
+            "value": 1.0,
+            "attribution": 0.0488
+          },
+          {
+            "feature": "hour_sin",
+            "value": 0.9998,
+            "attribution": 0.0475
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 0.0,
+            "attribution": 0.03054
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "last2_cart_count",
+            "value": 1.0,
+            "attribution": -0.18442
+          },
+          {
+            "feature": "last_event_is_cart",
+            "value": 1.0,
+            "attribution": -0.1328
+          },
+          {
+            "feature": "cart_decay_60s",
+            "value": 1.0,
+            "attribution": -0.09827
+          },
+          {
+            "feature": "cart_decay_300s",
+            "value": 1.0,
+            "attribution": -0.08608
+          },
+          {
+            "feature": "price_focus_shift_std",
+            "value": -22.91,
+            "attribution": -0.03725
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "lightgbm_counterfactual": null
+    },
+    {
+      "session_id": "472436094_1",
+      "true_target": 0,
+      "completion_ratio": 0.4,
+      "prefix_len": 3,
+      "lightgbm_shap_explanation": {
+        "predicted_probability": 0.5867,
+        "decision_threshold": 0.61089,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Low (Near Decision Boundary)",
+        "top_influential_features": [
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 3.0,
+            "shap_value": 0.25341
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 0.0,
+            "shap_value": 0.18617
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 1.0,
+            "shap_value": 0.09216
+          },
+          {
+            "feature": "last_price_vs_mean_ratio",
+            "value": 0.9832,
+            "shap_value": 0.07068
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.3173,
+            "shap_value": -0.06809
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.06373
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 3.0,
+            "shap_value": 0.25341
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 0.0,
+            "shap_value": 0.18617
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "value": 1.0,
+            "shap_value": 0.09216
+          },
+          {
+            "feature": "last_price_vs_mean_ratio",
+            "value": 0.9832,
+            "shap_value": 0.07068
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "shap_value": 0.06373
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.9483,
+            "shap_value": 0.04948
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "hour_sin",
+            "value": -0.3173,
+            "shap_value": -0.06809
+          },
+          {
+            "feature": "missing_cat_ratio",
+            "value": 1.0,
+            "shap_value": -0.05435
+          },
+          {
+            "feature": "product_exploration_diversity",
+            "value": 0.3333,
+            "shap_value": -0.04033
+          },
+          {
+            "feature": "time_since_last_cart_sec",
+            "value": 1868.0,
+            "shap_value": -0.03974
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "value": 68.0,
+            "shap_value": -0.03264
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 2.0,
+            "shap_value": -0.01714
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "seqdt_decision_path": [
+        {
+          "node_id": 0,
+          "is_leaf": false,
+          "feature": "cart_share",
+          "value": 0.0,
+          "threshold": 0.0043,
+          "condition": "cart_share (0.000) <= 0.004"
+        },
+        {
+          "node_id": 1,
+          "is_leaf": false,
+          "feature": "std_nonzero_price",
+          "value": 0.0,
+          "threshold": 37.9711,
+          "condition": "std_nonzero_price (0.000) <= 37.971"
+        },
+        {
+          "node_id": 2,
+          "is_leaf": false,
+          "feature": "last_prod_repeat_count",
+          "value": 3.0,
+          "threshold": 2.5,
+          "condition": "last_prod_repeat_count (3.000) > 2.500"
+        },
+        {
+          "node_id": 192,
+          "is_leaf": false,
+          "feature": "prefix_duration_sec",
+          "value": 68.0,
+          "threshold": 318.5,
+          "condition": "prefix_duration_sec (68.000) <= 318.500"
+        },
+        {
+          "node_id": 193,
+          "is_leaf": false,
+          "feature": "hour_sin",
+          "value": -0.3173,
+          "threshold": -0.244,
+          "condition": "hour_sin (-0.317) <= -0.244"
+        },
+        {
+          "node_id": 194,
+          "is_leaf": false,
+          "feature": "first_inter_event_sec",
+          "value": 22.0,
+          "threshold": 5.5,
+          "condition": "first_inter_event_sec (22.000) > 5.500"
+        },
+        {
+          "node_id": 196,
+          "is_leaf": false,
+          "feature": "last_price",
+          "value": 58.38,
+          "threshold": 295.45,
+          "condition": "last_price (58.380) <= 295.450"
+        },
+        {
+          "node_id": 197,
+          "is_leaf": false,
+          "feature": "product_exploration_diversity",
+          "value": 0.3333,
+          "threshold": 0.2899,
+          "condition": "product_exploration_diversity (0.333) > 0.290"
+        },
+        {
+          "node_id": 205,
+          "is_leaf": false,
+          "feature": "price_trend_late_minus_early",
+          "value": 0.0,
+          "threshold": -10.085,
+          "condition": "price_trend_late_minus_early (0.000) > -10.085"
+        },
+        {
+          "node_id": 209,
+          "is_leaf": false,
+          "feature": "same_prod_v_to_v",
+          "value": 2.0,
+          "threshold": 1.5,
+          "condition": "same_prod_v_to_v (2.000) > 1.500"
+        },
+        {
+          "node_id": 211,
+          "is_leaf": true,
+          "leaf_weighted_pos_share": 0.5166,
+          "samples": 3203
+        }
+      ],
+      "easp_net_explanation": {
+        "predicted_probability": 0.49512,
+        "decision_threshold": 0.57965,
+        "prediction_category": "Uncertain / Moderate Likelihood",
+        "prediction_confidence": "Low (Near Decision Boundary)",
+        "mean_adaptive_gate_seq_weight": 0.4751,
+        "mean_adaptive_gate_tab_weight": 0.5249,
+        "attention_perturbation_spearman": 0.5,
+        "event_contributions": [
+          {
+            "step": 1,
+            "event_type": "view",
+            "price": 58.38,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.20108,
+            "leave_one_out_prob_delta": 0.00749
+          },
+          {
+            "step": 2,
+            "event_type": "view",
+            "price": 58.38,
+            "inter_event_sec": 22.0,
+            "attention_weight": 0.33211,
+            "leave_one_out_prob_delta": 0.01368
+          },
+          {
+            "step": 3,
+            "event_type": "view",
+            "price": 58.38,
+            "inter_event_sec": 46.0,
+            "attention_weight": 0.46681,
+            "leave_one_out_prob_delta": 0.01037
+          }
+        ],
+        "tree_routing_paths": [
+          {
+            "tree_id": 0,
+            "dominant_leaf": 1,
+            "leaf_route_prob": 0.9999,
+            "leaf_log_odds": 0.7644,
+            "routing_entropy": 0.0007
+          },
+          {
+            "tree_id": 1,
+            "dominant_leaf": 2,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.562,
+            "routing_entropy": 0.0
+          },
+          {
+            "tree_id": 2,
+            "dominant_leaf": 6,
+            "leaf_route_prob": 1.0,
+            "leaf_log_odds": -0.0679,
+            "routing_entropy": 0.0002
+          },
+          {
+            "tree_id": 3,
+            "dominant_leaf": 0,
+            "leaf_route_prob": 0.8146,
+            "leaf_log_odds": -0.4771,
+            "routing_entropy": 0.4795
+          }
+        ],
+        "positive_contributions": [
+          {
+            "feature": "max_product_repeat_count",
+            "value": 3.0,
+            "attribution": 0.26806
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 3.0,
+            "attribution": 0.20993
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 0.0,
+            "attribution": 0.09779
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.9483,
+            "attribution": 0.08257
+          },
+          {
+            "feature": "n_unique_brands",
+            "value": 1.0,
+            "attribution": 0.04499
+          }
+        ],
+        "negative_contributions": [
+          {
+            "feature": "product_exploration_diversity",
+            "value": 0.3333,
+            "attribution": -0.12357
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.3173,
+            "attribution": -0.11597
+          },
+          {
+            "feature": "missing_cat_ratio",
+            "value": 1.0,
+            "attribution": -0.09102
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "value": 2.0,
+            "attribution": -0.08809
+          },
+          {
+            "feature": "n_unique_products",
+            "value": 1.0,
+            "attribution": -0.048
+          }
+        ],
+        "limitations": "Feature attributions reflect statistical association learned from historical REES46 clickstreams, not direct causal proof; unobserved external factors (discounts, stock, offline intent) may also drive purchases."
+      },
+      "lightgbm_counterfactual": {
+        "original_probability": 0.5867,
+        "counterfactual_probability": 0.85031,
+        "decision_threshold": 0.61089,
+        "crosses_threshold": true,
+        "proposed_behavioural_changes": [
+          "Observe 1 focal-product add-to-cart action (view -> cart)"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+random_seed: 42
+sequences_dir: C:/Users/radhi/final year project/SeqVisionX/datasets/processed/sequences/prefixes
+features_dir: C:/Users/radhi/final year project/SeqVisionX/datasets/processed/features
+vocab_path: C:/Users/radhi/final year project/SeqVisionX/checkpoints/vocab/sequence_vocabs.json
+checkpoints_dir: C:/Users/radhi/final year project/SeqVisionX/checkpoints/proposed
+predictions_dir: C:/Users/radhi/final year project/SeqVisionX/results/predictions/proposed
+
+seqdt:
+  max_depth_grid: [6, 8, 10]
+  min_samples_leaf_grid: [80, 150]
+  ccp_alpha_grid: [0.0, 0.00005, 0.0001]
+  length_balance_power_grid: [0.0, 0.25, 0.5]
+
+neural:
+  max_seq_len: 50
+  d_model: 48
+  hidden_dim: 48
+  num_layers: 1
+  nhead: 4
+  dropout: 0.15
+  batch_size: 2048
+  eval_batch_size: 4096
+  max_epochs: 10
+  patience: 3
+  lr: 0.002
+  weight_decay: 0.0001
+  num_torch_threads: 6
+
+easp_net:
+  bottleneck_dim: 16
+  num_trees: 4
+  tree_depth: 3
+  tau_start: 1.0
+  tau_end: 0.35
+  focal_gamma: 1.0
+  lambda_entropy: 0.01
+  lambda_balance: 0.01
+  lambda_l1: 0.0001

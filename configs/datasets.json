@@ -1,0 +1,23 @@
+{
+  "primary_dataset": {
+    "name": "REES46 / OpenCDP E-commerce Behaviour Dataset",
+    "files": [
+      "C:/Users/radhi/Downloads/archive (2)/2019-Oct.csv",
+      "C:/Users/radhi/Downloads/archive (2)/2019-Nov.csv"
+    ],
+    "archive_path": "C:/Users/radhi/Downloads/archive (2).zip"
+  },
+  "secondary_dataset": {
+    "name": "Synerise RecSys Challenge 2025",
+    "expected_local_dir": "C:/Users/radhi/final year project/SeqVisionX/datasets/synerise_recsys_2025",
+    "status": "not_found_locally"
+  },
+  "other_local_candidates_checked": [
+    "C:/Users/radhi/Downloads/archive (1).zip"
+  ],
+  "duckdb_settings": {
+    "memory_limit": "3GB",
+    "threads": 4,
+    "temp_directory": "C:/Users/radhi/final year project/SeqVisionX/.tmp_duckdb"
+  }
+}

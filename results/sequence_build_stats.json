@@ -1,0 +1,51 @@
+{
+  "build_seconds": 17.75,
+  "process_rss_mb": 27.74,
+  "pre_purchase_events_materialized": 3109633,
+  "sampled_sessions": {
+    "sampled_sessions_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\datasets\\processed\\sequences\\sampled_sessions.parquet",
+    "split_stats": {
+      "train": {
+        "eligible_population": 1796297,
+        "eligible_pos": 164255,
+        "eligible_pos_rate_pct": 9.1441,
+        "sampled_sessions": 120000,
+        "sampled_pos": 10973,
+        "sampled_pos_rate_pct": 9.1442
+      },
+      "val": {
+        "eligible_population": 129891,
+        "eligible_pos": 12061,
+        "eligible_pos_rate_pct": 9.2855,
+        "sampled_sessions": 40000,
+        "sampled_pos": 3714,
+        "sampled_pos_rate_pct": 9.285
+      },
+      "test_clean": {
+        "eligible_population": 1114888,
+        "eligible_pos": 117151,
+        "eligible_pos_rate_pct": 10.5079,
+        "sampled_sessions": 80000,
+        "sampled_pos": 8406,
+        "sampled_pos_rate_pct": 10.5075
+      },
+      "test_outage": {
+        "eligible_population": 206926,
+        "eligible_pos": 3247,
+        "eligible_pos_rate_pct": 1.5692,
+        "sampled_sessions": 20000,
+        "sampled_pos": 314,
+        "sampled_pos_rate_pct": 1.57
+      }
+    }
+  },
+  "vocabularies": {
+    "vocab_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\checkpoints\\vocab\\sequence_vocabs.json",
+    "vocab_sizes": {
+      "event_type": 3,
+      "category_l1": 15,
+      "category_l2": 59,
+      "brand": 302
+    }
+  }
+}

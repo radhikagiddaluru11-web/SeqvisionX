@@ -1,0 +1,39 @@
+random_seed: 42
+num_user_shards: 16
+
+raw_files:
+  - C:/Users/radhi/Downloads/archive (2)/2019-Oct.csv
+  - C:/Users/radhi/Downloads/archive (2)/2019-Nov.csv
+
+processed_dir: C:/Users/radhi/final year project/SeqVisionX/datasets/processed
+duckdb:
+  memory_limit: 2500MB
+  threads: 4
+  temp_directory: C:/Users/radhi/final year project/SeqVisionX/.tmp_duckdb_p3
+
+cleaning:
+  valid_event_types:
+    - view
+    - cart
+    - purchase
+  min_timestamp: "2019-10-01 00:00:00"
+  max_timestamp: "2019-11-30 23:59:59"
+  # Outage window verified hourly in Stage 1/Phase 3 diagnostics: 37h with 0 logged purchases
+  outage_start_utc: "2019-11-14 19:00:00"
+  outage_end_utc: "2019-11-16 08:00:00"
+  # Bot detection thresholds (Stage 3 diagnostic: p99.9=590 events/user, p99.99=1283)
+  bot_rules:
+    max_user_total_events: 1000
+    max_events_per_minute: 30
+
+session_reconstruction:
+  inactivity_timeout_seconds: 1800
+  prediction_horizon_seconds: 86400
+
+splits:
+  train_start: "2019-10-01 00:00:00"
+  train_end: "2019-10-24 23:59:59"
+  val_start: "2019-10-25 00:00:00"
+  val_end: "2019-10-31 23:59:59"
+  test_start: "2019-11-01 00:00:00"
+  test_end: "2019-11-30 23:59:59"

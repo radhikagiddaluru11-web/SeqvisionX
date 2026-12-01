@@ -1,0 +1,1422 @@
+{
+  "generated_at": "2026-12-01 17:15:04",
+  "ingest_seconds": 127.06,
+  "primary_dataset": {
+    "name": "REES46 / OpenCDP E-commerce Behaviour Dataset",
+    "october": {
+      "label": "REES46_2019_Oct",
+      "elapsed_seconds": 172.21,
+      "files": [
+        {
+          "path": "C:/Users/radhi/Downloads/archive (2)/2019-Oct.csv",
+          "size_bytes": 5668612855,
+          "size_gb": 5.2793
+        }
+      ],
+      "schema": [
+        {
+          "column": "event_time",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "event_type",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "product_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "category_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "category_code",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "brand",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "price",
+          "dtype": "DOUBLE"
+        },
+        {
+          "column": "user_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "user_session",
+          "dtype": "VARCHAR"
+        }
+      ],
+      "counts": {
+        "total_records": 42448764,
+        "num_customers": 3022290,
+        "num_sessions": 9244421,
+        "num_products": 166794,
+        "num_categories": 624,
+        "num_category_codes": 126,
+        "num_brands": 3445
+      },
+      "price_stats": {
+        "non_positive_price_count": 68673,
+        "negative_price_count": 0,
+        "min": 0.0,
+        "max": 2574.07,
+        "mean": 290.3237,
+        "median": 162.93
+      },
+      "missing_values": {
+        "event_time": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "event_type": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "product_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "category_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "category_code": {
+          "count": 13515609,
+          "pct": 31.8398
+        },
+        "brand": {
+          "count": 6113008,
+          "pct": 14.4009
+        },
+        "price": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "user_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "user_session": {
+          "count": 2,
+          "pct": 0.0
+        }
+      },
+      "duplicates": {
+        "exact_duplicate_rows": 30220,
+        "exact_duplicate_pct": 0.0712,
+        "duplicate_distinct_groups": 18099
+      },
+      "event_distribution": [
+        {
+          "event_type": "view",
+          "count": 40779399,
+          "pct": 96.0673
+        },
+        {
+          "event_type": "cart",
+          "count": 926516,
+          "pct": 2.1827
+        },
+        {
+          "event_type": "purchase",
+          "count": 742849,
+          "pct": 1.75
+        }
+      ],
+      "timestamp_distribution": {
+        "min_timestamp": "2019-10-01 00:00:00",
+        "max_timestamp": "2019-10-31 23:59:59",
+        "unparseable_count": 0,
+        "num_days": 31,
+        "daily_summary": [
+          {
+            "date": "2019-10-01",
+            "total_events": 1244245,
+            "views": 1208280,
+            "carts": 16658,
+            "purchases": 19307
+          },
+          {
+            "date": "2019-10-02",
+            "total_events": 1191328,
+            "views": 1154591,
+            "carts": 17268,
+            "purchases": 19469
+          },
+          {
+            "date": "2019-10-03",
+            "total_events": 1127303,
+            "views": 1088725,
+            "carts": 19323,
+            "purchases": 19255
+          },
+          {
+            "date": "2019-10-04",
+            "total_events": 1417190,
+            "views": 1346320,
+            "carts": 43829,
+            "purchases": 27041
+          },
+          {
+            "date": "2019-10-05",
+            "total_events": 1330339,
+            "views": 1271348,
+            "carts": 35497,
+            "purchases": 23494
+          },
+          {
+            "date": "2019-10-06",
+            "total_events": 1318379,
+            "views": 1264062,
+            "carts": 32146,
+            "purchases": 22171
+          },
+          {
+            "date": "2019-10-07",
+            "total_events": 1200531,
+            "views": 1161101,
+            "carts": 18052,
+            "purchases": 21378
+          },
+          {
+            "date": "2019-10-08",
+            "total_events": 1370633,
+            "views": 1329119,
+            "carts": 18442,
+            "purchases": 23072
+          },
+          {
+            "date": "2019-10-09",
+            "total_events": 1347543,
+            "views": 1306363,
+            "carts": 18432,
+            "purchases": 22748
+          },
+          {
+            "date": "2019-10-10",
+            "total_events": 1284077,
+            "views": 1243087,
+            "carts": 18997,
+            "purchases": 21993
+          },
+          {
+            "date": "2019-10-11",
+            "total_events": 1495343,
+            "views": 1447669,
+            "carts": 21450,
+            "purchases": 26224
+          },
+          {
+            "date": "2019-10-12",
+            "total_events": 1479896,
+            "views": 1433832,
+            "carts": 20691,
+            "purchases": 25373
+          },
+          {
+            "date": "2019-10-13",
+            "total_events": 1639071,
+            "views": 1584677,
+            "carts": 24833,
+            "purchases": 29561
+          },
+          {
+            "date": "2019-10-14",
+            "total_events": 1454702,
+            "views": 1381439,
+            "carts": 44858,
+            "purchases": 28405
+          },
+          {
+            "date": "2019-10-15",
+            "total_events": 1542225,
+            "views": 1466305,
+            "carts": 49548,
+            "purchases": 26372
+          },
+          {
+            "date": "2019-10-16",
+            "total_events": 1522390,
+            "views": 1445717,
+            "carts": 45279,
+            "purchases": 31394
+          },
+          {
+            "date": "2019-10-17",
+            "total_events": 1407007,
+            "views": 1338311,
+            "carts": 40378,
+            "purchases": 28318
+          },
+          {
+            "date": "2019-10-18",
+            "total_events": 1481799,
+            "views": 1415805,
+            "carts": 40144,
+            "purchases": 25850
+          },
+          {
+            "date": "2019-10-19",
+            "total_events": 1449293,
+            "views": 1385171,
+            "carts": 39465,
+            "purchases": 24657
+          },
+          {
+            "date": "2019-10-20",
+            "total_events": 1509992,
+            "views": 1444360,
+            "carts": 40534,
+            "purchases": 25098
+          },
+          {
+            "date": "2019-10-21",
+            "total_events": 1405416,
+            "views": 1343574,
+            "carts": 36675,
+            "purchases": 25167
+          },
+          {
+            "date": "2019-10-22",
+            "total_events": 1416872,
+            "views": 1354534,
+            "carts": 36953,
+            "purchases": 25385
+          },
+          {
+            "date": "2019-10-23",
+            "total_events": 1381126,
+            "views": 1319988,
+            "carts": 36407,
+            "purchases": 24731
+          },
+          {
+            "date": "2019-10-24",
+            "total_events": 1316501,
+            "views": 1256779,
+            "carts": 35723,
+            "purchases": 23999
+          },
+          {
+            "date": "2019-10-25",
+            "total_events": 1435328,
+            "views": 1374584,
+            "carts": 36815,
+            "purchases": 23929
+          },
+          {
+            "date": "2019-10-26",
+            "total_events": 1347268,
+            "views": 1289839,
+            "carts": 34776,
+            "purchases": 22653
+          },
+          {
+            "date": "2019-10-27",
+            "total_events": 1388553,
+            "views": 1330894,
+            "carts": 34256,
+            "purchases": 23403
+          },
+          {
+            "date": "2019-10-28",
+            "total_events": 1260880,
+            "views": 1221930,
+            "carts": 17838,
+            "purchases": 21112
+          },
+          {
+            "date": "2019-10-29",
+            "total_events": 1227910,
+            "views": 1190081,
+            "carts": 17455,
+            "purchases": 20374
+          },
+          {
+            "date": "2019-10-30",
+            "total_events": 1210145,
+            "views": 1172332,
+            "carts": 16996,
+            "purchases": 20817
+          },
+          {
+            "date": "2019-10-31",
+            "total_events": 1245479,
+            "views": 1208582,
+            "carts": 16798,
+            "purchases": 20099
+          }
+        ]
+      },
+      "session_statistics": {
+        "total_non_null_sessions": 9244421,
+        "purchase_sessions": 629560,
+        "non_purchase_sessions": 8614861,
+        "cart_sessions": 573097,
+        "len_1_sessions": 3269577,
+        "len_ge_2_sessions": 5974844,
+        "len_ge_5_sessions": 2678416,
+        "len_ge_5_purchase_sessions": 348655,
+        "min_len": 1,
+        "p10_len": 1.0,
+        "p25_len": 1.0,
+        "p50_len": 2.0,
+        "mean_len": 4.5918,
+        "p75_len": 5.0,
+        "p90_len": 10.0,
+        "p95_len": 16.0,
+        "p99_len": 32.0,
+        "max_len": 1159,
+        "mean_duration_sec": 1041.883,
+        "median_duration_sec": 63.0,
+        "p90_duration_sec": 716.0,
+        "max_duration_sec": 2640529.0
+      },
+      "customer_statistics": {
+        "total_customers": 3022290,
+        "purchasing_customers": 347118,
+        "multi_session_customers": 1546827,
+        "mean_sessions_per_customer": 3.0589,
+        "median_sessions_per_customer": 2.0,
+        "p90_sessions_per_customer": 7.0,
+        "max_sessions_per_customer": 7400,
+        "mean_events_per_customer": 14.0452,
+        "median_events_per_customer": 4.0
+      },
+      "class_imbalance": {
+        "session_positive_rate_pct": 6.8102,
+        "session_imbalance_ratio_neg_to_pos": 13.68,
+        "session_len_ge_5_positive_rate_pct": 13.0172,
+        "customer_positive_rate_pct": 11.4853
+      }
+    },
+    "november": {
+      "label": "REES46_2019_Nov",
+      "elapsed_seconds": 313.81,
+      "files": [
+        {
+          "path": "C:/Users/radhi/Downloads/archive (2)/2019-Nov.csv",
+          "size_bytes": 9006762395,
+          "size_gb": 8.3882
+        }
+      ],
+      "schema": [
+        {
+          "column": "event_time",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "event_type",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "product_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "category_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "category_code",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "brand",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "price",
+          "dtype": "DOUBLE"
+        },
+        {
+          "column": "user_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "user_session",
+          "dtype": "VARCHAR"
+        }
+      ],
+      "counts": {
+        "total_records": 67501979,
+        "num_customers": 3696117,
+        "num_sessions": 13776050,
+        "num_products": 190662,
+        "num_categories": 684,
+        "num_category_codes": 129,
+        "num_brands": 4201
+      },
+      "price_stats": {
+        "non_positive_price_count": 188088,
+        "negative_price_count": 0,
+        "min": 0.0,
+        "max": 2574.07,
+        "mean": 292.4593,
+        "median": 165.77
+      },
+      "missing_values": {
+        "event_time": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "event_type": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "product_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "category_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "category_code": {
+          "count": 21898171,
+          "pct": 32.4408
+        },
+        "brand": {
+          "count": 9218235,
+          "pct": 13.6562
+        },
+        "price": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "user_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "user_session": {
+          "count": 10,
+          "pct": 0.0
+        }
+      },
+      "duplicates": {
+        "exact_duplicate_rows": 100519,
+        "exact_duplicate_pct": 0.1489,
+        "duplicate_distinct_groups": 57553
+      },
+      "event_distribution": [
+        {
+          "event_type": "view",
+          "count": 63556110,
+          "pct": 94.1544
+        },
+        {
+          "event_type": "cart",
+          "count": 3028930,
+          "pct": 4.4872
+        },
+        {
+          "event_type": "purchase",
+          "count": 916939,
+          "pct": 1.3584
+        }
+      ],
+      "timestamp_distribution": {
+        "min_timestamp": "2019-11-01 00:00:00",
+        "max_timestamp": "2019-11-30 23:59:59",
+        "unparseable_count": 0,
+        "num_days": 30,
+        "daily_summary": [
+          {
+            "date": "2019-11-01",
+            "total_events": 1445360,
+            "views": 1403991,
+            "carts": 18911,
+            "purchases": 22458
+          },
+          {
+            "date": "2019-11-02",
+            "total_events": 1555538,
+            "views": 1514324,
+            "carts": 19350,
+            "purchases": 21864
+          },
+          {
+            "date": "2019-11-03",
+            "total_events": 1567774,
+            "views": 1525418,
+            "carts": 20211,
+            "purchases": 22145
+          },
+          {
+            "date": "2019-11-04",
+            "total_events": 1793128,
+            "views": 1744279,
+            "carts": 21960,
+            "purchases": 26889
+          },
+          {
+            "date": "2019-11-05",
+            "total_events": 1717244,
+            "views": 1673138,
+            "carts": 19231,
+            "purchases": 24875
+          },
+          {
+            "date": "2019-11-06",
+            "total_events": 1694821,
+            "views": 1649832,
+            "carts": 19670,
+            "purchases": 25319
+          },
+          {
+            "date": "2019-11-07",
+            "total_events": 1796833,
+            "views": 1752524,
+            "carts": 19446,
+            "purchases": 24863
+          },
+          {
+            "date": "2019-11-08",
+            "total_events": 1896402,
+            "views": 1793319,
+            "carts": 77369,
+            "purchases": 25714
+          },
+          {
+            "date": "2019-11-09",
+            "total_events": 1877906,
+            "views": 1785006,
+            "carts": 70132,
+            "purchases": 22768
+          },
+          {
+            "date": "2019-11-10",
+            "total_events": 1940575,
+            "views": 1846107,
+            "carts": 71590,
+            "purchases": 22878
+          },
+          {
+            "date": "2019-11-11",
+            "total_events": 2009390,
+            "views": 1909295,
+            "carts": 75164,
+            "purchases": 24931
+          },
+          {
+            "date": "2019-11-12",
+            "total_events": 1987569,
+            "views": 1895133,
+            "carts": 69711,
+            "purchases": 22725
+          },
+          {
+            "date": "2019-11-13",
+            "total_events": 2019165,
+            "views": 1924967,
+            "carts": 71650,
+            "purchases": 22548
+          },
+          {
+            "date": "2019-11-14",
+            "total_events": 3069726,
+            "views": 2877130,
+            "carts": 170472,
+            "purchases": 22124
+          },
+          {
+            "date": "2019-11-15",
+            "total_events": 6220416,
+            "views": 5737111,
+            "carts": 483305,
+            "purchases": 0
+          },
+          {
+            "date": "2019-11-16",
+            "total_events": 6502957,
+            "views": 6027932,
+            "carts": 406778,
+            "purchases": 68247
+          },
+          {
+            "date": "2019-11-17",
+            "total_events": 6395377,
+            "views": 5783241,
+            "carts": 426941,
+            "purchases": 185195
+          },
+          {
+            "date": "2019-11-18",
+            "total_events": 2021512,
+            "views": 1909778,
+            "carts": 83197,
+            "purchases": 28537
+          },
+          {
+            "date": "2019-11-19",
+            "total_events": 1728541,
+            "views": 1631029,
+            "carts": 72545,
+            "purchases": 24967
+          },
+          {
+            "date": "2019-11-20",
+            "total_events": 1700086,
+            "views": 1602735,
+            "carts": 72404,
+            "purchases": 24947
+          },
+          {
+            "date": "2019-11-21",
+            "total_events": 1677336,
+            "views": 1576489,
+            "carts": 75581,
+            "purchases": 25266
+          },
+          {
+            "date": "2019-11-22",
+            "total_events": 1568243,
+            "views": 1473840,
+            "carts": 70216,
+            "purchases": 24187
+          },
+          {
+            "date": "2019-11-23",
+            "total_events": 1561716,
+            "views": 1474657,
+            "carts": 64816,
+            "purchases": 22243
+          },
+          {
+            "date": "2019-11-24",
+            "total_events": 1591765,
+            "views": 1500493,
+            "carts": 68109,
+            "purchases": 23163
+          },
+          {
+            "date": "2019-11-25",
+            "total_events": 1593582,
+            "views": 1497322,
+            "carts": 71433,
+            "purchases": 24827
+          },
+          {
+            "date": "2019-11-26",
+            "total_events": 1654879,
+            "views": 1559008,
+            "carts": 71645,
+            "purchases": 24226
+          },
+          {
+            "date": "2019-11-27",
+            "total_events": 1646456,
+            "views": 1550616,
+            "carts": 71397,
+            "purchases": 24443
+          },
+          {
+            "date": "2019-11-28",
+            "total_events": 1658378,
+            "views": 1562532,
+            "carts": 71541,
+            "purchases": 24305
+          },
+          {
+            "date": "2019-11-29",
+            "total_events": 1854426,
+            "views": 1729925,
+            "carts": 92394,
+            "purchases": 32107
+          },
+          {
+            "date": "2019-11-30",
+            "total_events": 1754878,
+            "views": 1644939,
+            "carts": 81761,
+            "purchases": 28178
+          }
+        ]
+      },
+      "session_statistics": {
+        "total_non_null_sessions": 13776050,
+        "purchase_sessions": 773214,
+        "non_purchase_sessions": 13002836,
+        "cart_sessions": 1743342,
+        "len_1_sessions": 5000967,
+        "len_ge_2_sessions": 8775083,
+        "len_ge_5_sessions": 4131971,
+        "len_ge_5_purchase_sessions": 475857,
+        "min_len": 1,
+        "p10_len": 1.0,
+        "p25_len": 1.0,
+        "p50_len": 2.0,
+        "mean_len": 4.9,
+        "p75_len": 5.0,
+        "p90_len": 11.0,
+        "p95_len": 17.0,
+        "p99_len": 36.0,
+        "max_len": 4128,
+        "mean_duration_sec": 931.1024,
+        "median_duration_sec": 60.0,
+        "p90_duration_sec": 798.0,
+        "max_duration_sec": 2538224.0
+      },
+      "customer_statistics": {
+        "total_customers": 3696117,
+        "purchasing_customers": 441638,
+        "multi_session_customers": 2056945,
+        "mean_sessions_per_customer": 3.7273,
+        "median_sessions_per_customer": 2.0,
+        "p90_sessions_per_customer": 8.0,
+        "max_sessions_per_customer": 22542,
+        "mean_events_per_customer": 18.2629,
+        "median_events_per_customer": 5.0
+      },
+      "class_imbalance": {
+        "session_positive_rate_pct": 5.6127,
+        "session_imbalance_ratio_neg_to_pos": 16.82,
+        "session_len_ge_5_positive_rate_pct": 11.5165,
+        "customer_positive_rate_pct": 11.9487
+      }
+    },
+    "combined": {
+      "label": "REES46_Combined_Oct_Nov",
+      "elapsed_seconds": 577.96,
+      "files": [
+        {
+          "path": "C:/Users/radhi/Downloads/archive (2)/2019-Oct.csv",
+          "size_bytes": 5668612855,
+          "size_gb": 5.2793
+        },
+        {
+          "path": "C:/Users/radhi/Downloads/archive (2)/2019-Nov.csv",
+          "size_bytes": 9006762395,
+          "size_gb": 8.3882
+        }
+      ],
+      "schema": [
+        {
+          "column": "event_time",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "event_type",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "product_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "category_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "category_code",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "brand",
+          "dtype": "VARCHAR"
+        },
+        {
+          "column": "price",
+          "dtype": "DOUBLE"
+        },
+        {
+          "column": "user_id",
+          "dtype": "BIGINT"
+        },
+        {
+          "column": "user_session",
+          "dtype": "VARCHAR"
+        }
+      ],
+      "counts": {
+        "total_records": 109950743,
+        "num_customers": 5316649,
+        "num_sessions": 23016650,
+        "num_products": 206876,
+        "num_categories": 691,
+        "num_category_codes": 129,
+        "num_brands": 4303
+      },
+      "price_stats": {
+        "non_positive_price_count": 256761,
+        "negative_price_count": 0,
+        "min": 0.0,
+        "max": 2574.07,
+        "mean": 291.6348,
+        "median": 164.93
+      },
+      "missing_values": {
+        "event_time": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "event_type": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "product_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "category_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "category_code": {
+          "count": 35413780,
+          "pct": 32.2088
+        },
+        "brand": {
+          "count": 15331243,
+          "pct": 13.9437
+        },
+        "price": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "user_id": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "user_session": {
+          "count": 12,
+          "pct": 0.0
+        }
+      },
+      "duplicates": {
+        "exact_duplicate_rows": 130739,
+        "exact_duplicate_pct": 0.1189,
+        "duplicate_distinct_groups": 75652
+      },
+      "event_distribution": [
+        {
+          "event_type": "view",
+          "count": 104335509,
+          "pct": 94.893
+        },
+        {
+          "event_type": "cart",
+          "count": 3955446,
+          "pct": 3.5975
+        },
+        {
+          "event_type": "purchase",
+          "count": 1659788,
+          "pct": 1.5096
+        }
+      ],
+      "timestamp_distribution": {
+        "min_timestamp": "2019-10-01 00:00:00",
+        "max_timestamp": "2019-11-30 23:59:59",
+        "unparseable_count": 0,
+        "num_days": 61,
+        "daily_summary": [
+          {
+            "date": "2019-10-01",
+            "total_events": 1244245,
+            "views": 1208280,
+            "carts": 16658,
+            "purchases": 19307
+          },
+          {
+            "date": "2019-10-02",
+            "total_events": 1191328,
+            "views": 1154591,
+            "carts": 17268,
+            "purchases": 19469
+          },
+          {
+            "date": "2019-10-03",
+            "total_events": 1127303,
+            "views": 1088725,
+            "carts": 19323,
+            "purchases": 19255
+          },
+          {
+            "date": "2019-10-04",
+            "total_events": 1417190,
+            "views": 1346320,
+            "carts": 43829,
+            "purchases": 27041
+          },
+          {
+            "date": "2019-10-05",
+            "total_events": 1330339,
+            "views": 1271348,
+            "carts": 35497,
+            "purchases": 23494
+          },
+          {
+            "date": "2019-10-06",
+            "total_events": 1318379,
+            "views": 1264062,
+            "carts": 32146,
+            "purchases": 22171
+          },
+          {
+            "date": "2019-10-07",
+            "total_events": 1200531,
+            "views": 1161101,
+            "carts": 18052,
+            "purchases": 21378
+          },
+          {
+            "date": "2019-10-08",
+            "total_events": 1370633,
+            "views": 1329119,
+            "carts": 18442,
+            "purchases": 23072
+          },
+          {
+            "date": "2019-10-09",
+            "total_events": 1347543,
+            "views": 1306363,
+            "carts": 18432,
+            "purchases": 22748
+          },
+          {
+            "date": "2019-10-10",
+            "total_events": 1284077,
+            "views": 1243087,
+            "carts": 18997,
+            "purchases": 21993
+          },
+          {
+            "date": "2019-10-11",
+            "total_events": 1495343,
+            "views": 1447669,
+            "carts": 21450,
+            "purchases": 26224
+          },
+          {
+            "date": "2019-10-12",
+            "total_events": 1479896,
+            "views": 1433832,
+            "carts": 20691,
+            "purchases": 25373
+          },
+          {
+            "date": "2019-10-13",
+            "total_events": 1639071,
+            "views": 1584677,
+            "carts": 24833,
+            "purchases": 29561
+          },
+          {
+            "date": "2019-10-14",
+            "total_events": 1454702,
+            "views": 1381439,
+            "carts": 44858,
+            "purchases": 28405
+          },
+          {
+            "date": "2019-10-15",
+            "total_events": 1542225,
+            "views": 1466305,
+            "carts": 49548,
+            "purchases": 26372
+          },
+          {
+            "date": "2019-10-16",
+            "total_events": 1522390,
+            "views": 1445717,
+            "carts": 45279,
+            "purchases": 31394
+          },
+          {
+            "date": "2019-10-17",
+            "total_events": 1407007,
+            "views": 1338311,
+            "carts": 40378,
+            "purchases": 28318
+          },
+          {
+            "date": "2019-10-18",
+            "total_events": 1481799,
+            "views": 1415805,
+            "carts": 40144,
+            "purchases": 25850
+          },
+          {
+            "date": "2019-10-19",
+            "total_events": 1449293,
+            "views": 1385171,
+            "carts": 39465,
+            "purchases": 24657
+          },
+          {
+            "date": "2019-10-20",
+            "total_events": 1509992,
+            "views": 1444360,
+            "carts": 40534,
+            "purchases": 25098
+          },
+          {
+            "date": "2019-10-21",
+            "total_events": 1405416,
+            "views": 1343574,
+            "carts": 36675,
+            "purchases": 25167
+          },
+          {
+            "date": "2019-10-22",
+            "total_events": 1416872,
+            "views": 1354534,
+            "carts": 36953,
+            "purchases": 25385
+          },
+          {
+            "date": "2019-10-23",
+            "total_events": 1381126,
+            "views": 1319988,
+            "carts": 36407,
+            "purchases": 24731
+          },
+          {
+            "date": "2019-10-24",
+            "total_events": 1316501,
+            "views": 1256779,
+            "carts": 35723,
+            "purchases": 23999
+          },
+          {
+            "date": "2019-10-25",
+            "total_events": 1435328,
+            "views": 1374584,
+            "carts": 36815,
+            "purchases": 23929
+          },
+          {
+            "date": "2019-10-26",
+            "total_events": 1347268,
+            "views": 1289839,
+            "carts": 34776,
+            "purchases": 22653
+          },
+          {
+            "date": "2019-10-27",
+            "total_events": 1388553,
+            "views": 1330894,
+            "carts": 34256,
+            "purchases": 23403
+          },
+          {
+            "date": "2019-10-28",
+            "total_events": 1260880,
+            "views": 1221930,
+            "carts": 17838,
+            "purchases": 21112
+          },
+          {
+            "date": "2019-10-29",
+            "total_events": 1227910,
+            "views": 1190081,
+            "carts": 17455,
+            "purchases": 20374
+          },
+          {
+            "date": "2019-10-30",
+            "total_events": 1210145,
+            "views": 1172332,
+            "carts": 16996,
+            "purchases": 20817
+          },
+          {
+            "date": "2019-10-31",
+            "total_events": 1245479,
+            "views": 1208582,
+            "carts": 16798,
+            "purchases": 20099
+          },
+          {
+            "date": "2019-11-01",
+            "total_events": 1445360,
+            "views": 1403991,
+            "carts": 18911,
+            "purchases": 22458
+          },
+          {
+            "date": "2019-11-02",
+            "total_events": 1555538,
+            "views": 1514324,
+            "carts": 19350,
+            "purchases": 21864
+          },
+          {
+            "date": "2019-11-03",
+            "total_events": 1567774,
+            "views": 1525418,
+            "carts": 20211,
+            "purchases": 22145
+          },
+          {
+            "date": "2019-11-04",
+            "total_events": 1793128,
+            "views": 1744279,
+            "carts": 21960,
+            "purchases": 26889
+          },
+          {
+            "date": "2019-11-05",
+            "total_events": 1717244,
+            "views": 1673138,
+            "carts": 19231,
+            "purchases": 24875
+          },
+          {
+            "date": "2019-11-06",
+            "total_events": 1694821,
+            "views": 1649832,
+            "carts": 19670,
+            "purchases": 25319
+          },
+          {
+            "date": "2019-11-07",
+            "total_events": 1796833,
+            "views": 1752524,
+            "carts": 19446,
+            "purchases": 24863
+          },
+          {
+            "date": "2019-11-08",
+            "total_events": 1896402,
+            "views": 1793319,
+            "carts": 77369,
+            "purchases": 25714
+          },
+          {
+            "date": "2019-11-09",
+            "total_events": 1877906,
+            "views": 1785006,
+            "carts": 70132,
+            "purchases": 22768
+          },
+          {
+            "date": "2019-11-10",
+            "total_events": 1940575,
+            "views": 1846107,
+            "carts": 71590,
+            "purchases": 22878
+          },
+          {
+            "date": "2019-11-11",
+            "total_events": 2009390,
+            "views": 1909295,
+            "carts": 75164,
+            "purchases": 24931
+          },
+          {
+            "date": "2019-11-12",
+            "total_events": 1987569,
+            "views": 1895133,
+            "carts": 69711,
+            "purchases": 22725
+          },
+          {
+            "date": "2019-11-13",
+            "total_events": 2019165,
+            "views": 1924967,
+            "carts": 71650,
+            "purchases": 22548
+          },
+          {
+            "date": "2019-11-14",
+            "total_events": 3069726,
+            "views": 2877130,
+            "carts": 170472,
+            "purchases": 22124
+          },
+          {
+            "date": "2019-11-15",
+            "total_events": 6220416,
+            "views": 5737111,
+            "carts": 483305,
+            "purchases": 0
+          },
+          {
+            "date": "2019-11-16",
+            "total_events": 6502957,
+            "views": 6027932,
+            "carts": 406778,
+            "purchases": 68247
+          },
+          {
+            "date": "2019-11-17",
+            "total_events": 6395377,
+            "views": 5783241,
+            "carts": 426941,
+            "purchases": 185195
+          },
+          {
+            "date": "2019-11-18",
+            "total_events": 2021512,
+            "views": 1909778,
+            "carts": 83197,
+            "purchases": 28537
+          },
+          {
+            "date": "2019-11-19",
+            "total_events": 1728541,
+            "views": 1631029,
+            "carts": 72545,
+            "purchases": 24967
+          },
+          {
+            "date": "2019-11-20",
+            "total_events": 1700086,
+            "views": 1602735,
+            "carts": 72404,
+            "purchases": 24947
+          },
+          {
+            "date": "2019-11-21",
+            "total_events": 1677336,
+            "views": 1576489,
+            "carts": 75581,
+            "purchases": 25266
+          },
+          {
+            "date": "2019-11-22",
+            "total_events": 1568243,
+            "views": 1473840,
+            "carts": 70216,
+            "purchases": 24187
+          },
+          {
+            "date": "2019-11-23",
+            "total_events": 1561716,
+            "views": 1474657,
+            "carts": 64816,
+            "purchases": 22243
+          },
+          {
+            "date": "2019-11-24",
+            "total_events": 1591765,
+            "views": 1500493,
+            "carts": 68109,
+            "purchases": 23163
+          },
+          {
+            "date": "2019-11-25",
+            "total_events": 1593582,
+            "views": 1497322,
+            "carts": 71433,
+            "purchases": 24827
+          },
+          {
+            "date": "2019-11-26",
+            "total_events": 1654879,
+            "views": 1559008,
+            "carts": 71645,
+            "purchases": 24226
+          },
+          {
+            "date": "2019-11-27",
+            "total_events": 1646456,
+            "views": 1550616,
+            "carts": 71397,
+            "purchases": 24443
+          },
+          {
+            "date": "2019-11-28",
+            "total_events": 1658378,
+            "views": 1562532,
+            "carts": 71541,
+            "purchases": 24305
+          },
+          {
+            "date": "2019-11-29",
+            "total_events": 1854426,
+            "views": 1729925,
+            "carts": 92394,
+            "purchases": 32107
+          },
+          {
+            "date": "2019-11-30",
+            "total_events": 1754878,
+            "views": 1644939,
+            "carts": 81761,
+            "purchases": 28178
+          }
+        ]
+      },
+      "session_statistics": {
+        "total_non_null_sessions": 23016650,
+        "purchase_sessions": 1402758,
+        "non_purchase_sessions": 21613892,
+        "cart_sessions": 2316432,
+        "len_1_sessions": 8267152,
+        "len_ge_2_sessions": 14749498,
+        "len_ge_5_sessions": 6810709,
+        "len_ge_5_purchase_sessions": 824510,
+        "min_len": 1,
+        "p10_len": 1.0,
+        "p25_len": 1.0,
+        "p50_len": 2.0,
+        "mean_len": 4.777,
+        "p75_len": 5.0,
+        "p90_len": 11.0,
+        "p95_len": 17.0,
+        "p99_len": 35.0,
+        "max_len": 4128,
+        "mean_duration_sec": 1100.3865,
+        "median_duration_sec": 61.0,
+        "p90_duration_sec": 764.0,
+        "max_duration_sec": 5248873.0
+      },
+      "customer_statistics": {
+        "total_customers": 5316649,
+        "purchasing_customers": 697470,
+        "multi_session_customers": 3058927,
+        "mean_sessions_per_customer": 4.3293,
+        "median_sessions_per_customer": 2.0,
+        "p90_sessions_per_customer": 10.0,
+        "max_sessions_per_customer": 22542,
+        "mean_events_per_customer": 20.6805,
+        "median_events_per_customer": 5.0
+      },
+      "class_imbalance": {
+        "session_positive_rate_pct": 6.0945,
+        "session_imbalance_ratio_neg_to_pos": 15.41,
+        "session_len_ge_5_positive_rate_pct": 12.1061,
+        "customer_positive_rate_pct": 13.1186
+      }
+    },
+    "cross_month_overlap": {
+      "shared_users_oct_nov": 1401758,
+      "shared_sessions_oct_nov": 3821
+    }
+  },
+  "secondary_and_other": {
+    "secondary_dataset": {
+      "name": "Synerise RecSys Challenge 2025",
+      "expected_local_dir": "C:\\Users\\radhi\\final year project\\SeqVisionX\\datasets\\synerise_recsys_2025",
+      "present_locally": false,
+      "files_found": []
+    },
+    "other_candidates": [
+      {
+        "path": "C:\\Users\\radhi\\Downloads\\archive (1).zip",
+        "entries": [
+          {
+            "name": "ecommerce_clickstream_transactions.csv",
+            "size_bytes": 3927793
+          }
+        ],
+        "sample_lines": [
+          "UserID,SessionID,Timestamp,EventType,ProductID,Amount,Outcome",
+          "1,1,2024-07-07 18:00:26.959902,page_view,,,",
+          "1,1,2024-03-05 22:01:00.072000,page_view,,,",
+          "1,1,2024-03-23 22:08:10.568453,product_view,prod_8199,,",
+          "1,1,2024-03-12 00:32:05.495638,add_to_cart,prod_4112,,",
+          "1,1,2024-02-25 22:43:01.318876,add_to_cart,prod_3354,,"
+        ]
+      }
+    ]
+  }
+}

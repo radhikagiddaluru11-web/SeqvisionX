@@ -1,0 +1,28 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.tmp_duckdb*/
+
+# Environment variables
+.env
+api/.env
+frontend/.env
+
+# Datasets & Temporary Uploads (large local files excluded from VCS)
+datasets/raw/
+datasets/processed/
+datasets/uploads/*
+!datasets/uploads/.gitkeep
+results/predictions/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
