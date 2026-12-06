@@ -1,0 +1,179 @@
+{
+  "selected_external_dataset": "Retailrocket Recommender System Dataset",
+  "compatibility_verdict": "PARTIALLY_COMPATIBLE",
+  "candidates_compared": [
+    {
+      "dataset": "Retailrocket Recommender System Dataset",
+      "selected": true,
+      "source_url": "https://huggingface.co/datasets/DanielKiani/RetailRocket-Recommender-Data (mirror of Kaggle retailrocket/ecommerce-dataset)",
+      "license": "CC BY-NC-SA 4.0 (NonCommercial ShareAlike)",
+      "events": [
+        "view",
+        "addtocart",
+        "transaction"
+      ],
+      "has_explicit_purchase": true,
+      "has_explicit_cart": true,
+      "has_visitor_id": true,
+      "has_session_id": false,
+      "session_reconstruction": "30-minute inactivity timeout per visitorid",
+      "has_timestamps": "Unix milliseconds (May-Sep 2015, ~138 days)",
+      "has_product_id": true,
+      "has_category": "Hierarchical tree (category_tree.csv + property 'categoryid', hashed integers)",
+      "has_brand": false,
+      "has_unobfuscated_price": false,
+      "notes": "Hashed property 790 ('n...') lacks documented currency/scaling factor; no brand column."
+    },
+    {
+      "dataset": "Yoochoose / RecSys Challenge 2015",
+      "selected": false,
+      "source_url": "https://www.scidb.cn/en/detail?dataId=1497277685655781378",
+      "license": "CC0 (Public Domain archive)",
+      "events": [
+        "click",
+        "buy"
+      ],
+      "has_explicit_purchase": true,
+      "has_explicit_cart": false,
+      "has_visitor_id": false,
+      "has_session_id": true,
+      "has_timestamps": "ISO timestamps (Apr-Sep 2014)",
+      "has_product_id": true,
+      "has_category": "Categorical token (mostly 0/hashed)",
+      "has_brand": false,
+      "has_unobfuscated_price": false,
+      "notes": "Excluded: lacks intermediate add-to-cart actions and persistent customer IDs across sessions."
+    },
+    {
+      "dataset": "Coveo Shopper Intent Prediction (Nature 2020)",
+      "selected": false,
+      "source_url": "https://github.com/coveooss/shopper-intent-prediction-nature-2020",
+      "license": "Academic research agreement (form-gated full release)",
+      "events": [
+        "detail",
+        "add",
+        "purchase",
+        "remove",
+        "click"
+      ],
+      "has_explicit_purchase": true,
+      "has_explicit_cart": true,
+      "has_visitor_id": false,
+      "has_session_id": true,
+      "notes": "Excluded: bulk archive requires manual form submission; lacks cross-session user_id."
+    },
+    {
+      "dataset": "Synerise RecSys Challenge 2025",
+      "selected": false,
+      "source_url": "Local folder missing (datasets/synerise_recsys_2025)",
+      "license": "Competition research license",
+      "events": [
+        "page_visit",
+        "add_to_cart",
+        "product_buy"
+      ],
+      "has_explicit_purchase": true,
+      "has_explicit_cart": true,
+      "has_visitor_id": true,
+      "notes": "Excluded: local files unavailable and offline pipeline cannot fetch private competition files."
+    }
+  ],
+  "raw_statistics": {
+    "total_events": 2756101,
+    "unique_visitors": 1407580,
+    "unique_items": 235061,
+    "critical_null_count": 0,
+    "min_timestamp_ms": 1430622004384,
+    "max_timestamp_ms": 1442545187788,
+    "span_days": 138.0,
+    "category_tree_total": 1669,
+    "category_tree_roots": 25,
+    "event_breakdown": {
+      "view": {
+        "count": 2664312,
+        "pct": 96.6696,
+        "unique_visitors": 1404179,
+        "unique_items": 234838,
+        "nonnull_transactionid": 0
+      },
+      "addtocart": {
+        "count": 69332,
+        "pct": 2.5156,
+        "unique_visitors": 37722,
+        "unique_items": 23903,
+        "nonnull_transactionid": 0
+      },
+      "transaction": {
+        "count": 22457,
+        "pct": 0.8148,
+        "unique_visitors": 11719,
+        "unique_items": 12025,
+        "nonnull_transactionid": 22457
+      }
+    },
+    "top_item_properties": [
+      {
+        "property": "888",
+        "count": 3000398
+      },
+      {
+        "property": "790",
+        "count": 1790516
+      },
+      {
+        "property": "available",
+        "count": 1503639
+      },
+      {
+        "property": "categoryid",
+        "count": 788214
+      },
+      {
+        "property": "6",
+        "count": 631471
+      },
+      {
+        "property": "283",
+        "count": 597419
+      },
+      {
+        "property": "776",
+        "count": 574220
+      },
+      {
+        "property": "678",
+        "count": 481966
+      },
+      {
+        "property": "364",
+        "count": 476486
+      },
+      {
+        "property": "202",
+        "count": 448938
+      }
+    ]
+  },
+  "semantic_audit": {
+    "event_types_equivalent": true,
+    "purchase_events_explicit": true,
+    "session_reconstruction_required": true,
+    "customer_history_available": true,
+    "timestamps_reliable": true,
+    "leakage_free_label_possible": true,
+    "observed_prefix_constructible": true,
+    "missing_or_incompatible_domains": [
+      "brand column completely absent (7 REES46 brand features unavailable)",
+      "price unverified/obfuscated (property 790 'n...' scaled in unknown currency; 16 REES46 price features non-transferable)",
+      "REES46 integer category/brand encodings & target priors incompatible with Retailrocket category IDs (19 structural/prior/ID features)",
+      "EASPNetV3 integer embedding vocabulary (sequence_vocabs.json) strictly bound to REES46 category/brand tokens"
+    ]
+  },
+  "zero_shot_v3_transfer_allowed": false,
+  "zero_shot_rejection_reason": "NOT_EVALUATED \u2014 INCOMPATIBLE_INPUT_OR_LABEL_SEMANTICS: Frozen 125-feature Phase 10 checkpoints require brand IDs, USD-scale price statistics, and REES46 category/brand target priors that do not exist or lack verified units in Retailrocket.",
+  "feature_mapping_counts": {
+    "directly_mapped": 83,
+    "approximated_domain_local": 11,
+    "unavailable_or_incompatible": 31
+  }
+}

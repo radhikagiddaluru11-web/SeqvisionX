@@ -1,0 +1,15 @@
+{
+  "dataset": "Retailrocket Recommender System Dataset",
+  "dedup_events": 2755641,
+  "bot_users_filtered_gt100_sess": 68,
+  "clean_events": 2698786,
+  "total_sessions": 1749877,
+  "total_purchase_sessions": 13446,
+  "overall_session_positive_rate": 0.007684,
+  "min_pre_purchase_len_filter": 5,
+  "eligible_sessions_count": 57934,
+  "eligible_purchase_sessions": 3463,
+  "eligible_positive_rate": 0.059775,
+  "eligible_unique_visitors": 48320,
+  "missing_category_event_rate": 0.0931
+}

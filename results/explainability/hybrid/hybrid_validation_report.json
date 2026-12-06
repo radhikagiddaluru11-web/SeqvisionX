@@ -1,0 +1,77 @@
+{
+  "model_identifier": "hybrid_easp_lgbm",
+  "fusion_weights": {
+    "w_easp_net": 0.15,
+    "w_lightgbm": 0.85
+  },
+  "validation_split_only": true,
+  "n_validation_samples_tested": 8,
+  "step_completeness_table": [
+    {
+      "steps": 50,
+      "mean_completeness_error_logit": 1.6978687433229223e-05,
+      "max_completeness_error_logit": 3.1857805354640334e-05,
+      "mean_relative_error": 5.677047282546464e-05,
+      "max_prob_reconstruction_error": 7.706086801451129e-06,
+      "mean_prob_reconstruction_error": 1.6446690286934205e-06,
+      "mean_cpu_ms_per_sample": 537.8
+    },
+    {
+      "steps": 100,
+      "mean_completeness_error_logit": 3.6254942101156956e-06,
+      "max_completeness_error_logit": 9.361229216270361e-06,
+      "mean_relative_error": 1.895522931369457e-05,
+      "max_prob_reconstruction_error": 6.49498521632097e-07,
+      "mean_prob_reconstruction_error": 2.1414560374142036e-07,
+      "mean_cpu_ms_per_sample": 989.2
+    },
+    {
+      "steps": 200,
+      "mean_completeness_error_logit": 4.364617182183589e-06,
+      "max_completeness_error_logit": 1.787319748980387e-05,
+      "mean_relative_error": 1.9511918535401335e-05,
+      "max_prob_reconstruction_error": 1.4500769286857063e-06,
+      "mean_prob_reconstruction_error": 4.006213890042805e-07,
+      "mean_cpu_ms_per_sample": 2080.8
+    }
+  ],
+  "attribution_stability_cosine": {
+    "steps_50_vs_200": 1.0,
+    "steps_100_vs_200": 1.0
+  },
+  "max_prediction_reconstruction_error": 0.0,
+  "max_two_player_shapley_prob_error": 9.999999999975306e-07,
+  "max_component_logit_sum_error": 1.3877787807814457e-16,
+  "determinism_max_diff": 0.0,
+  "permuted_df_alignment_diff": 0.0,
+  "padding_tail_attribution": 0.0,
+  "padding_corruption_invariance_diff": 0.0,
+  "attention_mask_padded_weight_sum": 0.0,
+  "future_prefix_leakage_diff": 0.0,
+  "baseline_sensitivity": {
+    "train_reference_completeness_abs": 8.005602027016945e-06,
+    "train_reference_baseline_prob": 0.068629,
+    "padding_aware_median_completeness_abs": 0.0009639810626033141,
+    "padding_aware_median_baseline_prob": 0.070432,
+    "zero_completeness_abs": 0.0009463719979659335,
+    "zero_baseline_prob": 0.070748,
+    "cosine_train_ref_vs_padding_aware": 0.9934,
+    "cosine_zero_vs_padding_aware": 1.0
+  },
+  "numerical_stability": true,
+  "checks": {
+    "hybrid_prediction_reconstruction": true,
+    "attribution_completeness_50_100_200": true,
+    "component_output_consistency": true,
+    "fusion_weight_consistency": true,
+    "repeat_run_determinism": true,
+    "feature_order_preservation": true,
+    "padding_invariance": true,
+    "attention_mask_correctness": true,
+    "no_future_event_leakage": true,
+    "baseline_sensitivity_evaluated": true,
+    "numerical_stability": true,
+    "attribution_stability": true
+  },
+  "all_checks_passed": true
+}

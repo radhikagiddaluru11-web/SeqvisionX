@@ -1,0 +1,8 @@
+{
+  "unauthenticated_datasets_status": 401,
+  "registration_status": 201,
+  "analyst_admin_rbac_status": 403,
+  "refresh_rotation_status": 200,
+  "refresh_replay_detection_status": 401,
+  "passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "model_identifier": "opt_lightgbm_v2",
+  "validation_split_only": true,
+  "n_samples_tested": 50,
+  "n_features_schema": 89,
+  "completion_ratio_excluded": true,
+  "output_space": "log_odds_margin",
+  "max_margin_additivity_error": 4.884981308350689e-15,
+  "max_prob_additivity_error": 5.551115123125783e-16,
+  "shuffled_column_alignment_diff": 0.0,
+  "determinism_repeat_diff": 0.0,
+  "negative_guard_checks": {
+    "missing_column_rejected": true,
+    "nan_rejected": true,
+    "wrong_shape_rejected": true,
+    "partial_tmp_checkpoint_rejected": true,
+    "zero_byte_checkpoint_rejected": true
+  },
+  "all_checks_passed": true
+}

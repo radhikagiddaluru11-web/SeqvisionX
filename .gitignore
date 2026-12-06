@@ -14,6 +14,7 @@ frontend/.env
 # Datasets & Temporary Uploads (large local files excluded from VCS)
 datasets/raw/
 datasets/processed/
+datasets/external/
 datasets/uploads/*
 !datasets/uploads/.gitkeep
 results/predictions/
@@ -26,3 +27,21 @@ frontend/dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Phase 18 Production Storage, DB, Logs, Backups & Secret Env Files
+storage/
+backups/
+logs/
+*.db
+*.sqlite
+*.sqlite3*
+.env
+.env.*
+!.env.example
+!.env.*.example
+api/.env
+api/.env.*
+!api/.env.example
+Review/.env
+Review/dist/
+Review/node_modules/

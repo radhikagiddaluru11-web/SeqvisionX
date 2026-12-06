@@ -1,0 +1,49 @@
+{
+  "all_steps_passed": true,
+  "steps": [
+    {
+      "step": "landing_showcase",
+      "passed": true
+    },
+    {
+      "step": "overview_empty_state",
+      "passed": true
+    },
+    {
+      "step": "dataset_upload_profile_schema_prepare",
+      "passed": true
+    },
+    {
+      "step": "sequence_prefix_inspection",
+      "passed": true
+    },
+    {
+      "step": "purchase_and_early_prediction",
+      "passed": true
+    },
+    {
+      "step": "explainable_ai_shap_ig",
+      "passed": true
+    },
+    {
+      "step": "model_comparison",
+      "passed": true
+    },
+    {
+      "step": "monitoring_drift_governance",
+      "passed": true
+    },
+    {
+      "step": "overview_populated_charts",
+      "passed": true
+    },
+    {
+      "step": "research_methodology",
+      "passed": true
+    },
+    {
+      "step": "cleanup_delete_dataset",
+      "passed": true
+    }
+  ]
+}

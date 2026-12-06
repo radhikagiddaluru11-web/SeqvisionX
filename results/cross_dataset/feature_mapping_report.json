@@ -1,0 +1,842 @@
+{
+  "source_schema_count": 125,
+  "counts": {
+    "directly_mapped": 83,
+    "approximated_domain_local": 11,
+    "unavailable_or_incompatible": 31
+  },
+  "common_behavioural_cols": [
+    "log_prefix_len",
+    "cart_to_view_ratio",
+    "cart_share",
+    "n_unique_products",
+    "repeated_events_total",
+    "max_product_repeat_count",
+    "product_exploration_diversity",
+    "prefix_duration_sec",
+    "log_prefix_duration",
+    "mean_inter_event_sec",
+    "std_inter_event_sec",
+    "median_inter_event_sec",
+    "last_inter_event_sec",
+    "first_inter_event_sec",
+    "browsing_freq_per_min",
+    "dwell_acceleration",
+    "time_since_last_cart_sec",
+    "hour_sin",
+    "hour_cos",
+    "trans_c_to_v",
+    "trans_c_to_c",
+    "trans_v_to_v_rate",
+    "trans_v_to_c_rate",
+    "trans_c_to_v_rate",
+    "same_prod_v_to_c",
+    "same_prod_v_to_v",
+    "cart_decay_60s",
+    "cart_decay_1800s",
+    "view_decay_60s",
+    "view_decay_300s",
+    "longest_cart_streak",
+    "late_prod_revisit_ratio",
+    "first_event_is_cart",
+    "last2_cart_count",
+    "last_prod_repeat_count",
+    "mean_prod_cum_freq",
+    "cart_prod_cum_freq_max",
+    "is_last_cart_on_repeat_prod",
+    "first_cart_rel_pos",
+    "last_cart_rel_pos",
+    "cart_span_ratio",
+    "tail3_cart_ratio",
+    "tail5_cart_count",
+    "tail3_max_prod_freq",
+    "cart_to_view_decay_60s",
+    "cart_to_view_decay_300s",
+    "view_decay_1800s",
+    "last3_mean_dt",
+    "last_to_mean_dt_ratio",
+    "dt_cv",
+    "zero_dt_ratio",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend",
+    "u_prior_24h_sessions",
+    "u_prior_72h_sessions",
+    "u_prior_7d_sessions",
+    "u_hours_since_last_sess",
+    "u_prior_7d_views",
+    "u_prior_7d_carts",
+    "u_prior_7d_purchases",
+    "u_prior_24h_carts",
+    "u_prior_24h_purchases",
+    "u_prior_7d_purch_rate",
+    "u_prior_7d_cart_to_view",
+    "u_last_sess_had_cart",
+    "u_last_sess_had_purch",
+    "u_last_sess_n_events",
+    "u_last_sess_duration_sec",
+    "u_mean_prior_sess_events",
+    "views_after_last_cart",
+    "views_before_first_cart",
+    "last_ev_view_after_cart",
+    "cart_rate_per_min",
+    "cart_decay_10s",
+    "view_decay_10s",
+    "dt_iqr",
+    "min_inter_event_sec",
+    "second_max_prod_freq",
+    "prod_revisit_concentration",
+    "u_prior_revisited_prod_cnt",
+    "u_prior_carted_prod_match_cnt",
+    "u_prior_purchased_prod_match_cnt"
+  ],
+  "retailrocket_local_extra_cols": [
+    "n_unique_categories",
+    "category_diversity",
+    "category_entropy",
+    "missing_cat_ratio",
+    "cat1_switch_count",
+    "cat1_switch_rate",
+    "cat2_switch_rate",
+    "cat1_hhi",
+    "last_cat_is_unknown",
+    "last_cat_match_dom",
+    "u_prior_cat_match_cnt"
+  ],
+  "retailrocket_native_feature_cols": [
+    "log_prefix_len",
+    "cart_to_view_ratio",
+    "cart_share",
+    "n_unique_products",
+    "n_unique_categories",
+    "repeated_events_total",
+    "max_product_repeat_count",
+    "product_exploration_diversity",
+    "category_diversity",
+    "category_entropy",
+    "missing_cat_ratio",
+    "prefix_duration_sec",
+    "log_prefix_duration",
+    "mean_inter_event_sec",
+    "std_inter_event_sec",
+    "median_inter_event_sec",
+    "last_inter_event_sec",
+    "first_inter_event_sec",
+    "browsing_freq_per_min",
+    "dwell_acceleration",
+    "time_since_last_cart_sec",
+    "hour_sin",
+    "hour_cos",
+    "trans_c_to_v",
+    "trans_c_to_c",
+    "trans_v_to_v_rate",
+    "trans_v_to_c_rate",
+    "trans_c_to_v_rate",
+    "same_prod_v_to_c",
+    "same_prod_v_to_v",
+    "cart_decay_60s",
+    "cart_decay_1800s",
+    "view_decay_60s",
+    "view_decay_300s",
+    "longest_cart_streak",
+    "late_prod_revisit_ratio",
+    "first_event_is_cart",
+    "last2_cart_count",
+    "last_prod_repeat_count",
+    "mean_prod_cum_freq",
+    "cart_prod_cum_freq_max",
+    "is_last_cart_on_repeat_prod",
+    "first_cart_rel_pos",
+    "last_cart_rel_pos",
+    "cart_span_ratio",
+    "tail3_cart_ratio",
+    "tail5_cart_count",
+    "tail3_max_prod_freq",
+    "cart_to_view_decay_60s",
+    "cart_to_view_decay_300s",
+    "view_decay_1800s",
+    "cat1_switch_count",
+    "cat1_switch_rate",
+    "cat2_switch_rate",
+    "cat1_hhi",
+    "last3_mean_dt",
+    "last_to_mean_dt_ratio",
+    "dt_cv",
+    "zero_dt_ratio",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend",
+    "last_cat_l1_id",
+    "last_cat_l2_id",
+    "dom_cat_l1_id",
+    "last_cat_is_unknown",
+    "prior_cat_l1_last",
+    "prior_cat_l1_dom",
+    "prior_cat_l2_last",
+    "prior_event_combo_last",
+    "u_prior_24h_sessions",
+    "u_prior_72h_sessions",
+    "u_prior_7d_sessions",
+    "u_hours_since_last_sess",
+    "u_prior_7d_views",
+    "u_prior_7d_carts",
+    "u_prior_7d_purchases",
+    "u_prior_24h_carts",
+    "u_prior_24h_purchases",
+    "u_prior_7d_purch_rate",
+    "u_prior_7d_cart_to_view",
+    "u_last_sess_had_cart",
+    "u_last_sess_had_purch",
+    "u_last_sess_n_events",
+    "u_last_sess_duration_sec",
+    "u_mean_prior_sess_events",
+    "views_after_last_cart",
+    "views_before_first_cart",
+    "last_ev_view_after_cart",
+    "cart_rate_per_min",
+    "cart_decay_10s",
+    "view_decay_10s",
+    "dt_iqr",
+    "min_inter_event_sec",
+    "last_cat_match_dom",
+    "second_max_prod_freq",
+    "prod_revisit_concentration",
+    "u_prior_revisited_prod_cnt",
+    "u_prior_carted_prod_match_cnt",
+    "u_prior_purchased_prod_match_cnt",
+    "u_prior_cat_match_cnt"
+  ],
+  "directly_mapped": [
+    {
+      "feature": "log_prefix_len",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_to_view_ratio",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_share",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "n_unique_products",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "repeated_events_total",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "max_product_repeat_count",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "product_exploration_diversity",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "prefix_duration_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "log_prefix_duration",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "mean_inter_event_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "std_inter_event_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "median_inter_event_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last_inter_event_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "first_inter_event_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "browsing_freq_per_min",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "dwell_acceleration",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "time_since_last_cart_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "hour_sin",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "hour_cos",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "trans_c_to_v",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "trans_c_to_c",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "trans_v_to_v_rate",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "trans_v_to_c_rate",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "trans_c_to_v_rate",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "same_prod_v_to_c",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "same_prod_v_to_v",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_decay_60s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_decay_1800s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "view_decay_60s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "view_decay_300s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "longest_cart_streak",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "late_prod_revisit_ratio",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "first_event_is_cart",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last2_cart_count",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last_prod_repeat_count",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "mean_prod_cum_freq",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_prod_cum_freq_max",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "is_last_cart_on_repeat_prod",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "first_cart_rel_pos",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last_cart_rel_pos",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_span_ratio",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "tail3_cart_ratio",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "tail5_cart_count",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "tail3_max_prod_freq",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_to_view_decay_60s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_to_view_decay_300s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "view_decay_1800s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last3_mean_dt",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last_to_mean_dt_ratio",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "dt_cv",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "zero_dt_ratio",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "day_of_week_sin",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "day_of_week_cos",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "is_weekend",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_24h_sessions",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_72h_sessions",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_7d_sessions",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_hours_since_last_sess",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_7d_views",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_7d_carts",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_7d_purchases",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_24h_carts",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_24h_purchases",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_7d_purch_rate",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_7d_cart_to_view",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_last_sess_had_cart",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_last_sess_had_purch",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_last_sess_n_events",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_last_sess_duration_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_mean_prior_sess_events",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "views_after_last_cart",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "views_before_first_cart",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "last_ev_view_after_cart",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_rate_per_min",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "cart_decay_10s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "view_decay_10s",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "dt_iqr",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "min_inter_event_sec",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "second_max_prod_freq",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "prod_revisit_concentration",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_revisited_prod_cnt",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_carted_prod_match_cnt",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    },
+    {
+      "feature": "u_prior_purchased_prod_match_cnt",
+      "status": "DIRECTLY_MAPPED",
+      "mapping": "Equivalent semantics from view/addtocart/transaction events, visitorid, itemid, and UTC millisecond timestamps."
+    }
+  ],
+  "approximated": [
+    {
+      "feature": "n_unique_categories",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "category_diversity",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "category_entropy",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "missing_cat_ratio",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "cat1_switch_count",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "cat1_switch_rate",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "cat2_switch_rate",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "cat1_hhi",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "last_cat_is_unknown",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "last_cat_match_dom",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    },
+    {
+      "feature": "u_prior_cat_match_cnt",
+      "status": "APPROXIMATED_DOMAIN_LOCAL",
+      "mapping": "Computed from Retailrocket category_tree.csv + property 'categoryid' (valid for within-Retailrocket modeling, not REES46 taxonomy ID transfer)."
+    }
+  ],
+  "unavailable": [
+    {
+      "feature": "n_unique_brands",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "missing_brand_ratio",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "mean_nonzero_price",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "min_nonzero_price",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "max_nonzero_price",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "std_nonzero_price",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "zero_price_count",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "zero_price_ratio",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "last_price",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "last_price_vs_mean_ratio",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "price_trend_late_minus_early",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "price_focus_shift_std",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "cart_mean_price",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "brand_switch_rate",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "brand_hhi",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "price_cv",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "last_cat_l1_id",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "last_cat_l2_id",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "last_brand_id",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "dom_cat_l1_id",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "last_brand_is_unknown",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "prior_cat_l1_last",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "prior_cat_l1_dom",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "prior_cat_l2_last",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "prior_brand_last",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "prior_event_combo_last",
+      "status": "INCOMPATIBLE_ID_OR_PRIOR",
+      "reason": "REES46 integer taxonomy IDs / REES46 target priors cannot transfer zero-shot to Retailrocket category IDs."
+    },
+    {
+      "feature": "last_price_zscore_in_prefix",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "cart_vs_last_price_ratio",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "price_step_abs_mean",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket property 790 ('n...') uses undisclosed anonymized scaling/currency incompatible with REES46 USD."
+    },
+    {
+      "feature": "same_brand_v_to_v",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    },
+    {
+      "feature": "last_brand_match_dom",
+      "status": "UNAVAILABLE",
+      "reason": "Retailrocket contains no brand column."
+    }
+  ],
+  "direct_125_v3_inference_allowed": false,
+  "rejection_reason": "Only 83/125 features map identically and 31/125 are unavailable or semantically incompatible; refusing fabricated imputation for missing brand/price/REES46 priors."
+}

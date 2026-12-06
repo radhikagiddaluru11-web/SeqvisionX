@@ -1,0 +1,26 @@
+{
+  "backend_url": "http://127.0.0.1:8000",
+  "frontend_url": "http://127.0.0.1:8443",
+  "total_v1_requests_observed": 109,
+  "failed_v1_requests_count": 0,
+  "failed_requests": [],
+  "distinct_endpoints_exercised": [
+    "DELETE /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c",
+    "GET /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c",
+    "GET /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c/preview",
+    "GET /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c/profile",
+    "GET /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c/sessions",
+    "GET /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c/status",
+    "GET /api/v1/seqvisionx/health",
+    "GET /api/v1/seqvisionx/models",
+    "GET /api/v1/seqvisionx/monitoring/merchant_b_retailrocket_onboard",
+    "GET /api/v1/seqvisionx/monitoring/rees46",
+    "POST /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c/detect-schema",
+    "POST /api/v1/seqvisionx/datasets/ds16_d6a26728dc5c/prepare",
+    "POST /api/v1/seqvisionx/datasets/upload",
+    "POST /api/v1/seqvisionx/explain",
+    "POST /api/v1/seqvisionx/models/compare",
+    "POST /api/v1/seqvisionx/predict",
+    "POST /api/v1/seqvisionx/predict/early"
+  ]
+}

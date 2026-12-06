@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-12-06T07:10:07.017549+00:00",
+  "review_frontend_path": "C:\\Users\\radhi\\final year project\\Review",
+  "review_frontend_origin_preserved": "C:\\Users\\radhi\\Downloads\\Review Attached Content",
+  "vite_production_build_verified": true,
+  "vitest_unit_tests_passed": 6,
+  "console_errors_count": 0,
+  "console_errors": [],
+  "screenshots": [
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\01_landing.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\02_dashboard_empty.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\03_dataset_explorer.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\04_sequences_80pct.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\05_prediction_early.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\06_explainability.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\07_evaluation.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\08_monitoring.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\09_dashboard_populated.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\10_research.png",
+    "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase17\\screenshots\\11_mobile_nav.png"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "single_predict_status": 200,
+  "single_predict_latency_ms": 267.1,
+  "concurrent_requests": 4,
+  "concurrent_statuses": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "concurrent_latencies_ms": [
+    268.39,
+    267.64,
+    267.15,
+    298.05
+  ],
+  "concurrent_wall_ms": 301.05,
+  "process_rss_before_mb": 426.68,
+  "process_rss_after_mb": 439.74,
+  "passed": true
+}

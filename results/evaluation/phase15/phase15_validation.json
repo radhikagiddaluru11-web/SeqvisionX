@@ -1,0 +1,53 @@
+{
+  "total_checks": 9,
+  "passed_checks": 9,
+  "failed_checks": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "canonical_schema_exact_83_no_approx_overlap",
+      "passed": true,
+      "detail": "n_canonical=83, approx_excluded=11"
+    },
+    {
+      "check": "catalogue_adapter_4_conditions_functional",
+      "passed": true,
+      "detail": "rees_unavail_pr=0.264805, rr_unavail_pr=0.286056"
+    },
+    {
+      "check": "joint_training_zero_customer_overlap_and_shortcut_audited",
+      "passed": true,
+      "detail": "overlap=0, dom_auc_83=0.91033"
+    },
+    {
+      "check": "transfer_bidirectional_zeroshot_above_chance",
+      "passed": true,
+      "detail": "REES->RR ROC=0.739917, RR->REES ROC=0.643471"
+    },
+    {
+      "check": "calibration_zero_cal_eval_customer_overlap",
+      "passed": true,
+      "detail": "{\"rees46\": 0, \"retailrocket\": 0}"
+    },
+    {
+      "check": "prefix_stage_validation_counts_exact",
+      "passed": true,
+      "detail": "rees=160000, rr=33872"
+    },
+    {
+      "check": "robustness_graceful_and_non_causal_explainability",
+      "passed": true,
+      "detail": "mcar50_roc=0.673448, nocat_share=0.0"
+    },
+    {
+      "check": "monitoring_no_blind_autoretrain_and_broken_schema_blocked",
+      "passed": true,
+      "detail": "broken_status=CRITICAL"
+    },
+    {
+      "check": "prior_phase10_13_14_preserved",
+      "passed": true,
+      "detail": "prior_ok=True"
+    }
+  ]
+}

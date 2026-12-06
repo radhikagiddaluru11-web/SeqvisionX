@@ -1,0 +1,83 @@
+{
+  "checkpoints": {
+    "original_baselines": [
+      "decision_tree.joblib",
+      "lightgbm.joblib",
+      "logistic_regression.joblib",
+      "random_forest.joblib",
+      "xgboost.joblib"
+    ],
+    "original_proposed": [
+      "easp_net.pt",
+      "gru.pt",
+      "lstm.pt",
+      "seqdt.joblib",
+      "transformer.pt"
+    ],
+    "phase8_optimized": [
+      "feature_schema_v2.json",
+      "opt_easp_net_v2.pt",
+      "opt_gru.pt",
+      "opt_lightgbm_v2.joblib",
+      "opt_seqdt_v2.joblib",
+      "opt_xgboost_v2.joblib",
+      "tabular_scaler_v2.joblib",
+      "train_categorical_priors.joblib"
+    ]
+  },
+  "prior_7d_user_history_by_split": [
+    {
+      "split": "test_clean",
+      "n_sessions": 80000,
+      "with_prior_7d_sessions": 37059,
+      "pct_with_prior_7d": 46.32,
+      "pos_with_prior_pct": 53.0,
+      "neg_with_prior_pct": 45.54,
+      "pos_rate_if_prior_purch": 0.3046,
+      "pos_rate_if_prior_cart": 0.2318
+    },
+    {
+      "split": "test_outage",
+      "n_sessions": 20000,
+      "with_prior_7d_sessions": 7566,
+      "pct_with_prior_7d": 37.83,
+      "pos_with_prior_pct": 22.29,
+      "neg_with_prior_pct": 38.08,
+      "pos_rate_if_prior_purch": 0.0658,
+      "pos_rate_if_prior_cart": 0.0097
+    },
+    {
+      "split": "train",
+      "n_sessions": 120000,
+      "with_prior_7d_sessions": 66150,
+      "pct_with_prior_7d": 55.12,
+      "pos_with_prior_pct": 63.47,
+      "neg_with_prior_pct": 54.28,
+      "pos_rate_if_prior_purch": 0.258,
+      "pos_rate_if_prior_cart": 0.2316
+    },
+    {
+      "split": "val",
+      "n_sessions": 40000,
+      "with_prior_7d_sessions": 10811,
+      "pct_with_prior_7d": 27.03,
+      "pos_with_prior_pct": 35.51,
+      "neg_with_prior_pct": 26.16,
+      "pos_rate_if_prior_purch": 0.3527,
+      "pos_rate_if_prior_cart": 0.2888
+    }
+  ],
+  "val_separability_and_bayes_math": {
+    "val_n_rows": 160000,
+    "val_pos_rate": 0.09285,
+    "val_no_cart_rows": 153447,
+    "val_no_cart_pct_of_all": 95.9,
+    "val_no_cart_pos_rate": 0.0797,
+    "val_pct_of_all_positives_without_cart": 82.34,
+    "val_has_cart_rows": 6553,
+    "val_has_cart_pos_rate": 0.4003,
+    "val_coarse_state_bayes_acc_bound": 0.910056,
+    "math_min_recall_for_94pct_at_100pct_prec": 0.429,
+    "math_min_recall_for_94pct_at_70pct_prec": 0.7507
+  }
+}

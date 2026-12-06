@@ -1,0 +1,104 @@
+{
+  "model_version": "seqvisionx-di-v15.1",
+  "retraining_governance": {
+    "automatic_retraining_on_drift_allowed": false,
+    "promotion_requires_customer_disjoint_validation_and_cal_gate": true,
+    "required_checks": [
+      "canonical_83_schema_match",
+      "null_rate_under_threshold",
+      "feature_and_prediction_psi_tracked",
+      "platt_or_prior_odds_recalibration_on_val_cal",
+      "zero_test_leakage_audit"
+    ]
+  },
+  "thresholds": {
+    "max_missing_canon_cols_warn": 0,
+    "max_missing_value_rate_warn": 0.01,
+    "max_missing_value_rate_crit": 0.05,
+    "feature_psi_warn": 0.1,
+    "feature_psi_crit": 0.25,
+    "pred_psi_warn": 0.1,
+    "pred_psi_crit": 0.25,
+    "prevalence_rel_shift_warn": 0.2,
+    "prevalence_rel_shift_crit": 0.45,
+    "ece_warn": 0.025,
+    "ece_crit": 0.05
+  },
+  "dry_run_scenarios": {
+    "1_healthy_merchant": {
+      "merchant_id": "merchant_a_rees_nominal",
+      "model_version": "seqvisionx-di-v15.1",
+      "catalogue_adapter_active": true,
+      "status": "HEALTHY",
+      "schema_compatible": true,
+      "n_batch_rows": 10000,
+      "max_missing_value_rate": 0.0,
+      "mean_feature_psi": 0.0,
+      "n_severe_shifted_features": 0,
+      "prediction_psi": 0.0,
+      "relative_prevalence_change": 0.0,
+      "calibration_ece": 0.020563,
+      "alerts": [],
+      "governance_action": "SERVING_NOMINAL"
+    },
+    "2_new_merchant_domain_shift": {
+      "merchant_id": "merchant_b_retailrocket_onboard",
+      "model_version": "seqvisionx-di-v15.1",
+      "catalogue_adapter_active": false,
+      "status": "WARNING",
+      "schema_compatible": true,
+      "n_batch_rows": 10000,
+      "max_missing_value_rate": 0.0,
+      "mean_feature_psi": 0.18287,
+      "n_severe_shifted_features": 17,
+      "prediction_psi": 0.211728,
+      "relative_prevalence_change": 0.2339,
+      "calibration_ece": 0.014896,
+      "alerts": [
+        {
+          "level": "WARNING",
+          "code": "MODERATE_FEATURE_DRIFT",
+          "detail": "mean_psi=0.1829, severe_cols=17"
+        },
+        {
+          "level": "WARNING",
+          "code": "MODERATE_PREDICTION_DRIFT",
+          "detail": "pred_psi=0.2117"
+        },
+        {
+          "level": "WARNING",
+          "code": "PREVALENCE_SHIFT",
+          "detail": "obs_prev=0.0668 vs ref=0.0872"
+        }
+      ],
+      "governance_action": "RETAIN_CURRENT_MODEL_AND_RUN_HELD_OUT_RECALIBRATION_VALIDATION"
+    },
+    "3_incompatible_schema_rejection": {
+      "merchant_id": "merchant_c_broken_schema",
+      "model_version": "seqvisionx-di-v15.1",
+      "catalogue_adapter_active": false,
+      "status": "CRITICAL",
+      "schema_compatible": false,
+      "n_batch_rows": 10000,
+      "max_missing_value_rate": 0.0,
+      "mean_feature_psi": 0.1908,
+      "n_severe_shifted_features": 17,
+      "prediction_psi": null,
+      "relative_prevalence_change": null,
+      "calibration_ece": null,
+      "alerts": [
+        {
+          "level": "CRITICAL",
+          "code": "SCHEMA_INCOMPATIBLE",
+          "detail": "Missing 5 canonical columns: ['log_prefix_len', 'cart_to_view_ratio', 'cart_share', 'n_unique_products', 'repeated_events_total']"
+        },
+        {
+          "level": "WARNING",
+          "code": "MODERATE_FEATURE_DRIFT",
+          "detail": "mean_psi=0.1908, severe_cols=17"
+        }
+      ],
+      "governance_action": "RETAIN_CURRENT_MODEL_AND_RUN_HELD_OUT_RECALIBRATION_VALIDATION"
+    }
+  }
+}

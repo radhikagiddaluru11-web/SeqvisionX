@@ -1,0 +1,37 @@
+{
+  "all_viewports_passed": true,
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scroll_width": 1440,
+      "client_width": 1440,
+      "no_horizontal_overflow": true
+    },
+    {
+      "viewport": "laptop",
+      "width": 1280,
+      "height": 800,
+      "scroll_width": 1280,
+      "client_width": 1280,
+      "no_horizontal_overflow": true
+    },
+    {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "scroll_width": 768,
+      "client_width": 768,
+      "no_horizontal_overflow": true
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "scroll_width": 390,
+      "client_width": 390,
+      "no_horizontal_overflow": true
+    }
+  ]
+}

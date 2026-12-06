@@ -1,0 +1,5 @@
+{
+  "auth_rate_limit_triggered_429": true,
+  "requests_until_429": 26,
+  "passed": true
+}

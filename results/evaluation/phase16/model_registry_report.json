@@ -1,0 +1,1208 @@
+{
+  "generated_at_utc": "2026-12-06T06:24:43.666079+00:00",
+  "lazy_loading_verified": true,
+  "default_model_rees46": "di_stack_oof_lr_83",
+  "default_model_retailrocket": "rr_di_stack_oof_lr_83",
+  "default_model_rees125": "stack_oof_lr",
+  "default_model_rr101": "rr_stack_oof_lr",
+  "total_models": 19,
+  "available_models": 18,
+  "unavailable_models": [
+    "di_lgbm_78_no_clock_shortcuts"
+  ],
+  "models": [
+    {
+      "model_id": "di_stack_oof_lr_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/rees_di_stacker_lr.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_83",
+        "easp": "DomainInvariantFeatureAdapter_RobustScaler_clipped_20"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG",
+          "OOF_Logit_Stacker_Unrolling"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.151854,
+        "val_acc_opt": 0.471
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.285587,
+        "val_roc_auc": 0.707055
+      },
+      "recommended_default_for": [
+        "canonical_83:rees46",
+        "cross_merchant_behavioural_rees46"
+      ],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_di_stack_oof_lr_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/rr_di_stacker_lr.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_83",
+        "easp": "DomainInvariantFeatureAdapter_RobustScaler_clipped_20"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG",
+          "OOF_Logit_Stacker_Unrolling"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.207473,
+        "val_acc_opt": 0.58
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.297961,
+        "val_roc_auc": 0.776124
+      },
+      "recommended_default_for": [
+        "canonical_83:retailrocket",
+        "cross_merchant_behavioural_retailrocket"
+      ],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "joint_stack_oof_lr_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "joint_rees46_retailrocket",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/joint_di_stacker_lr.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_83",
+        "easp": "Joint_DomainInvariantFeatureAdapter_RobustScaler"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt",
+        "warning": "requires_domain_recalibration_on_new_merchant"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG",
+          "OOF_Logit_Stacker_Unrolling"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.145,
+        "val_acc_opt": 0.48
+      },
+      "validation_evidence": {
+        "rees46_val_pr_auc": 0.2783,
+        "retailrocket_val_pr_auc": 0.28501,
+        "shap_rank_alignment_rho": 0.97897
+      },
+      "recommended_default_for": [
+        "cold_start_multi_merchant_only"
+      ],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "di_lgbm_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/rees_di_lgbm.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_83"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP"
+        ],
+        "event_level": false
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.151299,
+        "val_acc_opt": 0.456
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.287191
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_di_lgbm_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/rr_di_lgbm.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_83"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP"
+        ],
+        "event_level": false
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.159136,
+        "val_acc_opt": 0.547
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.291552
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "joint_di_lgbm_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "joint_rees46_retailrocket",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/joint_di_lgbm.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_83"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP"
+        ],
+        "event_level": false
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.123569,
+        "val_acc_opt": 0.43
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.276242
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "di_easp_net_83",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "canonical_83",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/rees_di_easp.pt",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "easp": "DomainInvariantFeatureAdapter_RobustScaler_clipped_20"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "GaussLegendre_IG"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.134527,
+        "val_acc_opt": 0.479
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.275989,
+        "val_roc_auc": 0.696211
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rees_di_easp_catalogue_adapter",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "canonical_83_plus_optional_catalogue42",
+      "n_required_features": 83,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [
+        "n_unique_categories",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio",
+        "cat1_switch_count",
+        "cat1_switch_rate",
+        "cat2_switch_rate",
+        "cat1_hhi",
+        "last_cat_l1_id",
+        "last_cat_l2_id",
+        "dom_cat_l1_id",
+        "last_cat_is_unknown"
+      ],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/rees_di_easp_catalogue_adapter.pt",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "behavioural": "canonical_83",
+        "catalogue_adapter": "gated_optional_42_zero_invariant"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "GaussLegendre_IG_With_Catalogue_Gate"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.148,
+        "val_acc_opt": 0.46
+      },
+      "validation_evidence": {
+        "val_pr_auc_full_catalogue": 0.29617,
+        "val_pr_auc_catalogue_unavailable": 0.26481
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "di_lgbm_78_no_clock_shortcuts",
+      "model_version": "seqvisionx-di-v15.1",
+      "model_family": "domain_invariant_phase15_clock_free",
+      "dataset_domain": "cross_domain",
+      "feature_schema_version": "clock_free_78",
+      "n_required_features": 78,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "prefix_duration_sec",
+        "log_prefix_duration",
+        "mean_inter_event_sec",
+        "std_inter_event_sec",
+        "median_inter_event_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/domain_invariant/phase15/di_lgbm_78_no_clock_shortcuts.joblib (not_persisted_in_phase15)",
+      "checkpoint_exists": false,
+      "preprocessing_config": {
+        "tabular_trees": "unscaled_float32_78_no_utc_clock"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": false,
+        "reason": "Checkpoint not persisted during Phase 15; zero-retrain policy forbids retraining on load"
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.15,
+        "val_acc_opt": 0.45
+      },
+      "validation_evidence": {
+        "zeroshot_rees_to_rr_roc_auc": 0.75865,
+        "zeroshot_rr_to_rees_roc_auc": 0.66002
+      },
+      "recommended_default_for": [],
+      "model_status": "unavailable_checkpoint_not_persisted",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "stack_oof_lr",
+      "model_version": "phase10-v3.0",
+      "model_family": "rees46_phase10",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "rees46_v3_125",
+      "n_required_features": 125,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "n_unique_brands",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/optimization/phase10/p10_meta_stacker_lr.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_125",
+        "easp": "RobustScaler_v3_clipped_20_and_5stream_seq"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG",
+          "OOF_Logit_Linear_Unrolling"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.155318,
+        "val_acc_opt": 0.4525
+      },
+      "validation_evidence": {
+        "test_clean_pr_auc": 0.344,
+        "test_clean_roc_auc": 0.7648
+      },
+      "recommended_default_for": [
+        "REES46_125"
+      ],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "stack_oof_lgb",
+      "model_version": "phase10-v3.0",
+      "model_family": "rees46_phase10",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "rees46_v3_125",
+      "n_required_features": 125,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "n_unique_brands",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/optimization/phase10/p10_meta_stacker_lgb.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_125",
+        "easp": "RobustScaler_v3_clipped_20_and_5stream_seq"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.157346,
+        "val_acc_opt": 0.471
+      },
+      "validation_evidence": {
+        "test_clean_pr_auc": 0.3431,
+        "test_clean_roc_auc": 0.7649
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "ens_easp_lgb_xgb",
+      "model_version": "phase10-v3.0",
+      "model_family": "rees46_phase10",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "rees46_v3_125",
+      "n_required_features": 125,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "n_unique_brands",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/optimization/phase10/p10_lgbm_v3.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_125",
+        "easp": "RobustScaler_v3_clipped_20_and_5stream_seq"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG",
+          "Probability_Weighted_0.2_0.4_0.4"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.155978,
+        "val_acc_opt": 0.48
+      },
+      "validation_evidence": {
+        "test_clean_pr_auc": 0.342,
+        "test_clean_roc_auc": 0.7619
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "lgbm_v3",
+      "model_version": "phase10-v3.0",
+      "model_family": "rees46_phase10",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "rees46_v3_125",
+      "n_required_features": 125,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "n_unique_brands",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/optimization/phase10/p10_lgbm_v3.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_125",
+        "easp": "RobustScaler_v3_clipped_20_and_5stream_seq"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP"
+        ],
+        "event_level": false
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.143322,
+        "val_acc_opt": 0.463
+      },
+      "validation_evidence": {
+        "test_clean_pr_auc": 0.3386,
+        "test_clean_roc_auc": 0.7603
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "easp_v3",
+      "model_version": "phase10-v3.0",
+      "model_family": "rees46_phase10",
+      "dataset_domain": "rees46",
+      "feature_schema_version": "rees46_v3_125",
+      "n_required_features": 125,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "n_unique_brands",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/optimization/phase10/p10_easp_net_v3.pt",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_125",
+        "easp": "RobustScaler_v3_clipped_20_and_5stream_seq"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "platt",
+          "isotonic",
+          "prior_odds"
+        ],
+        "recommended": "platt"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "GaussLegendre_IG"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.172831,
+        "val_acc_opt": 0.489
+      },
+      "validation_evidence": {
+        "test_clean_pr_auc": 0.3337,
+        "test_clean_roc_auc": 0.7564
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_stack_oof_lr",
+      "model_version": "phase13-rr-v3.0",
+      "model_family": "retailrocket_phase13",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "retailrocket_native_101",
+      "n_required_features": 101,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio",
+        "prefix_duration_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/external/retailrocket/rr_meta_stacker_lr.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_101_or_compatible",
+        "easp": "unscaled_zero_clipped_plus_rr_vocab"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.178087,
+        "val_acc_opt": 0.626
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.313932,
+        "val_roc_auc": 0.803062
+      },
+      "recommended_default_for": [
+        "RETAILROCKET_101"
+      ],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_ens_easp_lgb_xgb",
+      "model_version": "phase13-rr-v3.0",
+      "model_family": "retailrocket_phase13",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "retailrocket_native_101",
+      "n_required_features": 101,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio",
+        "prefix_duration_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/external/retailrocket/rr_lgbm_v3.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_101_or_compatible",
+        "easp": "unscaled_zero_clipped_plus_rr_vocab"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.163974,
+        "val_acc_opt": 0.562
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.310262,
+        "val_roc_auc": 0.798945
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_prefix_lgbm",
+      "model_version": "phase13-rr-v3.0",
+      "model_family": "retailrocket_phase13",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "retailrocket_native_101",
+      "n_required_features": 101,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio",
+        "prefix_duration_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/external/retailrocket/rr_prefix_lgbm_v3.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_101_or_compatible",
+        "easp": "unscaled_zero_clipped_plus_rr_vocab"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": false,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG"
+        ],
+        "event_level": false
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.18598,
+        "val_acc_opt": 0.571
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.309569,
+        "val_roc_auc": 0.799257
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_easp_net",
+      "model_version": "phase13-rr-v3.0",
+      "model_family": "retailrocket_phase13",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "retailrocket_native_101",
+      "n_required_features": 101,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio",
+        "prefix_duration_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/external/retailrocket/rr_easp_net_v3.pt",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_101_or_compatible",
+        "easp": "unscaled_zero_clipped_plus_rr_vocab"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG"
+        ],
+        "event_level": true
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.149126,
+        "val_acc_opt": 0.541
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.293645,
+        "val_roc_auc": 0.786112
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    },
+    {
+      "model_id": "rr_lgbm_v3",
+      "model_version": "phase13-rr-v3.0",
+      "model_family": "retailrocket_phase13",
+      "dataset_domain": "retailrocket",
+      "feature_schema_version": "retailrocket_native_101",
+      "n_required_features": 101,
+      "required_features_preview": [
+        "log_prefix_len",
+        "cart_to_view_ratio",
+        "cart_share",
+        "n_unique_products",
+        "n_unique_categories",
+        "repeated_events_total",
+        "max_product_repeat_count",
+        "product_exploration_diversity",
+        "category_diversity",
+        "category_entropy",
+        "missing_cat_ratio",
+        "prefix_duration_sec"
+      ],
+      "optional_features": [],
+      "checkpoint_location": "checkpoints/external/retailrocket/rr_lgbm_v3.joblib",
+      "checkpoint_exists": true,
+      "preprocessing_config": {
+        "gbdt": "unscaled_float32_101_or_compatible",
+        "easp": "unscaled_zero_clipped_plus_rr_vocab"
+      },
+      "calibration_config": {
+        "supported": [
+          "uncalibrated",
+          "prior_odds"
+        ],
+        "recommended": "prior_odds"
+      },
+      "supported_prefix_stages": [
+        20,
+        40,
+        60,
+        80
+      ],
+      "explainability_support": {
+        "supported": true,
+        "methods": [
+          "TreeSHAP",
+          "GaussLegendre_IG"
+        ],
+        "event_level": false
+      },
+      "validation_thresholds": {
+        "val_f1_opt": 0.157469,
+        "val_acc_opt": 0.477
+      },
+      "validation_evidence": {
+        "val_pr_auc": 0.302086,
+        "val_roc_auc": 0.795004
+      },
+      "recommended_default_for": [],
+      "model_status": "available",
+      "loaded_in_memory": false
+    }
+  ]
+}

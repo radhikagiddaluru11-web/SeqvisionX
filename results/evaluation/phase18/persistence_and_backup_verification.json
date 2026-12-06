@@ -1,0 +1,8 @@
+{
+  "backup_created": true,
+  "manifest_verified": true,
+  "artifacts_checked": 2,
+  "restore_status": true,
+  "dataset_accessible_after_restore": true,
+  "passed": true
+}

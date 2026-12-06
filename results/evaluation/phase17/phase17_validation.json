@@ -1,0 +1,32 @@
+{
+  "total_checks": 6,
+  "passed_checks": 6,
+  "failed_checks": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "P17_C1_REVIEW_DESIGN_USED",
+      "passed": true
+    },
+    {
+      "id": "P17_C2_FULL_E2E_WORKFLOW",
+      "passed": true
+    },
+    {
+      "id": "P17_C3_ZERO_API_FAILURES",
+      "passed": true
+    },
+    {
+      "id": "P17_C4_ZERO_CONSOLE_ERRORS",
+      "passed": true
+    },
+    {
+      "id": "P17_C5_RESPONSIVE_ALL_VIEWPORTS",
+      "passed": true
+    },
+    {
+      "id": "P17_C6_SCREENSHOTS_CAPTURED",
+      "passed": true
+    }
+  ]
+}

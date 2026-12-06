@@ -1,0 +1,36 @@
+{
+  "api_version": "v1",
+  "openapi_endpoints_count": 14,
+  "openapi_endpoints": [
+    "/api/v1/seqvisionx/datasets/upload",
+    "/api/v1/seqvisionx/datasets/{dataset_id}",
+    "/api/v1/seqvisionx/datasets/{dataset_id}/detect-schema",
+    "/api/v1/seqvisionx/datasets/{dataset_id}/prepare",
+    "/api/v1/seqvisionx/datasets/{dataset_id}/profile",
+    "/api/v1/seqvisionx/datasets/{dataset_id}/status",
+    "/api/v1/seqvisionx/explain",
+    "/api/v1/seqvisionx/health",
+    "/api/v1/seqvisionx/models",
+    "/api/v1/seqvisionx/models/compare",
+    "/api/v1/seqvisionx/monitoring/{merchant_id}",
+    "/api/v1/seqvisionx/monitoring/{merchant_id}/evaluate",
+    "/api/v1/seqvisionx/predict",
+    "/api/v1/seqvisionx/predict/early"
+  ],
+  "loaded_models_verified_count": 10,
+  "loaded_model_ids": [
+    "di_stack_oof_lr_83",
+    "rr_di_stack_oof_lr_83",
+    "joint_stack_oof_lr_83",
+    "di_lgbm_83",
+    "di_easp_net_83",
+    "rees_di_easp_catalogue_adapter",
+    "stack_oof_lr",
+    "ens_easp_lgb_xgb",
+    "rr_stack_oof_lr",
+    "rr_lgbm_v3"
+  ],
+  "explainability_verified": true,
+  "calibration_artifact_online_fit_forbidden": true,
+  "legacy_endpoints_preserved": true
+}

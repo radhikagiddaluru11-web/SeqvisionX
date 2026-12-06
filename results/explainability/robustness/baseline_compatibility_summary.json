@@ -1,0 +1,99 @@
+{
+  "n_val_samples": 300,
+  "empirical_train_expectations_n4000": {
+    "easp_mean_logit": -2.594514,
+    "easp_mean_prob": 0.091382,
+    "lgbm_mean_margin": -2.532881,
+    "lgbm_mean_prob": 0.091568
+  },
+  "native_baseline_gap": {
+    "easp_train_ref_vs_empirical_logit_gap": 0.40472,
+    "lgbm_treeshap_expected_vs_empirical_margin_gap": 0.001,
+    "weighted_hybrid_intercept_gap_vs_empirical": 0.06156
+  },
+  "shared_customer_reference": {
+    "session_id": "519100544_1",
+    "prefix_len": 2,
+    "completion_ratio": 0.2,
+    "target": 0,
+    "valid_shared_reference_constructed": true,
+    "feature_cos_vs_native_mean": 0.73879,
+    "feature_spearman_vs_native_mean": 0.46354,
+    "event_cos_vs_native_mean": 0.42296,
+    "sequence_length_asymmetry_note": "Because the concrete shared reference prefix has length k_r, explaining a target sequence of length k > k_r pairs steps t >= k_r against <PAD> tokens in the baseline tensor while k <= k_r pairs strictly real tokens."
+  },
+  "configurations": [
+    {
+      "config": "train_reference",
+      "lgbm_baseline_logit": -2.533881,
+      "lgbm_baseline_prob": 0.073517,
+      "easp_baseline_logit_mean": -2.999233,
+      "easp_baseline_logit_std": 0.054846,
+      "easp_baseline_prob_mean": 0.047523,
+      "hybrid_baseline_logit_mean": -2.603684,
+      "hybrid_baseline_prob_mean": 0.068904,
+      "mean_completeness_err_logit": 1.1593269620398713e-05,
+      "max_completeness_err_logit": 6.462043709642984e-05,
+      "mean_prob_recon_err": 1.018299701407762e-06,
+      "feature_cos_vs_native_mean": 1.0,
+      "feature_cos_vs_native_min": 1.0,
+      "feature_spearman_vs_native_mean": 1.0,
+      "event_cos_vs_native_mean": 1.0,
+      "mean_abs_feat_diff_vs_native": 0.0
+    },
+    {
+      "config": "padding_aware_median",
+      "lgbm_baseline_logit": -2.533881,
+      "lgbm_baseline_prob": 0.073517,
+      "easp_baseline_logit_mean": -2.853873,
+      "easp_baseline_logit_std": 0.035999,
+      "easp_baseline_prob_mean": 0.054511,
+      "hybrid_baseline_logit_mean": -2.58188,
+      "hybrid_baseline_prob_mean": 0.070315,
+      "mean_completeness_err_logit": 0.00037690660799875045,
+      "max_completeness_err_logit": 0.004331342979387198,
+      "mean_prob_recon_err": 3.2661839556519206e-05,
+      "feature_cos_vs_native_mean": 0.99213,
+      "feature_cos_vs_native_min": 0.958,
+      "feature_spearman_vs_native_mean": 0.95682,
+      "event_cos_vs_native_mean": 0.51944,
+      "mean_abs_feat_diff_vs_native": 0.003187
+    },
+    {
+      "config": "zero",
+      "lgbm_baseline_logit": -2.533881,
+      "lgbm_baseline_prob": 0.073517,
+      "easp_baseline_logit_mean": -2.821692,
+      "easp_baseline_logit_std": 0.035893,
+      "easp_baseline_prob_mean": 0.056193,
+      "hybrid_baseline_logit_mean": -2.577053,
+      "hybrid_baseline_prob_mean": 0.070631,
+      "mean_completeness_err_logit": 0.0003738320688788063,
+      "max_completeness_err_logit": 0.004281298761338981,
+      "mean_prob_recon_err": 3.239593749486035e-05,
+      "feature_cos_vs_native_mean": 0.99194,
+      "feature_cos_vs_native_min": 0.95736,
+      "feature_spearman_vs_native_mean": 0.9557,
+      "event_cos_vs_native_mean": 0.51512,
+      "mean_abs_feat_diff_vs_native": 0.003222
+    },
+    {
+      "config": "shared_customer_ref",
+      "lgbm_baseline_logit": -1.926571,
+      "lgbm_baseline_prob": 0.127131,
+      "easp_baseline_logit_mean": -2.434187,
+      "easp_baseline_logit_std": 0.078346,
+      "easp_baseline_prob_mean": 0.080795,
+      "hybrid_baseline_logit_mean": -2.002713,
+      "hybrid_baseline_prob_mean": 0.118924,
+      "mean_completeness_err_logit": 0.0003123071523020926,
+      "max_completeness_err_logit": 0.002038019084671383,
+      "mean_prob_recon_err": 2.717263485474118e-05,
+      "feature_cos_vs_native_mean": 0.73879,
+      "feature_cos_vs_native_min": -0.10526,
+      "feature_spearman_vs_native_mean": 0.46354,
+      "event_cos_vs_native_mean": 0.42296,
+      "mean_abs_feat_diff_vs_native": 0.019192
+    }
+  ]
+}

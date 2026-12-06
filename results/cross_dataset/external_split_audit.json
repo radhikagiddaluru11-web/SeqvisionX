@@ -1,0 +1,38 @@
+{
+  "split_method": "customer_disjoint_chronological_by_visitor_first_ts",
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "counts": {
+    "train": {
+      "sessions": 41312,
+      "visitors": 33824,
+      "positives": 2476,
+      "positive_rate": 0.059934,
+      "mean_session_start_epoch_sec": 1434507269.5
+    },
+    "val": {
+      "sessions": 8468,
+      "visitors": 7248,
+      "positives": 513,
+      "positive_rate": 0.060581,
+      "mean_session_start_epoch_sec": 1439211851.7
+    },
+    "test": {
+      "sessions": 8154,
+      "visitors": 7248,
+      "positives": 474,
+      "positive_rate": 0.058131,
+      "mean_session_start_epoch_sec": 1441413985.0
+    }
+  },
+  "leakage_checks": {
+    "customer_overlap_across_splits": 0,
+    "session_overlap_across_splits": 0,
+    "purchase_events_inside_pre_purchase_inputs": 0,
+    "chronological_split_ordering": true,
+    "all_passed": true
+  }
+}

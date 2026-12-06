@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "weak_prod_secret_rejected": true,
+    "wildcard_cors_rejected": true,
+    "insecure_prod_cookie_rejected": true,
+    "valid_prod_config_accepted": true
+  },
+  "passed": true
+}

@@ -1,0 +1,155 @@
+{
+  "phase": "Phase 11: Unified Baseline Compatibility & Explanation Robustness Audit",
+  "overall_status": "PASS_WITH_SCIENTIFIC_CAVEATS",
+  "has_failures": false,
+  "findings": {
+    "prediction_reconstruction": {
+      "status": "PASS",
+      "evidence": "direct fusion max err = 8.801e-09; attribution prob recon @100 mean/max = 1.029e-06/1.217e-05; @200 max = 6.899e-06"
+    },
+    "attribution_completeness_1000_samples": {
+      "status": "PASS",
+      "evidence": "mean/max logit err: 50=2.30e-05/2.17e-04; 100=1.24e-05/1.53e-04; 200=5.88e-06/8.82e-05"
+    },
+    "determinism": {
+      "status": "PASS",
+      "evidence": "repeat-run max diff (n=64) = 0.000e+00"
+    },
+    "step_convergence_stability": {
+      "status": "PASS",
+      "evidence": "100 vs 200 mean/min: feat cos=1.000000 (1.0000), event cos=1.000000 (0.9999)"
+    },
+    "native_baseline_comparability": {
+      "status": "WARNING",
+      "evidence": "EASP-Net point train_reference differs from empirical train logit mean by 0.405 logits (net weighted hybrid intercept gap = 0.062 logits); shared-customer reference gives mean feat cos = 0.7388"
+    },
+    "baseline_sensitivity_shared_ref": {
+      "status": "WARNING",
+      "evidence": "shared_customer_ref vs native: feat cos mean=0.7388 (min=-0.1053), event cos mean=0.4230; zero vs native: feat cos mean=0.9919"
+    },
+    "prefix_truncation_no_future_leakage": {
+      "status": "PASS",
+      "evidence": "max event diff under truncated 80%->20% futures = 0.000e+00"
+    },
+    "global_rank_stability": {
+      "status": "PASS",
+      "evidence": "split-half rho=0.9982; baseline-sensitive features identified=4; stage 20% vs 80% rho=0.9438"
+    },
+    "two_player_prob_shapley": {
+      "status": "PASS",
+      "evidence": "max additivity err=1.110e-16 (n=1000), edge cases valid=True"
+    }
+  },
+  "shapley_validation": {
+    "n_samples_verified": 1000,
+    "weights_verified": {
+      "w_easp": 0.15,
+      "w_lgbm": 0.85,
+      "sum": 1.0
+    },
+    "max_additivity_error": 1.1102230246251565e-16,
+    "mean_additivity_error": 1.5751289161869409e-18,
+    "max_prob_reconstruction_error": 8.801174011807689e-09,
+    "mean_abs_easp_prob_shapley": 0.014324772033882906,
+    "mean_abs_lgbm_prob_shapley": 0.060736014311319884,
+    "edge_cases": [
+      {
+        "case": "near_zero_both",
+        "raw_probs": [
+          1e-12,
+          1e-12
+        ],
+        "clipped_probs": [
+          1e-06,
+          1e-06
+        ],
+        "p_hybrid": 1e-06,
+        "shapley_easp": -0.02773419,
+        "shapley_lgbm": -0.04212759,
+        "additivity_error": 0.0,
+        "finite": true
+      },
+      {
+        "case": "near_one_both",
+        "raw_probs": [
+          0.999999999999,
+          0.999999999999
+        ],
+        "clipped_probs": [
+          0.999999,
+          0.999999
+        ],
+        "p_hybrid": 0.999999,
+        "shapley_easp": 0.20489579,
+        "shapley_lgbm": 0.72524043,
+        "additivity_error": 0.0,
+        "finite": true
+      },
+      {
+        "case": "disagreement_low_high",
+        "raw_probs": [
+          1e-09,
+          0.9999
+        ],
+        "clipped_probs": [
+          1e-06,
+          0.9999
+        ],
+        "p_hybrid": 0.99684742,
+        "shapley_easp": -0.02900104,
+        "shapley_lgbm": 0.95598569,
+        "additivity_error": 1.1102230246251565e-16,
+        "finite": true
+      },
+      {
+        "case": "disagreement_high_low",
+        "raw_probs": [
+          0.9999,
+          1e-09
+        ],
+        "clipped_probs": [
+          0.9999,
+          1e-06
+        ],
+        "p_hybrid": 3.162e-05,
+        "shapley_easp": 0.12307673,
+        "shapley_lgbm": -0.19290789,
+        "additivity_error": 0.0,
+        "finite": true
+      },
+      {
+        "case": "exact_boundary_clip",
+        "raw_probs": [
+          1e-06,
+          0.999999
+        ],
+        "clipped_probs": [
+          1e-06,
+          0.999999
+        ],
+        "p_hybrid": 0.99993691,
+        "shapley_easp": -0.02775753,
+        "shapley_lgbm": 0.95783166,
+        "additivity_error": 0.0,
+        "finite": true
+      },
+      {
+        "case": "balanced_05",
+        "raw_probs": [
+          0.5,
+          0.5
+        ],
+        "clipped_probs": [
+          0.5,
+          0.5
+        ],
+        "p_hybrid": 0.5,
+        "shapley_easp": 0.07059048,
+        "shapley_lgbm": 0.35954675,
+        "additivity_error": 5.551115123125783e-17,
+        "finite": true
+      }
+    ],
+    "all_edge_cases_valid": true
+  }
+}

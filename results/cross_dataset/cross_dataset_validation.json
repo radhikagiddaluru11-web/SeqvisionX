@@ -1,0 +1,58 @@
+{
+  "total_checks": 10,
+  "passed_checks": 10,
+  "failed_checks": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "compatibility_verdict_explicit",
+      "passed": true,
+      "detail": "verdict=PARTIALLY_COMPATIBLE, gate_allowed=False"
+    },
+    {
+      "check": "experiment_a_rejects_naive_125_zeroshot",
+      "passed": true,
+      "detail": "n_models=4"
+    },
+    {
+      "check": "feature_mapping_totals_125",
+      "passed": true,
+      "detail": "counts={'directly_mapped': 83, 'approximated_domain_local': 11, 'unavailable_or_incompatible': 31}"
+    },
+    {
+      "check": "no_fabricated_brand_or_price_in_mapped_schemas",
+      "passed": true,
+      "detail": "brand_present=False, price_present=False"
+    },
+    {
+      "check": "zero_customer_session_overlap_and_zero_purchase_leakage",
+      "passed": true,
+      "detail": "{\"customer_overlap_across_splits\": 0, \"session_overlap_across_splits\": 0, \"purchase_events_inside_pre_purchase_inputs\": 0, \"chronological_split_ordering\": true, \"all_passed\": true}"
+    },
+    {
+      "check": "retailrocket_processed_finite_and_bounded",
+      "passed": true,
+      "detail": "test_rows=32616, max_scaled_abs=20.000"
+    },
+    {
+      "check": "experiment_b2_metric_reproducibility",
+      "passed": true,
+      "detail": "stack_roc=0.79181, recomputed=0.79181, maj_base=0.94187"
+    },
+    {
+      "check": "experiment_b1_bidirectional_above_chance",
+      "passed": true,
+      "detail": "REES46->RR LGBM ROC=0.7350, RR->REES46 LGBM ROC=0.6792"
+    },
+    {
+      "check": "domain_shift_and_bootstrap_populated",
+      "passed": true,
+      "detail": "mean_psi=0.17279, rho=0.70584"
+    },
+    {
+      "check": "existing_rees46_phase10_untouched",
+      "passed": true,
+      "detail": "schema=True, results=True"
+    }
+  ]
+}

@@ -1,0 +1,1289 @@
+{
+  "validation_split_only": true,
+  "cases": {
+    "high_intent_buyer": {
+      "true_target": 1,
+      "stack_oof_lr": {
+        "model_identifier": "stack_oof_lr",
+        "session_id": "563975432_5",
+        "observation_percentage": "40%",
+        "observed_events_count": 7,
+        "observed_sequence_pattern": "view -> view -> view -> cart -> view -> view -> cart",
+        "predicted_purchase_probability": 0.753993,
+        "predicted_logit": 1.120022,
+        "validation_selected_threshold": 0.155318,
+        "threshold_mode": "th_f1_val",
+        "prediction_decision": "PURCHASE_INTENT",
+        "baseline_probability": 0.066214,
+        "baseline_logit": -2.646351,
+        "base_model_probabilities": {
+          "lgbm_v3": 0.743207,
+          "xgb_v3": 0.711625,
+          "prefix_lgb_v3": 0.736985,
+          "easp_v3": 0.768467
+        },
+        "meta_learner_weights": {
+          "lgbm_v3_logit": 0.102042,
+          "xgb_v3_logit": 0.203643,
+          "prefix_lgb_v3_logit": 0.425136,
+          "easp_v3_logit": 0.279302,
+          "log1p_prefix_len": 0.015947
+        },
+        "meta_learner_contributions": {
+          "lgbm_v3_logit": 0.379278,
+          "xgb_v3_logit": 0.652701,
+          "prefix_lgb_v3_logit": 1.547949,
+          "easp_v3_logit": 1.179264,
+          "log1p_prefix_len": 0.007181
+        },
+        "stack_oof_lgb_reference": {
+          "predicted_probability": 0.786774,
+          "meta_shap_values": {
+            "lgbm_v3_logit": 0.390445,
+            "xgb_v3_logit": 1.377206,
+            "prefix_lgb_v3_logit": 1.311204,
+            "easp_v3_logit": 0.895602,
+            "log1p_prefix_len": -0.010086
+          }
+        },
+        "top_five_positive_contributors": [
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.75,
+            "attribution": 0.908972
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 3.0,
+            "attribution": 0.830678
+          },
+          {
+            "feature": "last_cart_rel_pos",
+            "value": 1.0,
+            "attribution": 0.266417
+          },
+          {
+            "feature": "u_last_sess_had_purch",
+            "value": 1.0,
+            "attribution": 0.245219
+          },
+          {
+            "feature": "hour_sin",
+            "value": 0.98325,
+            "attribution": 0.173019
+          }
+        ],
+        "top_five_negative_contributors": [
+          {
+            "feature": "u_last_sess_duration_sec",
+            "value": 1404.0,
+            "attribution": -0.182079
+          },
+          {
+            "feature": "cart_prod_cum_freq_max",
+            "value": 7.0,
+            "attribution": -0.137846
+          },
+          {
+            "feature": "mean_prod_cum_freq",
+            "value": 4.0,
+            "attribution": -0.097555
+          },
+          {
+            "feature": "prod_revisit_concentration",
+            "value": 1.0,
+            "attribution": -0.073336
+          },
+          {
+            "feature": "u_prior_7d_views",
+            "value": 29.0,
+            "attribution": -0.054133
+          }
+        ],
+        "influential_observed_events": [
+          {
+            "event_position": 7,
+            "event_type": "cart",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 3.0,
+            "attention_weight": 0.35267,
+            "stacker_logit_attribution": 0.037062
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 134.0,
+            "attention_weight": 0.05685,
+            "stacker_logit_attribution": 0.010366
+          },
+          {
+            "event_position": 4,
+            "event_type": "cart",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 25.0,
+            "attention_weight": 0.2491,
+            "stacker_logit_attribution": 0.007916
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 42.0,
+            "attention_weight": 0.08516,
+            "stacker_logit_attribution": 0.005551
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 12.0,
+            "attention_weight": 0.09947,
+            "stacker_logit_attribution": 0.003609
+          }
+        ],
+        "all_observed_events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.09858,
+            "stacker_logit_attribution": 0.003331
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 162.0,
+            "attention_weight": 0.05817,
+            "stacker_logit_attribution": 0.002201
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 12.0,
+            "attention_weight": 0.09947,
+            "stacker_logit_attribution": 0.003609
+          },
+          {
+            "event_position": 4,
+            "event_type": "cart",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 25.0,
+            "attention_weight": 0.2491,
+            "stacker_logit_attribution": 0.007916
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 42.0,
+            "attention_weight": 0.08516,
+            "stacker_logit_attribution": 0.005551
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 134.0,
+            "attention_weight": 0.05685,
+            "stacker_logit_attribution": 0.010366
+          },
+          {
+            "event_position": 7,
+            "event_type": "cart",
+            "category_l1": "electronics",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "inter_event_sec": 3.0,
+            "attention_weight": 0.35267,
+            "stacker_logit_attribution": 0.037062
+          }
+        ],
+        "length_meta_attribution": 0.007181,
+        "completeness_logit_error": 9.689815310132133e-07,
+        "probability_reconstruction_error": 1.811542843510594e-07,
+        "explanation_scope": "Complete 2-level OOF LogisticRegression stacker (`stack_oof_lr`) explanation over base models [lgbm_v3, xgb_v3, prefix_lgb_v3, easp_v3] and log1p(prefix_len) in final stacker logit space",
+        "limitations": "Stacker feature/event attributions unroll TreeSHAP (unscaled empirical population baseline) and EASP-Net IG (scaled single train-reference baseline) through exact LogisticRegression meta-weights. Prefix-specific LightGBM base learners condition on completion-stage bucket ('20%'..'80%'). All values represent learned statistical sensitivity rather than causal effect."
+      },
+      "ens_easp_lgb_xgb": {
+        "model_identifier": "ens_easp_lgb_xgb",
+        "session_id": "563975432_5",
+        "observation_percentage": "40%",
+        "observed_events_count": 7,
+        "observed_sequence_pattern": "view -> view -> view -> cart -> view -> view -> cart",
+        "predicted_purchase_probability": 0.735626,
+        "validation_selected_threshold": 0.155978,
+        "threshold_mode": "th_f1_val",
+        "prediction_decision": "PURCHASE_INTENT",
+        "baseline_probability": 0.089288,
+        "fusion_weights": {
+          "easp_v3": 0.2,
+          "lgbm_v3": 0.4,
+          "xgb_v3": 0.4
+        },
+        "component_probabilities": {
+          "easp_v3": 0.768467,
+          "lgbm_v3": 0.743207,
+          "xgb_v3": 0.711625
+        },
+        "component_prob_contributions": {
+          "easp_v3": 0.14441,
+          "lgbm_v3": 0.257216,
+          "xgb_v3": 0.244713
+        },
+        "top_five_positive_contributors": [
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.75,
+            "attribution_prob": 0.15562,
+            "easp_share": 0.015584,
+            "lgbm_share": 0.067121,
+            "xgb_share": 0.072915
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 3.0,
+            "attribution_prob": 0.147337,
+            "easp_share": 0.06399,
+            "lgbm_share": 0.043711,
+            "xgb_share": 0.039637
+          },
+          {
+            "feature": "last_cart_rel_pos",
+            "value": 1.0,
+            "attribution_prob": 0.049702,
+            "easp_share": 0.005131,
+            "lgbm_share": 0.025351,
+            "xgb_share": 0.01922
+          },
+          {
+            "feature": "u_last_sess_had_purch",
+            "value": 1.0,
+            "attribution_prob": 0.046244,
+            "easp_share": 0.016445,
+            "lgbm_share": 0.015421,
+            "xgb_share": 0.014377
+          },
+          {
+            "feature": "cart_to_view_ratio",
+            "value": 0.33333,
+            "attribution_prob": 0.024794,
+            "easp_share": 0.000367,
+            "lgbm_share": 0.020584,
+            "xgb_share": 0.003843
+          }
+        ],
+        "top_five_negative_contributors": [
+          {
+            "feature": "u_last_sess_duration_sec",
+            "value": 1404.0,
+            "attribution_prob": -0.042444,
+            "easp_share": -0.019548,
+            "lgbm_share": -0.010136,
+            "xgb_share": -0.01276
+          },
+          {
+            "feature": "u_prior_7d_views",
+            "value": 29.0,
+            "attribution_prob": -0.01744,
+            "easp_share": -0.002326,
+            "lgbm_share": -0.00514,
+            "xgb_share": -0.009974
+          },
+          {
+            "feature": "cart_prod_cum_freq_max",
+            "value": 7.0,
+            "attribution_prob": -0.016067,
+            "easp_share": -0.020591,
+            "lgbm_share": 0.002444,
+            "xgb_share": 0.002079
+          },
+          {
+            "feature": "prod_revisit_concentration",
+            "value": 1.0,
+            "attribution_prob": -0.015688,
+            "easp_share": -0.004668,
+            "lgbm_share": -0.005338,
+            "xgb_share": -0.005681
+          },
+          {
+            "feature": "mean_prod_cum_freq",
+            "value": 4.0,
+            "attribution_prob": -0.010912,
+            "easp_share": -0.018481,
+            "lgbm_share": 0.003963,
+            "xgb_share": 0.003606
+          }
+        ],
+        "influential_observed_events": [
+          {
+            "event_position": 7,
+            "event_type": "cart",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.35267,
+            "ensemble_prob_attribution": 0.005994
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.05685,
+            "ensemble_prob_attribution": 0.001747
+          },
+          {
+            "event_position": 4,
+            "event_type": "cart",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.2491,
+            "ensemble_prob_attribution": 0.001358
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.09858,
+            "ensemble_prob_attribution": 0.00105
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.08516,
+            "ensemble_prob_attribution": 0.000983
+          }
+        ],
+        "all_observed_events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.09858,
+            "ensemble_prob_attribution": 0.00105
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.05817,
+            "ensemble_prob_attribution": 0.000471
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.09947,
+            "ensemble_prob_attribution": 0.000691
+          },
+          {
+            "event_position": 4,
+            "event_type": "cart",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.2491,
+            "ensemble_prob_attribution": 0.001358
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.08516,
+            "ensemble_prob_attribution": 0.000983
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.05685,
+            "ensemble_prob_attribution": 0.001747
+          },
+          {
+            "event_position": 7,
+            "event_type": "cart",
+            "category_l2": "video",
+            "brand": "samsung",
+            "price": 559.7,
+            "attention_weight": 0.35267,
+            "ensemble_prob_attribution": 0.005994
+          }
+        ],
+        "prob_completeness_error": 2.3642240642995915e-07,
+        "explanation_scope": "Complete Probability-Space Ensemble `ens_easp_lgb_xgb` explanation (0.20*easp_v3 + 0.40*lgbm_v3 + 0.40*xgb_v3) using interventional probability TreeSHAP and probability-space Integrated Gradients",
+        "limitations": "Because `ens_easp_lgb_xgb` fuses base probabilities directly, all attributions operate in probability space (rather than log-odds) using a shared 50-sample stratified train background for TreeSHAP and train_reference IG for EASP-Net v3. Values indicate associational sensitivity, not causation."
+      }
+    },
+    "near_threshold_session": {
+      "true_target": 1,
+      "stack_oof_lr": {
+        "model_identifier": "stack_oof_lr",
+        "session_id": "531647935_2",
+        "observation_percentage": "60%",
+        "observed_events_count": 5,
+        "observed_sequence_pattern": "view -> view -> view -> view -> view",
+        "predicted_purchase_probability": 0.155982,
+        "predicted_logit": -1.688431,
+        "validation_selected_threshold": 0.155318,
+        "threshold_mode": "th_f1_val",
+        "prediction_decision": "PURCHASE_INTENT",
+        "baseline_probability": 0.064162,
+        "baseline_logit": -2.680035,
+        "base_model_probabilities": {
+          "lgbm_v3": 0.145336,
+          "xgb_v3": 0.146829,
+          "prefix_lgb_v3": 0.134177,
+          "easp_v3": 0.189139
+        },
+        "meta_learner_weights": {
+          "lgbm_v3_logit": 0.102042,
+          "xgb_v3_logit": 0.203643,
+          "prefix_lgb_v3_logit": 0.425136,
+          "easp_v3_logit": 0.279302,
+          "log1p_prefix_len": 0.015947
+        },
+        "meta_learner_contributions": {
+          "lgbm_v3_logit": 0.090053,
+          "xgb_v3_logit": 0.110404,
+          "prefix_lgb_v3_logit": 0.350099,
+          "easp_v3_logit": 0.438454,
+          "log1p_prefix_len": 0.002594
+        },
+        "stack_oof_lgb_reference": {
+          "predicted_probability": 0.165589,
+          "meta_shap_values": {
+            "lgbm_v3_logit": 0.012486,
+            "xgb_v3_logit": 0.24996,
+            "prefix_lgb_v3_logit": 0.489747,
+            "easp_v3_logit": 0.291093,
+            "log1p_prefix_len": -0.001722
+          }
+        },
+        "top_five_positive_contributors": [
+          {
+            "feature": "prior_brand_last",
+            "value": 0.1415,
+            "attribution": 0.252094
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "attribution": 0.098581
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 26.54863,
+            "attribution": 0.097015
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.95106,
+            "attribution": 0.083247
+          },
+          {
+            "feature": "u_prior_revisited_prod_cnt",
+            "value": 2.0,
+            "attribution": 0.070277
+          }
+        ],
+        "top_five_negative_contributors": [
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "attribution": -0.082529
+          },
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.0,
+            "attribution": -0.066517
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 0.0,
+            "attribution": -0.049266
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.30902,
+            "attribution": -0.044223
+          },
+          {
+            "feature": "day_of_week_sin",
+            "value": 0.97493,
+            "attribution": -0.037025
+          }
+        ],
+        "influential_observed_events": [
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 131.53,
+            "inter_event_sec": 94.0,
+            "attention_weight": 0.28582,
+            "stacker_logit_attribution": 0.04552
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "inter_event_sec": 83.0,
+            "attention_weight": 0.26293,
+            "stacker_logit_attribution": 0.014208
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "inter_event_sec": 18.0,
+            "attention_weight": 0.16922,
+            "stacker_logit_attribution": 0.012894
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 88.29,
+            "inter_event_sec": 133.0,
+            "attention_weight": 0.23196,
+            "stacker_logit_attribution": 0.010357
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 172.23,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.05007,
+            "stacker_logit_attribution": 0.001321
+          }
+        ],
+        "all_observed_events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 172.23,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.05007,
+            "stacker_logit_attribution": 0.001321
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "inter_event_sec": 18.0,
+            "attention_weight": 0.16922,
+            "stacker_logit_attribution": 0.012894
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 88.29,
+            "inter_event_sec": 133.0,
+            "attention_weight": 0.23196,
+            "stacker_logit_attribution": 0.010357
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "inter_event_sec": 83.0,
+            "attention_weight": 0.26293,
+            "stacker_logit_attribution": 0.014208
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 131.53,
+            "inter_event_sec": 94.0,
+            "attention_weight": 0.28582,
+            "stacker_logit_attribution": 0.04552
+          }
+        ],
+        "length_meta_attribution": 0.002594,
+        "completeness_logit_error": 2.1927526419052157e-06,
+        "probability_reconstruction_error": 2.724111064500434e-07,
+        "explanation_scope": "Complete 2-level OOF LogisticRegression stacker (`stack_oof_lr`) explanation over base models [lgbm_v3, xgb_v3, prefix_lgb_v3, easp_v3] and log1p(prefix_len) in final stacker logit space",
+        "limitations": "Stacker feature/event attributions unroll TreeSHAP (unscaled empirical population baseline) and EASP-Net IG (scaled single train-reference baseline) through exact LogisticRegression meta-weights. Prefix-specific LightGBM base learners condition on completion-stage bucket ('20%'..'80%'). All values represent learned statistical sensitivity rather than causal effect."
+      },
+      "ens_easp_lgb_xgb": {
+        "model_identifier": "ens_easp_lgb_xgb",
+        "session_id": "531647935_2",
+        "observation_percentage": "60%",
+        "observed_events_count": 5,
+        "observed_sequence_pattern": "view -> view -> view -> view -> view",
+        "predicted_purchase_probability": 0.154693,
+        "validation_selected_threshold": 0.155978,
+        "threshold_mode": "th_f1_val",
+        "prediction_decision": "NON_PURCHASE",
+        "baseline_probability": 0.089262,
+        "fusion_weights": {
+          "easp_v3": 0.2,
+          "lgbm_v3": 0.4,
+          "xgb_v3": 0.4
+        },
+        "component_probabilities": {
+          "easp_v3": 0.189139,
+          "lgbm_v3": 0.145336,
+          "xgb_v3": 0.146829
+        },
+        "component_prob_contributions": {
+          "easp_v3": 0.02857,
+          "lgbm_v3": 0.018068,
+          "xgb_v3": 0.018794
+        },
+        "top_five_positive_contributors": [
+          {
+            "feature": "prior_brand_last",
+            "value": 0.1415,
+            "attribution_prob": 0.020412,
+            "easp_share": 0.003391,
+            "lgbm_share": 0.007798,
+            "xgb_share": 0.009223
+          },
+          {
+            "feature": "prior_cat_l2_last",
+            "value": 0.12816,
+            "attribution_prob": 0.00775,
+            "easp_share": 0.000842,
+            "lgbm_share": 0.003265,
+            "xgb_share": 0.003642
+          },
+          {
+            "feature": "hour_cos",
+            "value": -0.95106,
+            "attribution_prob": 0.006733,
+            "easp_share": 0.002795,
+            "lgbm_share": 0.002277,
+            "xgb_share": 0.001661
+          },
+          {
+            "feature": "u_prior_revisited_prod_cnt",
+            "value": 2.0,
+            "attribution_prob": 0.006598,
+            "easp_share": 0.001037,
+            "lgbm_share": 0.002863,
+            "xgb_share": 0.002698
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 26.54863,
+            "attribution_prob": 0.005401,
+            "easp_share": 0.00268,
+            "lgbm_share": 0.00112,
+            "xgb_share": 0.0016
+          }
+        ],
+        "top_five_negative_contributors": [
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "attribution_prob": -0.008199,
+            "easp_share": -0.001684,
+            "lgbm_share": -0.003295,
+            "xgb_share": -0.00322
+          },
+          {
+            "feature": "hour_sin",
+            "value": -0.30902,
+            "attribution_prob": -0.006052,
+            "easp_share": -0.001933,
+            "lgbm_share": -0.002393,
+            "xgb_share": -0.001726
+          },
+          {
+            "feature": "day_of_week_sin",
+            "value": 0.97493,
+            "attribution_prob": -0.004341,
+            "easp_share": -0.000402,
+            "lgbm_share": -0.001852,
+            "xgb_share": -0.002087
+          },
+          {
+            "feature": "last_cart_rel_pos",
+            "value": -0.5,
+            "attribution_prob": -0.003838,
+            "easp_share": -9.4e-05,
+            "lgbm_share": -0.002156,
+            "xgb_share": -0.001589
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 0.0,
+            "attribution_prob": -0.002797,
+            "easp_share": -0.001909,
+            "lgbm_share": -0.000468,
+            "xgb_share": -0.00042
+          }
+        ],
+        "influential_observed_events": [
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 131.53,
+            "attention_weight": 0.28582,
+            "ensemble_prob_attribution": 0.003373
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "attention_weight": 0.26293,
+            "ensemble_prob_attribution": 0.001061
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "attention_weight": 0.16922,
+            "ensemble_prob_attribution": 0.001047
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 88.29,
+            "attention_weight": 0.23196,
+            "ensemble_prob_attribution": 0.000801
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 172.23,
+            "attention_weight": 0.05007,
+            "ensemble_prob_attribution": 0.000413
+          }
+        ],
+        "all_observed_events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 172.23,
+            "attention_weight": 0.05007,
+            "ensemble_prob_attribution": 0.000413
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "attention_weight": 0.16922,
+            "ensemble_prob_attribution": 0.001047
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 88.29,
+            "attention_weight": 0.23196,
+            "ensemble_prob_attribution": 0.000801
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 130.99,
+            "attention_weight": 0.26293,
+            "ensemble_prob_attribution": 0.001061
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "samsung",
+            "price": 131.53,
+            "attention_weight": 0.28582,
+            "ensemble_prob_attribution": 0.003373
+          }
+        ],
+        "prob_completeness_error": 1.102339396152896e-07,
+        "explanation_scope": "Complete Probability-Space Ensemble `ens_easp_lgb_xgb` explanation (0.20*easp_v3 + 0.40*lgbm_v3 + 0.40*xgb_v3) using interventional probability TreeSHAP and probability-space Integrated Gradients",
+        "limitations": "Because `ens_easp_lgb_xgb` fuses base probabilities directly, all attributions operate in probability space (rather than log-odds) using a shared 50-sample stratified train background for TreeSHAP and train_reference IG for EASP-Net v3. Values indicate associational sensitivity, not causation."
+      }
+    },
+    "low_likelihood_browser": {
+      "true_target": 0,
+      "stack_oof_lr": {
+        "model_identifier": "stack_oof_lr",
+        "session_id": "483374260_1",
+        "observation_percentage": "80%",
+        "observed_events_count": 4,
+        "observed_sequence_pattern": "view -> view -> view -> view",
+        "predicted_purchase_probability": 0.076515,
+        "predicted_logit": -2.490666,
+        "validation_selected_threshold": 0.155318,
+        "threshold_mode": "th_f1_val",
+        "prediction_decision": "NON_PURCHASE",
+        "baseline_probability": 0.061536,
+        "baseline_logit": -2.724622,
+        "base_model_probabilities": {
+          "lgbm_v3": 0.065857,
+          "xgb_v3": 0.064092,
+          "prefix_lgb_v3": 0.080604,
+          "easp_v3": 0.07894
+        },
+        "meta_learner_weights": {
+          "lgbm_v3_logit": 0.102042,
+          "xgb_v3_logit": 0.203643,
+          "prefix_lgb_v3_logit": 0.425136,
+          "easp_v3_logit": 0.279302,
+          "log1p_prefix_len": 0.015947
+        },
+        "meta_learner_contributions": {
+          "lgbm_v3_logit": 0.000208,
+          "xgb_v3_logit": -0.077255,
+          "prefix_lgb_v3_logit": 0.152048,
+          "easp_v3_logit": 0.159269,
+          "log1p_prefix_len": -0.000314
+        },
+        "stack_oof_lgb_reference": {
+          "predicted_probability": 0.080432,
+          "meta_shap_values": {
+            "lgbm_v3_logit": -0.00511,
+            "xgb_v3_logit": -0.034489,
+            "prefix_lgb_v3_logit": 0.222455,
+            "easp_v3_logit": 0.03944,
+            "log1p_prefix_len": -4e-06
+          }
+        },
+        "top_five_positive_contributors": [
+          {
+            "feature": "prior_brand_last",
+            "value": 0.12424,
+            "attribution": 0.2255
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 8.24456,
+            "attribution": 0.149805
+          },
+          {
+            "feature": "price_cv",
+            "value": 0.06766,
+            "attribution": 0.135566
+          },
+          {
+            "feature": "category_entropy",
+            "value": -0.0,
+            "attribution": 0.08753
+          },
+          {
+            "feature": "mean_nonzero_price",
+            "value": 120.85,
+            "attribution": 0.074416
+          }
+        ],
+        "top_five_negative_contributors": [
+          {
+            "feature": "hour_sin",
+            "value": -0.97237,
+            "attribution": -0.262231
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "attribution": -0.094096
+          },
+          {
+            "feature": "last_price_zscore_in_prefix",
+            "value": -1.54469,
+            "attribution": -0.085871
+          },
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.0,
+            "attribution": -0.07315
+          },
+          {
+            "feature": "u_prior_revisited_prod_cnt",
+            "value": 0.0,
+            "attribution": -0.056366
+          }
+        ],
+        "influential_observed_events": [
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 106.57,
+            "inter_event_sec": 15.0,
+            "attention_weight": 0.3856,
+            "stacker_logit_attribution": 0.059088
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "inter_event_sec": 62.0,
+            "attention_weight": 0.33104,
+            "stacker_logit_attribution": 0.019206
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "inter_event_sec": 36.0,
+            "attention_weight": 0.22808,
+            "stacker_logit_attribution": 0.01064
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.05528,
+            "stacker_logit_attribution": -0.005456
+          }
+        ],
+        "all_observed_events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.05528,
+            "stacker_logit_attribution": -0.005456
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "inter_event_sec": 36.0,
+            "attention_weight": 0.22808,
+            "stacker_logit_attribution": 0.01064
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "inter_event_sec": 62.0,
+            "attention_weight": 0.33104,
+            "stacker_logit_attribution": 0.019206
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 106.57,
+            "inter_event_sec": 15.0,
+            "attention_weight": 0.3856,
+            "stacker_logit_attribution": 0.059088
+          }
+        ],
+        "length_meta_attribution": -0.000314,
+        "completeness_logit_error": 4.958736226079452e-07,
+        "probability_reconstruction_error": 3.374220010343709e-08,
+        "explanation_scope": "Complete 2-level OOF LogisticRegression stacker (`stack_oof_lr`) explanation over base models [lgbm_v3, xgb_v3, prefix_lgb_v3, easp_v3] and log1p(prefix_len) in final stacker logit space",
+        "limitations": "Stacker feature/event attributions unroll TreeSHAP (unscaled empirical population baseline) and EASP-Net IG (scaled single train-reference baseline) through exact LogisticRegression meta-weights. Prefix-specific LightGBM base learners condition on completion-stage bucket ('20%'..'80%'). All values represent learned statistical sensitivity rather than causal effect."
+      },
+      "ens_easp_lgb_xgb": {
+        "model_identifier": "ens_easp_lgb_xgb",
+        "session_id": "483374260_1",
+        "observation_percentage": "80%",
+        "observed_events_count": 4,
+        "observed_sequence_pattern": "view -> view -> view -> view",
+        "predicted_purchase_probability": 0.067768,
+        "validation_selected_threshold": 0.155978,
+        "threshold_mode": "th_f1_val",
+        "prediction_decision": "NON_PURCHASE",
+        "baseline_probability": 0.089247,
+        "fusion_weights": {
+          "easp_v3": 0.2,
+          "lgbm_v3": 0.4,
+          "xgb_v3": 0.4
+        },
+        "component_probabilities": {
+          "easp_v3": 0.07894,
+          "lgbm_v3": 0.065857,
+          "xgb_v3": 0.064092
+        },
+        "component_prob_contributions": {
+          "easp_v3": 0.006545,
+          "lgbm_v3": -0.013724,
+          "xgb_v3": -0.014301
+        },
+        "top_five_positive_contributors": [
+          {
+            "feature": "prior_brand_last",
+            "value": 0.12424,
+            "attribution_prob": 0.012841,
+            "easp_share": 0.001857,
+            "lgbm_share": 0.005244,
+            "xgb_share": 0.00574
+          },
+          {
+            "feature": "prior_cat_l2_last",
+            "value": 0.12816,
+            "attribution_prob": 0.006315,
+            "easp_share": 0.000938,
+            "lgbm_share": 0.00239,
+            "xgb_share": 0.002987
+          },
+          {
+            "feature": "price_cv",
+            "value": 0.06766,
+            "attribution_prob": 0.005247,
+            "easp_share": 0.001652,
+            "lgbm_share": 0.001504,
+            "xgb_share": 0.00209
+          },
+          {
+            "feature": "std_nonzero_price",
+            "value": 8.24456,
+            "attribution_prob": 0.00448,
+            "easp_share": 0.002342,
+            "lgbm_share": 0.001328,
+            "xgb_share": 0.00081
+          },
+          {
+            "feature": "u_prior_7d_views",
+            "value": 0.0,
+            "attribution_prob": 0.004131,
+            "easp_share": 0.001242,
+            "lgbm_share": 0.001363,
+            "xgb_share": 0.001526
+          }
+        ],
+        "top_five_negative_contributors": [
+          {
+            "feature": "hour_sin",
+            "value": -0.97237,
+            "attribution_prob": -0.019446,
+            "easp_share": -0.003044,
+            "lgbm_share": -0.007843,
+            "xgb_share": -0.008558
+          },
+          {
+            "feature": "last_price_zscore_in_prefix",
+            "value": -1.54469,
+            "attribution_prob": -0.006341,
+            "easp_share": -0.001215,
+            "lgbm_share": -0.002489,
+            "xgb_share": -0.002637
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 1.0,
+            "attribution_prob": -0.00516,
+            "easp_share": -0.001282,
+            "lgbm_share": -0.001885,
+            "xgb_share": -0.001993
+          },
+          {
+            "feature": "day_of_week_sin",
+            "value": 0.78183,
+            "attribution_prob": -0.0045,
+            "easp_share": 4e-05,
+            "lgbm_share": -0.002035,
+            "xgb_share": -0.002506
+          },
+          {
+            "feature": "u_prior_revisited_prod_cnt",
+            "value": 0.0,
+            "attribution_prob": -0.003394,
+            "easp_share": -0.001312,
+            "lgbm_share": -0.001098,
+            "xgb_share": -0.000985
+          }
+        ],
+        "influential_observed_events": [
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 106.57,
+            "attention_weight": 0.3856,
+            "ensemble_prob_attribution": 0.002181
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "attention_weight": 0.33104,
+            "ensemble_prob_attribution": 0.000723
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "attention_weight": 0.22808,
+            "ensemble_prob_attribution": 0.00041
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "attention_weight": 0.05528,
+            "ensemble_prob_attribution": -0.000103
+          }
+        ],
+        "all_observed_events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "attention_weight": 0.05528,
+            "ensemble_prob_attribution": -0.000103
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "attention_weight": 0.22808,
+            "ensemble_prob_attribution": 0.00041
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 125.61,
+            "attention_weight": 0.33104,
+            "ensemble_prob_attribution": 0.000723
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 106.57,
+            "attention_weight": 0.3856,
+            "ensemble_prob_attribution": 0.002181
+          }
+        ],
+        "prob_completeness_error": 1.0561693866706356e-08,
+        "explanation_scope": "Complete Probability-Space Ensemble `ens_easp_lgb_xgb` explanation (0.20*easp_v3 + 0.40*lgbm_v3 + 0.40*xgb_v3) using interventional probability TreeSHAP and probability-space Integrated Gradients",
+        "limitations": "Because `ens_easp_lgb_xgb` fuses base probabilities directly, all attributions operate in probability space (rather than log-odds) using a shared 50-sample stratified train background for TreeSHAP and train_reference IG for EASP-Net v3. Values indicate associational sensitivity, not causation."
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "experiment": "Experiment A: Zero-Shot Transfer of Frozen 125-Feature REES46 Models",
+  "external_dataset": "Retailrocket Recommender System Dataset",
+  "compatibility_verdict": "PARTIALLY_COMPATIBLE",
+  "overall_status": "NOT_EVALUATED \u2014 INCOMPATIBLE_INPUT_OR_LABEL_SEMANTICS",
+  "feature_mapping_counts": {
+    "directly_mapped": 83,
+    "approximated_domain_local": 11,
+    "unavailable_or_incompatible": 31
+  },
+  "blocking_reasons": [
+    "31/125 schema_v3 features unavailable or semantically incompatible on Retailrocket",
+    "Missing brand metadata (9 REES46 brand features cannot be constructed without fabrication)",
+    "Obfuscated item property 790 ('n...') lacks documented currency/scaling compatible with REES46 USD prices (15 price features)",
+    "REES46 integer taxonomy IDs, target priors, and EASPNetV3 vocabulary indices do not align with Retailrocket categories"
+  ],
+  "models": {
+    "stack_oof_lr": {
+      "status": "NOT_EVALUATED \u2014 INCOMPATIBLE_INPUT_OR_LABEL_SEMANTICS",
+      "evaluated": false,
+      "pr_auc": null,
+      "roc_auc": null,
+      "accuracy": null,
+      "f1": null
+    },
+    "ens_easp_lgb_xgb": {
+      "status": "NOT_EVALUATED \u2014 INCOMPATIBLE_INPUT_OR_LABEL_SEMANTICS",
+      "evaluated": false,
+      "pr_auc": null,
+      "roc_auc": null,
+      "accuracy": null,
+      "f1": null
+    },
+    "lgbm_v3": {
+      "status": "NOT_EVALUATED \u2014 INCOMPATIBLE_INPUT_OR_LABEL_SEMANTICS",
+      "evaluated": false,
+      "pr_auc": null,
+      "roc_auc": null,
+      "accuracy": null,
+      "f1": null
+    },
+    "easp_v3": {
+      "status": "NOT_EVALUATED \u2014 INCOMPATIBLE_INPUT_OR_LABEL_SEMANTICS",
+      "evaluated": false,
+      "pr_auc": null,
+      "roc_auc": null,
+      "accuracy": null,
+      "f1": null
+    }
+  },
+  "scientific_note": "Zero-shot transfer on the shared domain-invariant behavioural subspace (83 directly mapped features) is evaluated transparently in Experiment B1 (`cross_domain_trainer.py`) without fabricating missing attributes."
+}

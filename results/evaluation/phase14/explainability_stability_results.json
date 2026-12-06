@@ -1,0 +1,379 @@
+{
+  "evaluation_scope": "validation_splits_only_zero_test_access",
+  "causal_disclaimer": "Feature and event attributions reflect model input sensitivity and statistical association, not causal effect.",
+  "n_shap_validation_samples": 2500,
+  "n_ig_validation_samples": 200,
+  "top15_lgbm_val_treeshap": [
+    {
+      "feature": "prior_brand_last",
+      "mean_abs_shap": 0.195946
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.156756
+    },
+    {
+      "feature": "u_prior_7d_purch_rate",
+      "mean_abs_shap": 0.095471
+    },
+    {
+      "feature": "category_entropy",
+      "mean_abs_shap": 0.087604
+    },
+    {
+      "feature": "std_nonzero_price",
+      "mean_abs_shap": 0.075079
+    },
+    {
+      "feature": "price_cv",
+      "mean_abs_shap": 0.072086
+    },
+    {
+      "feature": "last_prod_repeat_count",
+      "mean_abs_shap": 0.062449
+    },
+    {
+      "feature": "prior_cat_l2_last",
+      "mean_abs_shap": 0.055663
+    },
+    {
+      "feature": "u_prior_revisited_prod_cnt",
+      "mean_abs_shap": 0.049359
+    },
+    {
+      "feature": "u_prior_7d_views",
+      "mean_abs_shap": 0.045606
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.045089
+    },
+    {
+      "feature": "max_nonzero_price",
+      "mean_abs_shap": 0.044108
+    },
+    {
+      "feature": "prod_revisit_concentration",
+      "mean_abs_shap": 0.043832
+    },
+    {
+      "feature": "last_cart_rel_pos",
+      "mean_abs_shap": 0.041298
+    },
+    {
+      "feature": "price_step_abs_mean",
+      "mean_abs_shap": 0.04043
+    }
+  ],
+  "cross_architecture_alignment": {
+    "lgbm_v3_vs_xgb_v3": {
+      "spearman_rho": 0.92099,
+      "spearman_pvalue": 3.42546837073773e-52,
+      "kendall_tau": 0.81104,
+      "top5_overlap": 4,
+      "top5_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "prior_brand_last",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "last_prod_repeat_count",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate",
+        "u_prior_revisited_prod_cnt"
+      ]
+    },
+    "lgbm_v3_vs_easp_v3_ig": {
+      "spearman_rho": 0.71587,
+      "spearman_pvalue": 6.458867122475074e-21,
+      "kendall_tau": 0.53728,
+      "top5_overlap": 2,
+      "top5_overlap_features": [
+        "hour_sin",
+        "std_nonzero_price"
+      ],
+      "top10_overlap": 5,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "price_cv",
+        "prior_brand_last",
+        "std_nonzero_price"
+      ]
+    },
+    "xgb_v3_vs_easp_v3_ig": {
+      "spearman_rho": 0.67869,
+      "spearman_pvalue": 3.4027131510794665e-18,
+      "kendall_tau": 0.49671,
+      "top5_overlap": 1,
+      "top5_overlap_features": [
+        "hour_sin"
+      ],
+      "top10_overlap": 5,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "price_cv",
+        "prior_brand_last",
+        "std_nonzero_price"
+      ]
+    },
+    "lgbm_v3_vs_logreg_v3": {
+      "spearman_rho": 0.52036,
+      "spearman_pvalue": 4.976153286575607e-10,
+      "kendall_tau": 0.36411,
+      "top5_overlap": 1,
+      "top5_overlap_features": [
+        "prior_brand_last"
+      ],
+      "top10_overlap": 5,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last"
+      ]
+    }
+  },
+  "cross_seed_treeshap_stability": {
+    "seed17_vs_42": {
+      "spearman_rho": 0.97721,
+      "spearman_pvalue": 1.1817280212360069e-84,
+      "kendall_tau": 0.8925,
+      "top5_overlap": 5,
+      "top5_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "price_cv",
+        "prior_brand_last",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "last_prod_repeat_count",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate",
+        "u_prior_revisited_prod_cnt"
+      ]
+    },
+    "seed42_vs_73": {
+      "spearman_rho": 0.97594,
+      "spearman_pvalue": 3.2121355938408138e-83,
+      "kendall_tau": 0.8925,
+      "top5_overlap": 4,
+      "top5_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "prior_brand_last",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "last_prod_repeat_count",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate",
+        "u_prior_revisited_prod_cnt"
+      ]
+    },
+    "seed17_vs_73": {
+      "spearman_rho": 0.97719,
+      "spearman_pvalue": 1.2380608169623955e-84,
+      "kendall_tau": 0.89429,
+      "top5_overlap": 4,
+      "top5_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "prior_brand_last",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "last_prod_repeat_count",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate",
+        "u_prior_revisited_prod_cnt"
+      ]
+    }
+  },
+  "prefix_stage_shap_stability": {
+    "20%_vs_40%": {
+      "spearman_rho": 0.98777,
+      "spearman_pvalue": 3.951907371537033e-101,
+      "kendall_tau": 0.91576,
+      "top5_overlap": 4,
+      "top5_overlap_features": [
+        "hour_sin",
+        "prior_brand_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate",
+        "u_prior_7d_views",
+        "u_prior_revisited_prod_cnt"
+      ]
+    },
+    "40%_vs_60%": {
+      "spearman_rho": 0.99389,
+      "spearman_pvalue": 1.410957650731308e-119,
+      "kendall_tau": 0.93953,
+      "top5_overlap": 5,
+      "top5_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "prior_brand_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "last_prod_repeat_count",
+        "price_cv",
+        "prior_brand_last",
+        "prior_cat_l2_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate",
+        "u_prior_revisited_prod_cnt"
+      ]
+    },
+    "60%_vs_80%": {
+      "spearman_rho": 0.9953,
+      "spearman_pvalue": 1.4024608714324391e-126,
+      "kendall_tau": 0.94858,
+      "top5_overlap": 5,
+      "top5_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "prior_brand_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 8,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "last_prod_repeat_count",
+        "price_cv",
+        "prior_brand_last",
+        "prod_revisit_concentration",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate"
+      ]
+    },
+    "20%_vs_80%": {
+      "spearman_rho": 0.96255,
+      "spearman_pvalue": 1.4119941800133486e-71,
+      "kendall_tau": 0.8447,
+      "top5_overlap": 4,
+      "top5_overlap_features": [
+        "hour_sin",
+        "prior_brand_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate"
+      ],
+      "top10_overlap": 6,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_sin",
+        "price_cv",
+        "prior_brand_last",
+        "std_nonzero_price",
+        "u_prior_7d_purch_rate"
+      ]
+    }
+  },
+  "ablation_attribution_shift_wo_history": {
+    "spearman_rho": 0.9474,
+    "spearman_pvalue": 9.022983153189758e-53,
+    "kendall_tau": 0.81957,
+    "top5_overlap": 4,
+    "top5_overlap_features": [
+      "category_entropy",
+      "hour_sin",
+      "price_cv",
+      "prior_brand_last"
+    ],
+    "top10_overlap": 9,
+    "top10_overlap_features": [
+      "category_entropy",
+      "hour_cos",
+      "hour_sin",
+      "last_prod_repeat_count",
+      "max_nonzero_price",
+      "price_cv",
+      "prior_brand_last",
+      "prior_cat_l2_last",
+      "std_nonzero_price"
+    ]
+  },
+  "easp_ig_baseline_sensitivity": {
+    "zero_baseline": {
+      "mean_abs_view_ig": 0.244677,
+      "mean_abs_cart_ig": 0.160277,
+      "cart_to_view_ratio": 0.655,
+      "last3_steps_share_pct": 74.82
+    },
+    "mean_val_baseline": {
+      "mean_abs_view_ig": 0.248347,
+      "mean_abs_cart_ig": 0.175834,
+      "cart_to_view_ratio": 0.708,
+      "last3_steps_share_pct": 74.35
+    },
+    "tabular_ig_zero_vs_mean_val_alignment": {
+      "spearman_rho": 0.95373,
+      "spearman_pvalue": 4.784058112305267e-66,
+      "kendall_tau": 0.84225,
+      "top5_overlap": 4,
+      "top5_overlap_features": [
+        "hour_sin",
+        "mean_nonzero_price",
+        "same_prod_v_to_v",
+        "std_nonzero_price"
+      ],
+      "top10_overlap": 9,
+      "top10_overlap_features": [
+        "category_entropy",
+        "hour_cos",
+        "hour_sin",
+        "last_price",
+        "mean_nonzero_price",
+        "prior_brand_last",
+        "prod_revisit_concentration",
+        "same_prod_v_to_v",
+        "std_nonzero_price"
+      ]
+    }
+  }
+}

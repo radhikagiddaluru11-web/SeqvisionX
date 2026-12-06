@@ -1,0 +1,389 @@
+{
+  "n_sessions": 40,
+  "n_prefixes": 160,
+  "transitions": {
+    "20%->40%": {
+      "n_sessions": 40,
+      "mean_abs_dp_stack": 0.02417,
+      "mean_abs_dp_ens": 0.02691,
+      "mean_feat_cosine": 0.8153,
+      "mean_feat_spearman": 0.7127,
+      "mean_top5_overlap": 0.655,
+      "mean_shared_event_cosine": 0.7517,
+      "new_event_top1_rate": 0.6
+    },
+    "40%->60%": {
+      "n_sessions": 40,
+      "mean_abs_dp_stack": 0.03389,
+      "mean_abs_dp_ens": 0.03237,
+      "mean_feat_cosine": 0.8432,
+      "mean_feat_spearman": 0.7621,
+      "mean_top5_overlap": 0.705,
+      "mean_shared_event_cosine": 0.794,
+      "new_event_top1_rate": 0.625
+    },
+    "60%->80%": {
+      "n_sessions": 40,
+      "mean_abs_dp_stack": 0.02187,
+      "mean_abs_dp_ens": 0.02,
+      "mean_feat_cosine": 0.8569,
+      "mean_feat_spearman": 0.7937,
+      "mean_top5_overlap": 0.765,
+      "mean_shared_event_cosine": 0.8394,
+      "new_event_top1_rate": 0.575
+    }
+  },
+  "featured_session": {
+    "session_id": "557707051_4",
+    "stages": [
+      {
+        "stage": "20%",
+        "prefix_len": 6,
+        "sequence": "view -> cart -> cart -> view -> view -> view",
+        "stack_lr_prob": 0.310974,
+        "ens_prob": 0.332857,
+        "base_probs": {
+          "lgbm_v3": 0.361094,
+          "xgb_v3": 0.349756,
+          "prefix_lgb_v3": 0.307342,
+          "easp_v3": 0.242587
+        },
+        "meta_contributions": {
+          "lgbm_v3_logit": 0.21261,
+          "xgb_v3_logit": 0.342472,
+          "prefix_lgb_v3_logit": 0.738695,
+          "easp_v3_logit": 0.526578,
+          "log1p_prefix_len": 0.005052
+        },
+        "ens_component_contribs": {
+          "easp_v3": 0.039246,
+          "lgbm_v3": 0.104371,
+          "xgb_v3": 0.099965
+        },
+        "top_events_stacker": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 283.09,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.13831,
+            "stacker_logit_attribution": -0.032974
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 682.09,
+            "inter_event_sec": 47.0,
+            "attention_weight": 0.52834,
+            "stacker_logit_attribution": 0.005593
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 283.09,
+            "inter_event_sec": 22.0,
+            "attention_weight": 0.11105,
+            "stacker_logit_attribution": -0.00443
+          }
+        ],
+        "top_pos_features": [
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.33333,
+            "attribution": 0.544511
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 1.0,
+            "attribution": 0.333372
+          },
+          {
+            "feature": "last_cart_rel_pos",
+            "value": 0.5,
+            "attribution": 0.197026
+          },
+          {
+            "feature": "u_prior_revisited_prod_cnt",
+            "value": 5.0,
+            "attribution": 0.169692
+          },
+          {
+            "feature": "u_hours_since_last_sess",
+            "value": 1.29167,
+            "attribution": 0.164809
+          }
+        ]
+      },
+      {
+        "stage": "40%",
+        "prefix_len": 12,
+        "sequence": "view -> cart -> cart -> view -> view -> view -> view -> view -> view -> view -> view -> view",
+        "stack_lr_prob": 0.329115,
+        "ens_prob": 0.351237,
+        "base_probs": {
+          "lgbm_v3": 0.349361,
+          "xgb_v3": 0.418021,
+          "prefix_lgb_v3": 0.334518,
+          "easp_v3": 0.221422
+        },
+        "meta_contributions": {
+          "lgbm_v3_logit": 0.207382,
+          "xgb_v3_logit": 0.401367,
+          "prefix_lgb_v3_logit": 0.81749,
+          "easp_v3_logit": 0.491662,
+          "log1p_prefix_len": 0.014923
+        },
+        "ens_component_contribs": {
+          "easp_v3": 0.034958,
+          "lgbm_v3": 0.099678,
+          "xgb_v3": 0.127271
+        },
+        "top_events_stacker": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 283.09,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.01931,
+            "stacker_logit_attribution": -0.024564
+          },
+          {
+            "event_position": 12,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "lenovo",
+            "price": 319.15,
+            "inter_event_sec": 8.0,
+            "attention_weight": 0.26205,
+            "stacker_logit_attribution": 0.013738
+          },
+          {
+            "event_position": 10,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "lenovo",
+            "price": 298.56,
+            "inter_event_sec": 17.0,
+            "attention_weight": 0.19163,
+            "stacker_logit_attribution": -0.005245
+          }
+        ],
+        "top_pos_features": [
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.33333,
+            "attribution": 0.614679
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 1.0,
+            "attribution": 0.324269
+          },
+          {
+            "feature": "views_after_last_cart",
+            "value": 9.0,
+            "attribution": 0.193719
+          },
+          {
+            "feature": "u_prior_revisited_prod_cnt",
+            "value": 8.0,
+            "attribution": 0.183532
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 8.0,
+            "attribution": 0.177609
+          }
+        ]
+      },
+      {
+        "stage": "60%",
+        "prefix_len": 18,
+        "sequence": "view -> cart -> cart -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view",
+        "stack_lr_prob": 0.307849,
+        "ens_prob": 0.301434,
+        "base_probs": {
+          "lgbm_v3": 0.279571,
+          "xgb_v3": 0.341729,
+          "prefix_lgb_v3": 0.298692,
+          "easp_v3": 0.264571
+        },
+        "meta_contributions": {
+          "lgbm_v3_logit": 0.174245,
+          "xgb_v3_logit": 0.335245,
+          "prefix_lgb_v3_logit": 0.779907,
+          "easp_v3_logit": 0.55641,
+          "log1p_prefix_len": 0.020975
+        },
+        "ens_component_contribs": {
+          "easp_v3": 0.043559,
+          "lgbm_v3": 0.071762,
+          "xgb_v3": 0.096754
+        },
+        "top_events_stacker": [
+          {
+            "event_position": 18,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "hp",
+            "price": 264.87,
+            "inter_event_sec": 38.0,
+            "attention_weight": 0.00103,
+            "stacker_logit_attribution": 0.026082
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 283.09,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.01019,
+            "stacker_logit_attribution": -0.020373
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 682.09,
+            "inter_event_sec": 47.0,
+            "attention_weight": 0.03893,
+            "stacker_logit_attribution": 0.006669
+          }
+        ],
+        "top_pos_features": [
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.33333,
+            "attribution": 0.649297
+          },
+          {
+            "feature": "views_after_last_cart",
+            "value": 15.0,
+            "attribution": 0.474726
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 1.0,
+            "attribution": 0.370587
+          },
+          {
+            "feature": "last_cart_rel_pos",
+            "value": 0.16667,
+            "attribution": 0.185093
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 8.0,
+            "attribution": 0.172615
+          }
+        ]
+      },
+      {
+        "stage": "80%",
+        "prefix_len": 24,
+        "sequence": "view -> cart -> cart -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view -> view",
+        "stack_lr_prob": 0.353291,
+        "ens_prob": 0.3521,
+        "base_probs": {
+          "lgbm_v3": 0.363072,
+          "xgb_v3": 0.350412,
+          "prefix_lgb_v3": 0.33009,
+          "easp_v3": 0.333533
+        },
+        "meta_contributions": {
+          "lgbm_v3_logit": 0.213484,
+          "xgb_v3_logit": 0.343059,
+          "prefix_lgb_v3_logit": 0.886001,
+          "easp_v3_logit": 0.648079,
+          "log1p_prefix_len": 0.025351
+        },
+        "ens_component_contribs": {
+          "easp_v3": 0.057335,
+          "lgbm_v3": 0.105162,
+          "xgb_v3": 0.100227
+        },
+        "top_events_stacker": [
+          {
+            "event_position": 24,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "lenovo",
+            "price": 298.56,
+            "inter_event_sec": 14.0,
+            "attention_weight": 0.04941,
+            "stacker_logit_attribution": 0.045385
+          },
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "acer",
+            "price": 283.09,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.00923,
+            "stacker_logit_attribution": -0.00866
+          },
+          {
+            "event_position": 23,
+            "event_type": "view",
+            "category_l1": "computers",
+            "category_l2": "notebook",
+            "brand": "lenovo",
+            "price": 244.28,
+            "inter_event_sec": 12.0,
+            "attention_weight": 0.03506,
+            "stacker_logit_attribution": 0.008437
+          }
+        ],
+        "top_pos_features": [
+          {
+            "feature": "u_prior_7d_purch_rate",
+            "value": 0.33333,
+            "attribution": 0.647142
+          },
+          {
+            "feature": "views_after_last_cart",
+            "value": 21.0,
+            "attribution": 0.607658
+          },
+          {
+            "feature": "u_prior_7d_purchases",
+            "value": 1.0,
+            "attribution": 0.349233
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "value": 3.0,
+            "attribution": 0.161363
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "value": 8.0,
+            "attribution": 0.152861
+          }
+        ]
+      }
+    ]
+  }
+}

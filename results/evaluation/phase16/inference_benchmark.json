@@ -1,0 +1,150 @@
+{
+  "cpu_threads": 8,
+  "memory_rss_before_mb": 370.14,
+  "memory_rss_after_startup_mb": 413.32,
+  "memory_rss_after_models_loaded_mb": 599.81,
+  "single_session_smoke_models": {
+    "di_stack_oof_lr_83": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 106.08,
+      "warm_single_infer_ms": 31.68,
+      "predicted_probability": 0.527974,
+      "uncalibrated_probability": 0.466187,
+      "decision_threshold": 0.151854,
+      "calibration_method": "platt"
+    },
+    "rr_di_stack_oof_lr_83": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 237.6,
+      "warm_single_infer_ms": 33.18,
+      "predicted_probability": 0.124015,
+      "uncalibrated_probability": 0.14689,
+      "decision_threshold": 0.207473,
+      "calibration_method": "platt"
+    },
+    "joint_stack_oof_lr_83": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 81.4,
+      "warm_single_infer_ms": 29.09,
+      "predicted_probability": 0.446566,
+      "uncalibrated_probability": 0.401494,
+      "decision_threshold": 0.145,
+      "calibration_method": "platt"
+    },
+    "di_lgbm_83": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 37.71,
+      "warm_single_infer_ms": 21.06,
+      "predicted_probability": 0.500119,
+      "uncalibrated_probability": 0.440105,
+      "decision_threshold": 0.151299,
+      "calibration_method": "platt"
+    },
+    "di_easp_net_83": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 39.15,
+      "warm_single_infer_ms": 25.68,
+      "predicted_probability": 0.509102,
+      "uncalibrated_probability": 0.509102,
+      "decision_threshold": 0.134527,
+      "calibration_method": "prior_odds"
+    },
+    "rees_di_easp_catalogue_adapter": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 38.49,
+      "warm_single_infer_ms": 29.29,
+      "predicted_probability": 0.331751,
+      "uncalibrated_probability": 0.331751,
+      "decision_threshold": 0.148,
+      "calibration_method": "prior_odds"
+    },
+    "stack_oof_lr": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 126.59,
+      "warm_single_infer_ms": 24.8,
+      "predicted_probability": 0.598577,
+      "uncalibrated_probability": 0.5582,
+      "decision_threshold": 0.155318,
+      "calibration_method": "platt"
+    },
+    "ens_easp_lgb_xgb": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 78.88,
+      "warm_single_infer_ms": 22.18,
+      "predicted_probability": 0.610755,
+      "uncalibrated_probability": 0.555236,
+      "decision_threshold": 0.155978,
+      "calibration_method": "platt"
+    },
+    "rr_stack_oof_lr": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 81.13,
+      "warm_single_infer_ms": 27.41,
+      "predicted_probability": 0.162948,
+      "uncalibrated_probability": 0.162948,
+      "decision_threshold": 0.178087,
+      "calibration_method": "uncalibrated"
+    },
+    "rr_lgbm_v3": {
+      "status_code": 200,
+      "cold_load_plus_infer_ms": 27.06,
+      "warm_single_infer_ms": 18.72,
+      "predicted_probability": 0.111276,
+      "uncalibrated_probability": 0.111276,
+      "decision_threshold": 0.157469,
+      "calibration_method": "uncalibrated"
+    }
+  },
+  "batch_200_benchmark": {
+    "di_lgbm_83": {
+      "n_rows": 200,
+      "batch_latency_ms": 49.53,
+      "ms_per_sample": 0.248,
+      "memory_rss_mb": 826.61
+    },
+    "di_stack_oof_lr_83": {
+      "n_rows": 200,
+      "batch_latency_ms": 98.85,
+      "ms_per_sample": 0.494,
+      "memory_rss_mb": 517.29
+    },
+    "stack_oof_lr": {
+      "n_rows": 200,
+      "batch_latency_ms": 52.21,
+      "ms_per_sample": 0.261,
+      "memory_rss_mb": 519.93
+    }
+  },
+  "early_prediction_stages": [
+    {
+      "stage": 20,
+      "prefix_length": 1,
+      "probability": 0.09279,
+      "uncalibrated_probability": 0.084664,
+      "predicted_class": 0
+    },
+    {
+      "stage": 40,
+      "prefix_length": 2,
+      "probability": 0.101098,
+      "uncalibrated_probability": 0.091831,
+      "predicted_class": 0
+    },
+    {
+      "stage": 60,
+      "prefix_length": 3,
+      "probability": 0.440312,
+      "uncalibrated_probability": 0.385621,
+      "predicted_class": 1
+    },
+    {
+      "stage": 80,
+      "prefix_length": 4,
+      "probability": 0.355347,
+      "uncalibrated_probability": 0.310105,
+      "predicted_class": 1
+    }
+  ],
+  "xai_completeness_di_stacker": 0.001145,
+  "xai_completeness_p10_stacker": 0.002129
+}

@@ -1,0 +1,12 @@
+{
+  "timings_ms": {
+    "landing_load_ms": 1345.5,
+    "dataset_upload_profile_schema_ms": 3057.3,
+    "dataset_prepare_ms": 3216.6,
+    "real_prediction_ui_ms": 947.3,
+    "early_prediction_ui_ms": 1374.7,
+    "explainability_ui_ms": 1814.8,
+    "model_comparison_ui_ms": 1257.2
+  },
+  "lazy_chunk_build": true
+}

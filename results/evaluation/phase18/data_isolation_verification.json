@@ -1,0 +1,7 @@
+{
+  "owner_storage_path_exists": true,
+  "cross_tenant_get_status": 404,
+  "cross_tenant_delete_status": 404,
+  "tenant_b_dataset_count": 0,
+  "passed": true
+}

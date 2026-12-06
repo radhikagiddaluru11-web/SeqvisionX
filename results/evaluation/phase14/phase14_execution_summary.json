@@ -1,0 +1,19 @@
+{
+  "final_verdict": "PARTIAL_EMPIRICAL_SUPPORT",
+  "validation_passed": true,
+  "validation_counts": "10/10",
+  "rees46_champion": "stack_oof_lgb",
+  "retailrocket_champion": "rr_stack_oof_lr",
+  "charts_generated": [
+    "chart_feature_ablation.png",
+    "chart_architecture_comparison.png",
+    "chart_sequence_ablation.png",
+    "chart_stacking_ablation.png",
+    "chart_seed_stability.png",
+    "chart_temporal_robustness.png",
+    "chart_prefix_stage_performance.png",
+    "chart_statistical_confidence_intervals.png",
+    "chart_explainability_stability.png"
+  ],
+  "report_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase14\\final_phase14_report.md"
+}

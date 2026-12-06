@@ -1,0 +1,58 @@
+{
+  "total_checks": 10,
+  "passed_checks": 10,
+  "failed_checks": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "feature_ablation_125_partition_exact",
+      "passed": true,
+      "detail": "groups=8, total_cols=125, unique=125"
+    },
+    {
+      "check": "architecture_ablation_all_families_covered",
+      "passed": true,
+      "detail": "rees_count=11, rr_count=8"
+    },
+    {
+      "check": "sequence_shuffle_preserves_labels_and_counts",
+      "passed": true,
+      "detail": "{\"labels_preserved\": true, \"max_abs_cart_share_diff\": 0.0, \"max_abs_duration_diff\": 0.0}"
+    },
+    {
+      "check": "stacking_oof_customer_disjoint_zero_leakage",
+      "passed": true,
+      "detail": "{\"rees46_folds\": 5, \"rees46_fold_user_overlap\": 0, \"rees46_zero_val_labels_in_oof\": true, \"retailrocket_oof_audit\": {\"n_train\": 165248, \"n_folds\": 5, \"max_user_overlap_across_folds\": 0, \"oof_base_pr_auc\": {\"lgbm\": 0.33594, \"xgb\": 0.34079, \"prefix_lgbm\": 0.33816, \"easp_net\": 0.32676}}}"
+    },
+    {
+      "check": "multi_seed_five_seeds_recorded",
+      "passed": true,
+      "detail": "seeds=[17, 42, 73, 101, 2026]"
+    },
+    {
+      "check": "temporal_windows_strictly_chronological_no_test",
+      "passed": true,
+      "detail": "train_max=1571961497.0, val_early=[1571961720.0,1572238550.0], val_late_min=1572238551.0"
+    },
+    {
+      "check": "prefix_stage_validation_sizes_match_val_only",
+      "passed": true,
+      "detail": "rees_sum=160000 (expected 160000 val), rr_sum=33872 (expected 33872 val)"
+    },
+    {
+      "check": "statistical_tests_holm_and_val_counts_valid",
+      "passed": true,
+      "detail": "rees_pairs=9, rr_pairs=7"
+    },
+    {
+      "check": "explainability_validation_only_and_non_causal_disclaimer",
+      "passed": true,
+      "detail": "Feature and event attributions reflect model input sensitivity and statistical association, not causal effect."
+    },
+    {
+      "check": "prior_phase10_and_phase13_artifacts_preserved",
+      "passed": true,
+      "detail": "p10=True, p13=True"
+    }
+  ]
+}

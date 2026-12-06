@@ -1,0 +1,46 @@
+{
+  "model_identifier": "opt_easp_net_v2",
+  "architecture": "EASPNetV2",
+  "validation_split_only": true,
+  "n_validation_samples_tested": 8,
+  "step_completeness_table": [
+    {
+      "steps": 50,
+      "mean_completeness_abs_error": 0.0001898230612888581,
+      "max_completeness_abs_error": 0.0006866320381728741,
+      "mean_completeness_rel_error": 0.00034687544307630754,
+      "max_prob_reconstruction_error": 3.9978632843273854e-05,
+      "mean_cpu_ms_per_sample": 329.5
+    },
+    {
+      "steps": 100,
+      "mean_completeness_abs_error": 9.941618478636477e-05,
+      "max_completeness_abs_error": 0.0001770458569423372,
+      "mean_completeness_rel_error": 0.0002457527238933282,
+      "max_prob_reconstruction_error": 3.280287871959553e-05,
+      "mean_cpu_ms_per_sample": 589.3
+    },
+    {
+      "steps": 200,
+      "mean_completeness_abs_error": 6.565354239411111e-05,
+      "max_completeness_abs_error": 0.00017534977314570543,
+      "mean_completeness_rel_error": 0.0001536767481834741,
+      "max_prob_reconstruction_error": 2.3168268713347206e-05,
+      "mean_cpu_ms_per_sample": 1203.4
+    }
+  ],
+  "determinism_max_diff": 0.0,
+  "padding_tail_attribution": 0.0,
+  "padding_corruption_invariance_diff": 0.0,
+  "attention_mask_padded_weight_sum": 0.0,
+  "feature_order_preserved": true,
+  "no_future_event_leakage": true,
+  "baseline_sensitivity": {
+    "zero_completeness_abs": 0.0016164815001848964,
+    "padding_aware_completeness_abs": 0.0016164619336127561,
+    "train_reference_completeness_abs": 0.0001770458569423372,
+    "cosine_zero_vs_padding_aware": 1.0,
+    "cosine_train_ref_vs_padding_aware": 0.7321
+  },
+  "all_checks_passed": true
+}

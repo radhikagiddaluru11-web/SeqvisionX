@@ -342,5 +342,209 @@ def _write_explainability_report(summary: dict[str, Any], out_md: Path) -> None:
     out_md.write_text("\n".join(lines), encoding="utf-8")
 
 
+def generate_standalone_lgbm_shap_deliverables(
+    checkpoint_path: Path | str | None = None,
+    schema_path: Path | str | None = None,
+    val_features_path: Path | str | None = None,
+    out_dir: Path | str | None = None,
+    n_global_samples: int = 2000,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Generate global & local SHAP reports and plots for opt_lightgbm_v2 strictly on validation data."""
+    import shap
+    from src.explainability.local_explainer import explain_local_prediction
+    from src.explainability.shap_explainer import (
+        COMPONENT_SCOPE_LABEL,
+        DEFAULT_OPT_LGBM_CKPT,
+        DEFAULT_OPT_SCHEMA_V2,
+        EXPLANATION_LIMITATION_NOTE,
+        StandaloneTreeSHAPExplainer,
+    )
+
+    t0 = time.perf_counter()
+    ckpt = Path(checkpoint_path) if checkpoint_path else DEFAULT_OPT_LGBM_CKPT
+    schema = Path(schema_path) if schema_path else DEFAULT_OPT_SCHEMA_V2
+    val_p = Path(val_features_path) if val_features_path else (PROJECT_ROOT / "datasets" / "processed" / "features_v2" / "val_features_v2.parquet")
+    res_dir = Path(out_dir) if out_dir else (PROJECT_ROOT / "results" / "explainability")
+    res_dir.mkdir(parents=True, exist_ok=True)
+
+    explainer = StandaloneTreeSHAPExplainer(checkpoint_path=ckpt, schema_path=schema, model_identifier=ckpt.stem)
+    fnames = explainer.feature_names
+
+    # Load STRICTLY validation data (zero test set access!)
+    df_va = pd.read_parquet(val_p, columns=["target", "completion_ratio", *fnames])
+    rng = np.random.default_rng(seed)
+    idx_parts = []
+    ratios_all = df_va["completion_ratio"].to_numpy(dtype=float)
+    per_stage = max(50, n_global_samples // 4)
+    for r in (0.2, 0.4, 0.6, 0.8):
+        pool = np.flatnonzero(ratios_all == r)
+        idx_parts.append(rng.choice(pool, size=min(per_stage, len(pool)), replace=False))
+    idx_sub = np.concatenate(idx_parts)
+
+    df_sub = df_va.iloc[idx_sub].reset_index(drop=True)
+    batch = explainer.explain_batch(df_sub)
+    sv = batch["shap_values"]
+    X_sub = batch["X"]
+    probs_sub = batch["predicted_probabilities"]
+    ratios_sub = df_sub["completion_ratio"].to_numpy(dtype=float)
+
+    mean_abs = np.mean(np.abs(sv), axis=0)
+    mean_signed = np.mean(sv, axis=0)
+    pos_rate = np.mean(sv > 0, axis=0)
+    order = np.argsort(mean_abs)[::-1]
+
+    global_ranking = [
+        {
+            "rank": rank + 1,
+            "feature": fnames[j],
+            "mean_abs_shap": round(float(mean_abs[j]), 6),
+            "mean_signed_shap": round(float(mean_signed[j]), 6),
+            "positive_impact_fraction": round(float(pos_rate[j]), 4),
+        }
+        for rank, j in enumerate(order)
+    ]
+
+    # Stage-wise top-10 global stability (strictly on validation)
+    stage_top: dict[str, list[dict[str, Any]]] = {}
+    for r in (0.2, 0.4, 0.6, 0.8):
+        m = ratios_sub == r
+        imp_r = np.mean(np.abs(sv[m]), axis=0)
+        ord_r = np.argsort(imp_r)[::-1][:10]
+        stage_top[f"{int(r*100)}%"] = [
+            {"feature": fnames[j], "mean_abs_shap": round(float(imp_r[j]), 6)} for j in ord_r
+        ]
+
+    # 1. SHAP Summary Beeswarm Plot
+    exp_all = shap.Explanation(values=sv, base_values=np.full(len(sv), batch["base_value"]), data=X_sub, feature_names=fnames)
+    beeswarm_path = res_dir / f"shap_summary_beeswarm_{explainer.model_identifier}.png"
+    plt.figure(figsize=(10, 7))
+    shap.plots.beeswarm(exp_all, max_display=20, show=False)
+    plt.title(f"{explainer.model_identifier} Global SHAP Beeswarm (Val n={len(sv)}, LightGBM Component)", fontsize=11)
+    plt.tight_layout()
+    plt.savefig(beeswarm_path, dpi=180, bbox_inches="tight")
+    plt.close("all")
+
+    # 2. SHAP Global Bar Plot
+    bar_path = res_dir / f"shap_summary_bar_{explainer.model_identifier}.png"
+    plt.figure(figsize=(10, 7))
+    shap.plots.bar(exp_all, max_display=20, show=False)
+    plt.title(f"{explainer.model_identifier} Global Mean |SHAP| Top 20 (Val n={len(sv)}, LightGBM Component)", fontsize=11)
+    plt.tight_layout()
+    plt.savefig(bar_path, dpi=180, bbox_inches="tight")
+    plt.close("all")
+
+    # 3. Representative Local Explanations + Waterfall Plots (strictly from validation rows)
+    y_sub = df_sub["target"].to_numpy(dtype=int)
+    idx_high_pos = int(np.argmax(np.where(y_sub == 1, probs_sub, -1.0)))
+    idx_border = int(np.argmin(np.abs(probs_sub - 0.50)))
+    idx_low_neg = int(np.argmin(np.where(y_sub == 0, probs_sub, 2.0)))
+
+    local_examples = []
+    for tag, ridx, th_val in [
+        ("high_confidence_buyer", idx_high_pos, 0.4610),
+        ("near_threshold_session", idx_border, 0.4610),
+        ("low_likelihood_browser", idx_low_neg, 0.4610),
+    ]:
+        wf_path = res_dir / f"shap_waterfall_{explainer.model_identifier}_{tag}.png"
+        loc = explain_local_prediction(
+            explainer=explainer,
+            x_input=df_sub.iloc[[ridx]][fnames],
+            decision_threshold=th_val,
+            top_k=5,
+            waterfall_path=wf_path,
+            title=f"{explainer.model_identifier} Waterfall [{tag}] (true={int(y_sub[ridx])}, stage={int(ratios_sub[ridx]*100)}%)",
+        )
+        loc["sample_role"] = tag
+        loc["true_target"] = int(y_sub[ridx])
+        loc["completion_stage"] = f"{int(ratios_sub[ridx]*100)}%"
+        local_examples.append(loc)
+
+    summary = {
+        "model_identifier": explainer.model_identifier,
+        "explanation_scope": "LightGBM-component explanation (not a complete hybrid EASP-Net or ensemble explanation)",
+        "explanation_scope_detail": COMPONENT_SCOPE_LABEL,
+        "checkpoint_path": str(ckpt),
+        "schema_path": str(schema),
+        "data_split_used": "val (strictly zero test data)",
+        "n_features": len(fnames),
+        "n_validation_samples": int(len(df_sub)),
+        "shap_output_space": "log_odds_margin",
+        "shap_base_value": round(batch["base_value"], 6),
+        "shap_base_probability": round(batch["base_probability"], 6),
+        "max_margin_additivity_error": batch["max_margin_additivity_error"],
+        "max_prob_additivity_error": batch["max_prob_additivity_error"],
+        "runtime_seconds": round(time.perf_counter() - t0, 2),
+        "global_feature_importance": global_ranking,
+        "stage_top10_importance": stage_top,
+        "local_examples": local_examples,
+        "plots": {
+            "beeswarm": str(beeswarm_path),
+            "bar": str(bar_path),
+            "waterfalls": [ex["waterfall_plot_path"] for ex in local_examples],
+        },
+        "limitations": EXPLANATION_LIMITATION_NOTE,
+    }
+    (res_dir / f"{explainer.model_identifier}_shap_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    # Markdown report
+    lines = [
+        f"# Standalone SHAP Explainability Report — `{explainer.model_identifier}`",
+        "",
+        f"**Model Identifier:** `{explainer.model_identifier}` | **Features:** `{len(fnames)}` (`feature_schema_v2.json`)",
+        f"**Scope Notice:** **LightGBM-component explanation only** (exact TreeSHAP over standalone `{explainer.model_identifier}`, not a complete hybrid EASP-Net or multi-model ensemble explanation).",
+        f"**Validation Split Used:** `val` (`n={len(df_sub)}` balanced across `20%/40%/60%/80%`, **zero test data accessed**)",
+        f"**Output Space & Base Value:** Log-odds (`margin`) space | Base value = `{batch['base_value']:.6f}` (prior probability = `{batch['base_probability']*100:.2f}%`)",
+        f"**Additivity Error (Max |`base + sum(SHAP) - margin`|):** `{batch['max_margin_additivity_error']:.3e}` | Probability error: `{batch['max_prob_additivity_error']:.3e}`",
+        "",
+        "## 1. Top 20 Global Features by Mean |SHAP| (`val`)",
+        "",
+        "| Rank | Feature | Mean |SHAP| | Mean Signed SHAP | Positive Share |",
+        "|---:|---|---:|---:|---:|",
+    ]
+    for r in global_ranking[:20]:
+        lines.append(
+            f"| {r['rank']} | `{r['feature']}` | {r['mean_abs_shap']:.5f} | {r['mean_signed_shap']:+.5f} | {r['positive_impact_fraction']*100:.1f}% |"
+        )
+    lines += [
+        "",
+        "## 2. Top-5 Global Drivers Across Early Completion Stages (`20% / 40% / 60% / 80%`)",
+        "",
+    ]
+    for st, items in stage_top.items():
+        top5_str = ", ".join(f"`{x['feature']}` ({x['mean_abs_shap']:.4f})" for x in items[:5])
+        lines.append(f"- **{st} Completion:** {top5_str}")
+    lines += ["", "## 3. Local Validation Prediction Explanations & Waterfalls", ""]
+    for ex in local_examples:
+        pos_s = ", ".join(f"`{d['feature']}`={d['feature_value']} (`{d['contribution_value']:+.4f}`)" for d in ex["top_five_positive_contributors"])
+        neg_s = ", ".join(f"`{d['feature']}`={d['feature_value']} (`{d['contribution_value']:+.4f}`)" for d in ex["top_five_negative_contributors"])
+        lines += [
+            f"### {ex['sample_role']} (true={ex['true_target']}, stage={ex['completion_stage']})",
+            f"- **Model:** `{ex['model_identifier']}` ({ex['explanation_scope']})",
+            f"- **Predicted Purchase Probability:** `{ex['predicted_purchase_probability']:.4f}` (`{ex['prediction_category']}`) | **SHAP Base Value:** `{ex['shap_base_value']:.4f}`",
+            f"- **Top 5 Positive Contributors:** {pos_s or 'None'}",
+            f"- **Top 5 Negative Contributors:** {neg_s or 'None'}",
+            "",
+        ]
+    lines.append(f"> **Caveat:** {EXPLANATION_LIMITATION_NOTE}")
+    (res_dir / f"{explainer.model_identifier}_shap_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return summary
+
+
 if __name__ == "__main__":
-    run_explainability_suite()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="SeqVisionX Global SHAP Runner")
+    parser.add_argument("--standalone", action="store_true", help="Run standalone SHAP analysis on opt_lightgbm_v2 (val split)")
+    parser.add_argument("--checkpoint", type=str, default=None, help="Optional checkpoint path")
+    parser.add_argument("--schema", type=str, default=None, help="Optional schema JSON path")
+    args = parser.parse_args()
+    if args.standalone:
+        res = generate_standalone_lgbm_shap_deliverables(checkpoint_path=args.checkpoint, schema_path=args.schema)
+        print(
+            f"Standalone SHAP complete for {res['model_identifier']} ({res['runtime_seconds']}s) | "
+            f"max_margin_err={res['max_margin_additivity_error']:.3e}",
+            flush=True,
+        )
+    else:
+        run_explainability_suite()

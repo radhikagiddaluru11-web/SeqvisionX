@@ -1,0 +1,1117 @@
+{
+  "session_id": "458133649_1",
+  "true_target": 1,
+  "primary_baseline": "train_reference",
+  "compare_baseline": "padding_aware_median",
+  "stages": [
+    {
+      "stage": "20%",
+      "completion_ratio": 0.2,
+      "prefix_length": 2,
+      "predicted_probability": 0.047771,
+      "predicted_logit": -2.992393,
+      "baseline_logit_primary": -3.053619,
+      "baseline_logit_compare": -2.781348,
+      "event_pos_sum": 0.08444,
+      "event_neg_sum": -0.10538,
+      "total_event_attr_sum": -0.020944,
+      "total_tabular_attr_sum": 0.082192,
+      "shared_prefix_cosine_with_prev": null,
+      "cross_baseline_event_cosine": -0.9989,
+      "top_influential_events": [
+        {
+          "pos": 1,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": -0.105381
+        },
+        {
+          "pos": 2,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": 0.084437
+        }
+      ],
+      "full_primary_explanation": {
+        "model_identifier": "opt_easp_net_v2",
+        "architecture": "EASPNetV2",
+        "explanation_scope": "EASPNetV2 Integrated Gradients explanation (neural sequence + tabular model only; not hybrid ensemble)",
+        "baseline_type": "train_reference",
+        "target_space": "logit",
+        "n_steps": 100,
+        "prefix_length": 2,
+        "predicted_probability": 0.047771,
+        "predicted_logit": -2.992393,
+        "baseline_probability": 0.045061,
+        "baseline_logit": -3.053619,
+        "completeness_abs_error": 2.1781621241237503e-05,
+        "completeness_rel_error": 0.00035576110833654244,
+        "total_event_attribution_sum": -0.020944,
+        "total_tabular_attribution_sum": 0.082192,
+        "adaptive_gate_seq_weight": 0.6168,
+        "adaptive_gate_tab_weight": 0.3832,
+        "events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.28431,
+            "total_attribution": -0.105381,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.105381,
+            "subcomponent_positive_sum": 0.06946,
+            "subcomponent_negative_sum": -0.174841,
+            "relative_contribution": -0.55517,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.020378,
+              "category_l2": 0.021768,
+              "brand": -0.174841,
+              "continuous": 0.027314
+            }
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 7.0,
+            "attention_weight": 0.71569,
+            "total_attribution": 0.084437,
+            "positive_contribution": 0.084437,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.126938,
+            "subcomponent_negative_sum": -0.042501,
+            "relative_contribution": 0.44483,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.077545,
+              "category_l2": 0.047425,
+              "brand": -0.042501,
+              "continuous": 0.001968
+            }
+          }
+        ],
+        "top_positive_features": [
+          {
+            "feature": "std_nonzero_price",
+            "scaled_value": -0.26918,
+            "attribution": 0.25395
+          },
+          {
+            "feature": "price_cv",
+            "scaled_value": -0.42455,
+            "attribution": 0.187807
+          },
+          {
+            "feature": "category_entropy",
+            "scaled_value": -0.0,
+            "attribution": 0.129839
+          },
+          {
+            "feature": "hour_cos",
+            "scaled_value": -0.2944,
+            "attribution": 0.095192
+          },
+          {
+            "feature": "max_nonzero_price",
+            "scaled_value": -0.06646,
+            "attribution": 0.093031
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "scaled_value": 1.0,
+            "attribution": 0.090417
+          },
+          {
+            "feature": "brand_hhi",
+            "scaled_value": 0.54438,
+            "attribution": 0.077672
+          },
+          {
+            "feature": "prior_cat_l2_last",
+            "scaled_value": 0.95439,
+            "attribution": 0.064038
+          },
+          {
+            "feature": "late_prod_revisit_ratio",
+            "scaled_value": 2.0,
+            "attribution": 0.061687
+          },
+          {
+            "feature": "view_decay_300s",
+            "scaled_value": -0.35493,
+            "attribution": 0.058946
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "hour_sin",
+            "scaled_value": -0.46771,
+            "attribution": -0.26243
+          },
+          {
+            "feature": "prior_brand_last",
+            "scaled_value": -0.54182,
+            "attribution": -0.236942
+          },
+          {
+            "feature": "product_exploration_diversity",
+            "scaled_value": -0.675,
+            "attribution": -0.136856
+          },
+          {
+            "feature": "n_unique_products",
+            "scaled_value": -1.0,
+            "attribution": -0.11164
+          },
+          {
+            "feature": "brand_switch_rate",
+            "scaled_value": -0.28571,
+            "attribution": -0.107582
+          },
+          {
+            "feature": "last_inter_event_sec",
+            "scaled_value": -0.44231,
+            "attribution": -0.070373
+          },
+          {
+            "feature": "cart_mean_price",
+            "scaled_value": 0.0,
+            "attribution": -0.068197
+          },
+          {
+            "feature": "prefix_duration_sec",
+            "scaled_value": -0.4152,
+            "attribution": -0.067889
+          },
+          {
+            "feature": "mean_inter_event_sec",
+            "scaled_value": -0.64542,
+            "attribution": -0.057996
+          },
+          {
+            "feature": "view_decay_1800s",
+            "scaled_value": -0.45623,
+            "attribution": -0.056294
+          }
+        ],
+        "limitations": "EASP-Net Integrated Gradients attributions quantify sensitivity of this neural-tree model's output along a baseline-to-input straight-line path in embedding and scaled tabular space; they reflect learned statistical associations rather than causal purchase triggers and are conditional on the chosen reference baseline."
+      }
+    },
+    {
+      "stage": "40%",
+      "completion_ratio": 0.4,
+      "prefix_length": 4,
+      "predicted_probability": 0.033994,
+      "predicted_logit": -3.346985,
+      "baseline_logit_primary": -3.018222,
+      "baseline_logit_compare": -2.821966,
+      "event_pos_sum": 0.12081,
+      "event_neg_sum": -0.24144,
+      "total_event_attr_sum": -0.120631,
+      "total_tabular_attr_sum": -0.208115,
+      "shared_prefix_cosine_with_prev": 0.2973,
+      "cross_baseline_event_cosine": 0.2764,
+      "top_influential_events": [
+        {
+          "pos": 1,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": -0.123383
+        },
+        {
+          "pos": 4,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": 0.120812
+        },
+        {
+          "pos": 2,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": -0.083223
+        }
+      ],
+      "full_primary_explanation": {
+        "model_identifier": "opt_easp_net_v2",
+        "architecture": "EASPNetV2",
+        "explanation_scope": "EASPNetV2 Integrated Gradients explanation (neural sequence + tabular model only; not hybrid ensemble)",
+        "baseline_type": "train_reference",
+        "target_space": "logit",
+        "n_steps": 100,
+        "prefix_length": 4,
+        "predicted_probability": 0.033994,
+        "predicted_logit": -3.346985,
+        "baseline_probability": 0.046609,
+        "baseline_logit": -3.018222,
+        "completeness_abs_error": 1.671312908241296e-05,
+        "completeness_rel_error": 5.083644081022256e-05,
+        "total_event_attribution_sum": -0.120631,
+        "total_tabular_attribution_sum": -0.208115,
+        "adaptive_gate_seq_weight": 0.5473,
+        "adaptive_gate_tab_weight": 0.4527,
+        "events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.11374,
+            "total_attribution": -0.123383,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.123383,
+            "subcomponent_positive_sum": 0.015142,
+            "subcomponent_negative_sum": -0.138524,
+            "relative_contribution": -0.340597,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.000129,
+              "category_l2": -0.010519,
+              "brand": -0.128005,
+              "continuous": 0.015012
+            }
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 7.0,
+            "attention_weight": 0.2863,
+            "total_attribution": -0.083223,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.083223,
+            "subcomponent_positive_sum": 0.00288,
+            "subcomponent_negative_sum": -0.086103,
+            "relative_contribution": -0.229736,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.000488,
+              "category_l2": -0.011874,
+              "brand": -0.074229,
+              "continuous": 0.002393
+            }
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 131.0,
+            "attention_weight": 0.29734,
+            "total_attribution": -0.034837,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.034837,
+            "subcomponent_positive_sum": 0.007846,
+            "subcomponent_negative_sum": -0.042683,
+            "relative_contribution": -0.096168,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.007846,
+              "category_l2": -0.002132,
+              "brand": -0.039612,
+              "continuous": -0.000939
+            }
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 128.68,
+            "inter_event_sec": 19.0,
+            "attention_weight": 0.30262,
+            "total_attribution": 0.120812,
+            "positive_contribution": 0.120812,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.120812,
+            "subcomponent_negative_sum": 0.0,
+            "relative_contribution": 0.333499,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.059939,
+              "category_l2": 0.03421,
+              "brand": 0.025159,
+              "continuous": 0.001503
+            }
+          }
+        ],
+        "top_positive_features": [
+          {
+            "feature": "category_entropy",
+            "scaled_value": -0.0,
+            "attribution": 0.097778
+          },
+          {
+            "feature": "dwell_acceleration",
+            "scaled_value": 13.88535,
+            "attribution": 0.09444
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "scaled_value": 1.0,
+            "attribution": 0.092505
+          },
+          {
+            "feature": "std_nonzero_price",
+            "scaled_value": 0.14005,
+            "attribution": 0.08601
+          },
+          {
+            "feature": "brand_hhi",
+            "scaled_value": 0.54438,
+            "attribution": 0.082195
+          },
+          {
+            "feature": "last_price",
+            "scaled_value": -0.11329,
+            "attribution": 0.072161
+          },
+          {
+            "feature": "hour_cos",
+            "scaled_value": -0.28434,
+            "attribution": 0.0716
+          },
+          {
+            "feature": "max_nonzero_price",
+            "scaled_value": -0.06646,
+            "attribution": 0.055585
+          },
+          {
+            "feature": "mean_nonzero_price",
+            "scaled_value": 0.06095,
+            "attribution": 0.049305
+          },
+          {
+            "feature": "prior_cat_l2_last",
+            "scaled_value": 0.95439,
+            "attribution": 0.039896
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "hour_sin",
+            "scaled_value": -0.47344,
+            "attribution": -0.213468
+          },
+          {
+            "feature": "prior_brand_last",
+            "scaled_value": -0.54182,
+            "attribution": -0.162373
+          },
+          {
+            "feature": "brand_switch_rate",
+            "scaled_value": -0.28571,
+            "attribution": -0.095983
+          },
+          {
+            "feature": "product_exploration_diversity",
+            "scaled_value": -0.675,
+            "attribution": -0.090676
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "scaled_value": 0.0,
+            "attribution": -0.071952
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "scaled_value": 0.5,
+            "attribution": -0.066298
+          },
+          {
+            "feature": "missing_brand_ratio",
+            "scaled_value": 0.0,
+            "attribution": -0.065256
+          },
+          {
+            "feature": "n_unique_products",
+            "scaled_value": -0.5,
+            "attribution": -0.054769
+          },
+          {
+            "feature": "cart_mean_price",
+            "scaled_value": 0.0,
+            "attribution": -0.045516
+          },
+          {
+            "feature": "category_diversity",
+            "scaled_value": -0.27778,
+            "attribution": -0.03754
+          }
+        ],
+        "limitations": "EASP-Net Integrated Gradients attributions quantify sensitivity of this neural-tree model's output along a baseline-to-input straight-line path in embedding and scaled tabular space; they reflect learned statistical associations rather than causal purchase triggers and are conditional on the chosen reference baseline."
+      }
+    },
+    {
+      "stage": "60%",
+      "completion_ratio": 0.6,
+      "prefix_length": 6,
+      "predicted_probability": 0.060264,
+      "predicted_logit": -2.746865,
+      "baseline_logit_primary": -2.982016,
+      "baseline_logit_compare": -2.848145,
+      "event_pos_sum": 0.16544,
+      "event_neg_sum": -0.3436,
+      "total_event_attr_sum": -0.178161,
+      "total_tabular_attr_sum": 0.41336,
+      "shared_prefix_cosine_with_prev": 0.6607,
+      "cross_baseline_event_cosine": -0.6374,
+      "top_influential_events": [
+        {
+          "pos": 1,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": -0.134501
+        },
+        {
+          "pos": 6,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "huawei",
+          "attribution": 0.113244
+        },
+        {
+          "pos": 2,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": -0.100753
+        }
+      ],
+      "full_primary_explanation": {
+        "model_identifier": "opt_easp_net_v2",
+        "architecture": "EASPNetV2",
+        "explanation_scope": "EASPNetV2 Integrated Gradients explanation (neural sequence + tabular model only; not hybrid ensemble)",
+        "baseline_type": "train_reference",
+        "target_space": "logit",
+        "n_steps": 100,
+        "prefix_length": 6,
+        "predicted_probability": 0.060264,
+        "predicted_logit": -2.746865,
+        "baseline_probability": 0.048245,
+        "baseline_logit": -2.982016,
+        "completeness_abs_error": 4.7311188409310256e-05,
+        "completeness_rel_error": 0.00020119467866636754,
+        "total_event_attribution_sum": -0.178161,
+        "total_tabular_attribution_sum": 0.41336,
+        "adaptive_gate_seq_weight": 0.6205,
+        "adaptive_gate_tab_weight": 0.3795,
+        "events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.11343,
+            "total_attribution": -0.134501,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.134501,
+            "subcomponent_positive_sum": 0.020824,
+            "subcomponent_negative_sum": -0.155326,
+            "relative_contribution": -0.264229,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.006987,
+              "category_l2": -0.003237,
+              "brand": -0.152088,
+              "continuous": 0.013838
+            }
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 7.0,
+            "attention_weight": 0.28554,
+            "total_attribution": -0.100753,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.100753,
+            "subcomponent_positive_sum": 0.007501,
+            "subcomponent_negative_sum": -0.108254,
+            "relative_contribution": -0.19793,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.004813,
+              "category_l2": -0.007933,
+              "brand": -0.100321,
+              "continuous": 0.002688
+            }
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 131.0,
+            "attention_weight": 0.29655,
+            "total_attribution": -0.079117,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.079117,
+            "subcomponent_positive_sum": 0.004261,
+            "subcomponent_negative_sum": -0.083378,
+            "relative_contribution": -0.155426,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.004261,
+              "category_l2": -0.006193,
+              "brand": -0.076398,
+              "continuous": -0.000786
+            }
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 128.68,
+            "inter_event_sec": 19.0,
+            "attention_weight": 0.30182,
+            "total_attribution": -0.029226,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.029226,
+            "subcomponent_positive_sum": 0.014213,
+            "subcomponent_negative_sum": -0.043439,
+            "relative_contribution": -0.057415,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.006303,
+              "category_l2": 0.0069,
+              "brand": -0.043439,
+              "continuous": 0.00101
+            }
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 152.05,
+            "inter_event_sec": 19.0,
+            "attention_weight": 0.00221,
+            "total_attribution": 0.052192,
+            "positive_contribution": 0.052192,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.052192,
+            "subcomponent_negative_sum": 0.0,
+            "relative_contribution": 0.102531,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.018897,
+              "category_l2": 0.028972,
+              "brand": 0.004007,
+              "continuous": 0.000317
+            }
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 164.91,
+            "inter_event_sec": 94.0,
+            "attention_weight": 0.00043,
+            "total_attribution": 0.113244,
+            "positive_contribution": 0.113244,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.133006,
+            "subcomponent_negative_sum": -0.019762,
+            "relative_contribution": 0.22247,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.075035,
+              "category_l2": 0.057972,
+              "brand": -0.017648,
+              "continuous": -0.002114
+            }
+          }
+        ],
+        "top_positive_features": [
+          {
+            "feature": "prior_brand_last",
+            "scaled_value": 0.5506,
+            "attribution": 0.211361
+          },
+          {
+            "feature": "std_nonzero_price",
+            "scaled_value": 0.11558,
+            "attribution": 0.192262
+          },
+          {
+            "feature": "category_entropy",
+            "scaled_value": -0.0,
+            "attribution": 0.156385
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "scaled_value": 1.0,
+            "attribution": 0.129585
+          },
+          {
+            "feature": "hour_cos",
+            "scaled_value": -0.27756,
+            "attribution": 0.111929
+          },
+          {
+            "feature": "max_nonzero_price",
+            "scaled_value": -0.06646,
+            "attribution": 0.108367
+          },
+          {
+            "feature": "mean_nonzero_price",
+            "scaled_value": 0.01704,
+            "attribution": 0.093379
+          },
+          {
+            "feature": "price_cv",
+            "scaled_value": 0.01617,
+            "attribution": 0.082762
+          },
+          {
+            "feature": "last_brand_id",
+            "scaled_value": 0.03226,
+            "attribution": 0.075007
+          },
+          {
+            "feature": "last_price",
+            "scaled_value": 0.01038,
+            "attribution": 0.072631
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "hour_sin",
+            "scaled_value": -0.47722,
+            "attribution": -0.311079
+          },
+          {
+            "feature": "dwell_acceleration",
+            "scaled_value": -0.58342,
+            "attribution": -0.125378
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "scaled_value": 0.0,
+            "attribution": -0.121261
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "scaled_value": 0.5,
+            "attribution": -0.111905
+          },
+          {
+            "feature": "cart_mean_price",
+            "scaled_value": 0.0,
+            "attribution": -0.087259
+          },
+          {
+            "feature": "product_exploration_diversity",
+            "scaled_value": -0.3,
+            "attribution": -0.067108
+          },
+          {
+            "feature": "brand_hhi",
+            "scaled_value": -0.34451,
+            "attribution": -0.054627
+          },
+          {
+            "feature": "category_diversity",
+            "scaled_value": -0.55556,
+            "attribution": -0.040397
+          },
+          {
+            "feature": "brand_switch_rate",
+            "scaled_value": 0.11429,
+            "attribution": -0.038027
+          },
+          {
+            "feature": "view_decay_300s",
+            "scaled_value": 0.52786,
+            "attribution": -0.037775
+          }
+        ],
+        "limitations": "EASP-Net Integrated Gradients attributions quantify sensitivity of this neural-tree model's output along a baseline-to-input straight-line path in embedding and scaled tabular space; they reflect learned statistical associations rather than causal purchase triggers and are conditional on the chosen reference baseline."
+      }
+    },
+    {
+      "stage": "80%",
+      "completion_ratio": 0.8,
+      "prefix_length": 8,
+      "predicted_probability": 0.368891,
+      "predicted_logit": -0.536977,
+      "baseline_logit_primary": -2.950046,
+      "baseline_logit_compare": -2.864638,
+      "event_pos_sum": 0.31739,
+      "event_neg_sum": -0.083,
+      "total_event_attr_sum": 0.23439,
+      "total_tabular_attr_sum": 2.178713,
+      "shared_prefix_cosine_with_prev": 0.5386,
+      "cross_baseline_event_cosine": 0.799,
+      "top_influential_events": [
+        {
+          "pos": 8,
+          "event_type": "cart",
+          "category_l2": "smartphone",
+          "brand": "huawei",
+          "attribution": 0.180986
+        },
+        {
+          "pos": 7,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "huawei",
+          "attribution": 0.060988
+        },
+        {
+          "pos": 3,
+          "event_type": "view",
+          "category_l2": "smartphone",
+          "brand": "honor",
+          "attribution": -0.036536
+        }
+      ],
+      "full_primary_explanation": {
+        "model_identifier": "opt_easp_net_v2",
+        "architecture": "EASPNetV2",
+        "explanation_scope": "EASPNetV2 Integrated Gradients explanation (neural sequence + tabular model only; not hybrid ensemble)",
+        "baseline_type": "train_reference",
+        "target_space": "logit",
+        "n_steps": 100,
+        "prefix_length": 8,
+        "predicted_probability": 0.368891,
+        "predicted_logit": -0.536977,
+        "baseline_probability": 0.049734,
+        "baseline_logit": -2.950046,
+        "completeness_abs_error": 3.3980435289571176e-05,
+        "completeness_rel_error": 1.4081833197408943e-05,
+        "total_event_attribution_sum": 0.23439,
+        "total_tabular_attribution_sum": 2.178713,
+        "adaptive_gate_seq_weight": 0.5809,
+        "adaptive_gate_tab_weight": 0.4191,
+        "events": [
+          {
+            "event_position": 1,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 0.0,
+            "attention_weight": 0.11337,
+            "total_attribution": 0.018396,
+            "positive_contribution": 0.018396,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.068602,
+            "subcomponent_negative_sum": -0.050206,
+            "relative_contribution": 0.045946,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.021155,
+              "category_l2": 0.038831,
+              "brand": -0.050206,
+              "continuous": 0.008616
+            }
+          },
+          {
+            "event_position": 2,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 7.0,
+            "attention_weight": 0.28538,
+            "total_attribution": -0.018812,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.018812,
+            "subcomponent_positive_sum": 0.035445,
+            "subcomponent_negative_sum": -0.054256,
+            "relative_contribution": -0.046984,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.014881,
+              "category_l2": 0.018792,
+              "brand": -0.054256,
+              "continuous": 0.001772
+            }
+          },
+          {
+            "event_position": 3,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 218.77,
+            "inter_event_sec": 131.0,
+            "attention_weight": 0.29639,
+            "total_attribution": -0.036536,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.036536,
+            "subcomponent_positive_sum": 0.023159,
+            "subcomponent_negative_sum": -0.059694,
+            "relative_contribution": -0.091251,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.012626,
+              "category_l2": 0.010532,
+              "brand": -0.058709,
+              "continuous": -0.000985
+            }
+          },
+          {
+            "event_position": 4,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "honor",
+            "price": 128.68,
+            "inter_event_sec": 19.0,
+            "attention_weight": 0.30165,
+            "total_attribution": -0.02765,
+            "positive_contribution": 0.0,
+            "negative_contribution": -0.02765,
+            "subcomponent_positive_sum": 0.02049,
+            "subcomponent_negative_sum": -0.04814,
+            "relative_contribution": -0.069059,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.009794,
+              "category_l2": 0.010087,
+              "brand": -0.04814,
+              "continuous": 0.000609
+            }
+          },
+          {
+            "event_position": 5,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 152.05,
+            "inter_event_sec": 19.0,
+            "attention_weight": 0.00221,
+            "total_attribution": 0.023972,
+            "positive_contribution": 0.023972,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.023972,
+            "subcomponent_negative_sum": 0.0,
+            "relative_contribution": 0.059871,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.004775,
+              "category_l2": 0.012186,
+              "brand": 0.006801,
+              "continuous": 0.00021
+            }
+          },
+          {
+            "event_position": 6,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 164.91,
+            "inter_event_sec": 94.0,
+            "attention_weight": 0.00043,
+            "total_attribution": 0.033046,
+            "positive_contribution": 0.033046,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.033288,
+            "subcomponent_negative_sum": -0.000242,
+            "relative_contribution": 0.082535,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.008273,
+              "category_l2": 0.017481,
+              "brand": 0.007534,
+              "continuous": -0.000242
+            }
+          },
+          {
+            "event_position": 7,
+            "event_type": "view",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 164.91,
+            "inter_event_sec": 56.0,
+            "attention_weight": 0.00022,
+            "total_attribution": 0.060988,
+            "positive_contribution": 0.060988,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.060988,
+            "subcomponent_negative_sum": 0.0,
+            "relative_contribution": 0.152323,
+            "component_breakdown": {
+              "event_type": 0.0,
+              "category_l1": 0.020282,
+              "category_l2": 0.031362,
+              "brand": 0.009238,
+              "continuous": 0.000107
+            }
+          },
+          {
+            "event_position": 8,
+            "event_type": "cart",
+            "category_l1": "electronics",
+            "category_l2": "smartphone",
+            "brand": "huawei",
+            "price": 164.91,
+            "inter_event_sec": 81.0,
+            "attention_weight": 0.00035,
+            "total_attribution": 0.180986,
+            "positive_contribution": 0.180986,
+            "negative_contribution": 0.0,
+            "subcomponent_positive_sum": 0.180986,
+            "subcomponent_negative_sum": 0.0,
+            "relative_contribution": 0.452031,
+            "component_breakdown": {
+              "event_type": 0.011942,
+              "category_l1": 0.076638,
+              "category_l2": 0.082396,
+              "brand": 0.008389,
+              "continuous": 0.001622
+            }
+          }
+        ],
+        "top_positive_features": [
+          {
+            "feature": "cart_mean_price",
+            "scaled_value": 20.0,
+            "attribution": 0.674672
+          },
+          {
+            "feature": "prior_event_combo_last",
+            "scaled_value": 10.55696,
+            "attribution": 0.520944
+          },
+          {
+            "feature": "last2_cart_count",
+            "scaled_value": 1.0,
+            "attribution": 0.170418
+          },
+          {
+            "feature": "last_cart_rel_pos",
+            "scaled_value": 1.5,
+            "attribution": 0.127358
+          },
+          {
+            "feature": "is_last_cart_on_repeat_prod",
+            "scaled_value": 1.0,
+            "attribution": 0.121187
+          },
+          {
+            "feature": "tail5_cart_count",
+            "scaled_value": 1.0,
+            "attribution": 0.11856
+          },
+          {
+            "feature": "cart_decay_60s",
+            "scaled_value": 1.0,
+            "attribution": 0.094744
+          },
+          {
+            "feature": "last_prod_repeat_count",
+            "scaled_value": 2.0,
+            "attribution": 0.09302
+          },
+          {
+            "feature": "max_product_repeat_count",
+            "scaled_value": 1.0,
+            "attribution": 0.091811
+          },
+          {
+            "feature": "category_entropy",
+            "scaled_value": -0.0,
+            "attribution": 0.085617
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "hour_sin",
+            "scaled_value": -0.48096,
+            "attribution": -0.201858
+          },
+          {
+            "feature": "cart_to_view_decay_60s",
+            "scaled_value": 2.16606,
+            "attribution": -0.118319
+          },
+          {
+            "feature": "cart_prod_cum_freq_max",
+            "scaled_value": 3.0,
+            "attribution": -0.109817
+          },
+          {
+            "feature": "same_prod_v_to_v",
+            "scaled_value": 1.0,
+            "attribution": -0.091875
+          },
+          {
+            "feature": "product_exploration_diversity",
+            "scaled_value": -0.675,
+            "attribution": -0.074267
+          },
+          {
+            "feature": "brand_hhi",
+            "scaled_value": -0.45562,
+            "attribution": -0.067817
+          },
+          {
+            "feature": "view_decay_60s",
+            "scaled_value": -1.17888,
+            "attribution": -0.060981
+          },
+          {
+            "feature": "category_diversity",
+            "scaled_value": -0.69444,
+            "attribution": -0.031118
+          },
+          {
+            "feature": "brand_switch_rate",
+            "scaled_value": 0.0,
+            "attribution": -0.028513
+          },
+          {
+            "feature": "dwell_acceleration",
+            "scaled_value": 0.3114,
+            "attribution": -0.022744
+          }
+        ],
+        "limitations": "EASP-Net Integrated Gradients attributions quantify sensitivity of this neural-tree model's output along a baseline-to-input straight-line path in embedding and scaled tabular space; they reflect learned statistical associations rather than causal purchase triggers and are conditional on the chosen reference baseline."
+      }
+    }
+  ]
+}

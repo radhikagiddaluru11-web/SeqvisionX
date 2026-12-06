@@ -1,0 +1,237 @@
+{
+  "overall_status": "PASS_WITH_WARNINGS",
+  "has_failures": false,
+  "step_convergence_table": [
+    {
+      "steps": 50,
+      "n_samples": 80,
+      "stacker_logit_err": {
+        "mean": 1.0786045391435575e-05,
+        "median": 4.963174339289722e-06,
+        "std": 1.285750897906268e-05,
+        "min": 1.233190971561271e-08,
+        "max": 5.865591264697656e-05
+      },
+      "stacker_prob_recon_err": {
+        "mean": 1.0766126337122782e-06,
+        "median": 3.245580666583203e-07,
+        "std": 1.9331436817733213e-06,
+        "min": 4.235103035626908e-09,
+        "max": 1.2012143475348402e-05
+      },
+      "stacker_ms_per_sample": 22.48,
+      "ensemble_prob_err": {
+        "mean": 2.004886941309246e-06,
+        "median": 2.0082593055886777e-07,
+        "std": 1.3359145925125465e-05,
+        "min": 5.725643686602111e-09,
+        "max": 0.00012054298942648645
+      },
+      "ensemble_ms_per_sample": 60.55
+    },
+    {
+      "steps": 100,
+      "n_samples": 80,
+      "stacker_logit_err": {
+        "mean": 4.8531795302256e-06,
+        "median": 2.7250167837777894e-06,
+        "std": 8.084483719568265e-06,
+        "min": 3.564086170637637e-08,
+        "max": 6.088271220450192e-05
+      },
+      "stacker_prob_recon_err": {
+        "mean": 5.293424123997388e-07,
+        "median": 1.976877479908934e-07,
+        "std": 1.5929790429851989e-06,
+        "min": 6.201318070164774e-10,
+        "max": 1.3728305407967323e-05
+      },
+      "stacker_ms_per_sample": 40.27,
+      "ensemble_prob_err": {
+        "mean": 1.770384214651072e-06,
+        "median": 1.0901326830126123e-07,
+        "std": 1.33881683420648e-05,
+        "min": 5.1483137475383245e-09,
+        "max": 0.00012059773318458256
+      },
+      "ensemble_ms_per_sample": 75.49
+    },
+    {
+      "steps": 200,
+      "n_samples": 80,
+      "stacker_logit_err": {
+        "mean": 2.5939196832111803e-06,
+        "median": 1.1908034646124221e-06,
+        "std": 3.812729175993759e-06,
+        "min": 4.88393270270393e-08,
+        "max": 2.5969239610734718e-05
+      },
+      "stacker_prob_recon_err": {
+        "mean": 2.034447882157727e-07,
+        "median": 9.932926950395604e-08,
+        "std": 2.954140957075574e-07,
+        "min": 6.527246451670798e-10,
+        "max": 1.6987224679687607e-06
+      },
+      "stacker_ms_per_sample": 69.74,
+      "ensemble_prob_err": {
+        "mean": 1.6270202245932544e-06,
+        "median": 6.695532407674509e-08,
+        "std": 1.3378477223075066e-05,
+        "min": 1.0729334087855591e-11,
+        "max": 0.000120526995711287
+      },
+      "ensemble_ms_per_sample": 104.81
+    }
+  ],
+  "stability_table": {
+    "stacker_50_vs_200": {
+      "feat_cos": {
+        "mean": 0.9999999999999982,
+        "median": 0.9999999999999993,
+        "std": 3.1879547172652354e-15,
+        "min": 0.999999999999978,
+        "max": 1.0000000000000002
+      },
+      "feat_spearman": {
+        "mean": 0.9999999999999998,
+        "median": 0.9999999999999998,
+        "std": 0.0,
+        "min": 0.9999999999999998,
+        "max": 0.9999999999999998
+      },
+      "event_cos": {
+        "mean": 0.9999996757226782,
+        "median": 0.9999999960798628,
+        "std": 2.400298002629391e-06,
+        "min": 0.9999784098778166,
+        "max": 1.0
+      }
+    },
+    "ensemble_50_vs_200": {
+      "feat_cos": {
+        "mean": 0.9999999999999991,
+        "median": 0.9999999999999997,
+        "std": 1.6995842926403361e-15,
+        "min": 0.9999999999999905,
+        "max": 1.0000000000000004
+      },
+      "feat_spearman": {
+        "mean": 0.9999999999999998,
+        "median": 0.9999999999999998,
+        "std": 0.0,
+        "min": 0.9999999999999998,
+        "max": 0.9999999999999998
+      },
+      "event_cos": {
+        "mean": 0.9999996997406407,
+        "median": 0.9999999964401785,
+        "std": 2.243042734569853e-06,
+        "min": 0.9999798193289715,
+        "max": 1.0
+      }
+    },
+    "stacker_100_vs_200": {
+      "feat_cos": {
+        "mean": 0.9999999999999998,
+        "median": 0.9999999999999999,
+        "std": 3.251077288345688e-16,
+        "min": 0.9999999999999984,
+        "max": 1.0000000000000004
+      },
+      "feat_spearman": {
+        "mean": 0.9999999999999998,
+        "median": 0.9999999999999998,
+        "std": 0.0,
+        "min": 0.9999999999999998,
+        "max": 0.9999999999999998
+      },
+      "event_cos": {
+        "mean": 0.9999998940910269,
+        "median": 0.9999999993536366,
+        "std": 8.085358315765719e-07,
+        "min": 0.9999927169321658,
+        "max": 1.0
+      }
+    },
+    "ensemble_100_vs_200": {
+      "feat_cos": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 2.8332447843781517e-16,
+        "min": 0.9999999999999988,
+        "max": 1.0000000000000002
+      },
+      "feat_spearman": {
+        "mean": 0.9999999999999998,
+        "median": 0.9999999999999998,
+        "std": 0.0,
+        "min": 0.9999999999999998,
+        "max": 0.9999999999999998
+      },
+      "event_cos": {
+        "mean": 0.9999999001861027,
+        "median": 0.9999999994878758,
+        "std": 7.609178216113951e-07,
+        "min": 0.9999931446997501,
+        "max": 1.0
+      }
+    }
+  },
+  "baseline_sensitivity": {
+    "stack_pad_med_vs_train_ref_feat_cos": 0.95894,
+    "stack_zero_vs_train_ref_feat_cos": 0.95814,
+    "stack_pad_med_vs_train_ref_ev_cos": 0.10326,
+    "stack_zero_max_logit_err": 0.0007496617604818567
+  },
+  "checks": {
+    "1_prediction_reconstruction": {
+      "status": "PASS",
+      "evidence": "stack_lr direct max err=0.000e+00, ens_easp_lgb_xgb direct max err=0.000e+00"
+    },
+    "2_attribution_completeness": {
+      "status": "PASS",
+      "evidence": "n=80 @100 steps: stacker logit mean/max=4.85e-06/6.09e-05; ensemble prob mean/max=1.77e-06/1.21e-04; @200 max stack/ens=2.60e-05/1.21e-04"
+    },
+    "3_determinism": {
+      "status": "PASS",
+      "evidence": "repeat-run max diff (n=16) = 0.000e+00"
+    },
+    "4_feature_schema_alignment": {
+      "status": "PASS",
+      "evidence": "125 ordered v3 features, no completion_ratio, reversed-column DF diff=2.818e-09"
+    },
+    "5_padding_invariance": {
+      "status": "PASS",
+      "evidence": "padded tail attr=0.000e+00, padded attn=0.000e+00, valid diff=0.000e+00"
+    },
+    "6_future_event_leakage": {
+      "status": "PASS",
+      "evidence": "prefix truncation leakage diff=0.000e+00"
+    },
+    "7_baseline_sensitivity": {
+      "status": "WARNING",
+      "evidence": "pad_med vs train_ref: feat_cos=0.9589, event_cos=0.1033 (<PAD> embedding shift alters event polarity); zero feat_cos=0.9581"
+    },
+    "8_attribution_stability": {
+      "status": "PASS",
+      "evidence": "stacker 100v200 feat_cos=1.000000 (min=1.0000), event_cos=1.000000; ensemble feat_cos=1.000000"
+    },
+    "9_ensemble_fusion": {
+      "status": "PASS",
+      "evidence": "0.20*easp + 0.40*lgb + 0.40*xgb component prob delta sum max err=1.110e-16"
+    },
+    "10_stacking_reconstruction": {
+      "status": "PASS",
+      "evidence": "meta_lr Level-1 logit sum max err=4.441e-16"
+    },
+    "11_threshold_handling": {
+      "status": "PASS",
+      "evidence": "val-selected th_f1=0.155318, th_05=0.5, decisions consistent"
+    },
+    "12_numerical_stability": {
+      "status": "PASS",
+      "evidence": "1e4 outlier clipping & extreme inputs finite=True"
+    }
+  }
+}

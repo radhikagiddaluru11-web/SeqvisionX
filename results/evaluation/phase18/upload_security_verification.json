@@ -1,0 +1,6 @@
+{
+  "html_mime_rejected_status": 400,
+  "path_traversal_rejected_status": 400,
+  "bad_parquet_magic_rejected_status": 400,
+  "passed": true
+}

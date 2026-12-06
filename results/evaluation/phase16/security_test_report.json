@@ -1,0 +1,79 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "path_traversal_upload_rejected",
+      "status_code": 400,
+      "passed": true
+    },
+    {
+      "check": "invalid_extension_rejected",
+      "status_code": 400,
+      "passed": true
+    },
+    {
+      "check": "corrupted_parquet_magic_rejected",
+      "status_code": 400,
+      "passed": true
+    },
+    {
+      "check": "unpersisted_model_no_silent_fallback",
+      "status_code": 503,
+      "passed": true
+    },
+    {
+      "check": "monitoring_no_auto_retrain_enforced",
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "check": "legacy_api_preserved",
+      "status_code": 200,
+      "passed": true
+    }
+  ],
+  "monitoring_live_rees46_eval": {
+    "request_id": "req_95d563320e63",
+    "merchant_id": "rees46",
+    "model_id": "di_stack_oof_lr_83",
+    "model_version": "seqvisionx-di-v15.1",
+    "status": "CRITICAL",
+    "schema_compatible": true,
+    "feature_missingness": {
+      "max_missing_value_rate": 0.0,
+      "batch_rows": 200
+    },
+    "feature_psi": {
+      "mean_psi": 0.05197,
+      "n_severe_shifted_features": 2
+    },
+    "prediction_psi": 0.023828,
+    "calibration_status": {
+      "ece": 0.035015,
+      "relative_prevalence_change": 0.5626,
+      "labels_available": true
+    },
+    "prediction_distribution": {
+      "count": 200,
+      "mean": 0.075015,
+      "std": 0.057521,
+      "p50": 0.059291,
+      "p90": 0.121299
+    },
+    "last_monitoring_timestamp": "2026-12-06T06:24:46.459661+00:00",
+    "alerts": [
+      {
+        "level": "CRITICAL",
+        "code": "PREVALENCE_SHIFT_RECALIBRATION_NEEDED",
+        "detail": "obs_prev=0.0400 vs ref=0.0914"
+      },
+      {
+        "level": "WARNING",
+        "code": "CALIBRATION_WARNING",
+        "detail": "ECE=0.0350 >= 0.025"
+      }
+    ],
+    "governance_action": "RETAIN_CURRENT_MODEL_AND_RUN_HELD_OUT_RECALIBRATION_VALIDATION",
+    "automatic_retraining_on_drift_allowed": false
+  }
+}

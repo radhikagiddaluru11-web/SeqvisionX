@@ -1,0 +1,14 @@
+{
+  "final_verdict": "PARTIAL_DOMAIN_GENERALISATION",
+  "validation_passed": true,
+  "validation_counts": "9/9",
+  "charts_generated": [
+    "chart_p15_independent_vs_joint_vs_transfer.png",
+    "chart_p15_catalogue_adapter_impact.png",
+    "chart_p15_calibration_domains.png",
+    "chart_p15_missing_feature_robustness.png",
+    "chart_p15_prefix_stage_retention.png",
+    "chart_p15_explainability_and_shortcuts.png"
+  ],
+  "report_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\evaluation\\phase15\\final_phase15_report.md"
+}

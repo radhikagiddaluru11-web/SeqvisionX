@@ -1,0 +1,14 @@
+{
+  "final_verdict": "PARTIAL_EXTERNAL_GENERALISATION",
+  "validation_passed": true,
+  "validation_counts": "10/10",
+  "plots_generated": [
+    "dataset_comparison.png",
+    "feature_distribution_shifts.png",
+    "model_performance_comparison.png",
+    "prefix_stage_performance.png",
+    "calibration_reliability_diagram.png",
+    "explainability_ranking_stability.png"
+  ],
+  "report_path": "C:\\Users\\radhi\\final year project\\SeqVisionX\\results\\cross_dataset\\final_cross_dataset_report.md"
+}

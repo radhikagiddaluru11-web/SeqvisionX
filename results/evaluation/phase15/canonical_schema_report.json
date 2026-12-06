@@ -1,0 +1,1367 @@
+{
+  "n_canonical_features": 83,
+  "n_pure_behaviour_no_clock_features": 78,
+  "n_excluded_approx_category": 11,
+  "n_excluded_merchant_specific": 31,
+  "timezone_sensitive_features": [
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend"
+  ],
+  "group_counts": {
+    "basic_counts": 3,
+    "product_focus": 11,
+    "temporal_cadence": 24,
+    "cart_progression": 14,
+    "calendar_clock": 5,
+    "transitions": 7,
+    "customer_history": 19
+  },
+  "valid": true,
+  "excluded_approximated_category_cols": [
+    "n_unique_categories",
+    "category_diversity",
+    "category_entropy",
+    "missing_cat_ratio",
+    "cat1_switch_count",
+    "cat1_switch_rate",
+    "cat2_switch_rate",
+    "cat1_hhi",
+    "last_cat_is_unknown",
+    "last_cat_match_dom",
+    "u_prior_cat_match_cnt"
+  ],
+  "exclusion_justification": "11 category structural features depend on merchant-specific taxonomy granularity and annotation missingness (REES46 32.2% missing vs Retailrocket 9.3% missing), and 31 brand/price/ID/prior features either do not exist or use unverified currency scaling across merchants. Neither approximated nor unavailable fields are included in the canonical 83-feature behavioural representation.",
+  "features": [
+    {
+      "name": "log_prefix_len",
+      "definition": "Natural log1p of observed prefix event count k",
+      "dtype": "float32",
+      "units": "log_events",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "log1p(k)",
+      "missing_value_policy": "reject_if_missing",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "basic_counts",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_to_view_ratio",
+      "definition": "Cart events divided by (view events + 1) in prefix",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "carts / (views + 1)",
+      "missing_value_policy": "0_if_no_events",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "basic_counts",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_share",
+      "definition": "Fraction of prefix events that are cart actions",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "carts / k",
+      "missing_value_policy": "0_if_no_events",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "basic_counts",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "n_unique_products",
+      "definition": "Count of distinct product IDs observed in prefix",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "nunique(product_id)",
+      "missing_value_policy": "1_min_per_prefix",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "repeated_events_total",
+      "definition": "Total revisit count beyond first unique product views",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "k - nunique(product_id)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "max_product_repeat_count",
+      "definition": "Maximum visits to any single product in prefix",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "max(prod_counts)",
+      "missing_value_policy": "1_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "product_exploration_diversity",
+      "definition": "Unique products divided by prefix length k",
+      "dtype": "float32",
+      "units": "proportion_(0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "nunique(product_id) / k",
+      "missing_value_policy": "1_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "prefix_duration_sec",
+      "definition": "Elapsed seconds from first to k-th event in prefix",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "t_last - t_first",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "log_prefix_duration",
+      "definition": "Natural log1p of prefix duration in seconds",
+      "dtype": "float32",
+      "units": "log_seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "log1p(prefix_duration_sec)",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "mean_inter_event_sec",
+      "definition": "Mean consecutive gap in seconds across prefix [0:k]",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "mean(diff(t))",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "std_inter_event_sec",
+      "definition": "Standard deviation of consecutive inter-event gaps",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "std(diff(t))",
+      "missing_value_policy": "0_if_len_le2",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "median_inter_event_sec",
+      "definition": "Median of consecutive inter-event gaps",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "median(diff(t))",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last_inter_event_sec",
+      "definition": "Final observed inter-event gap t_{k-1} - t_{k-2}",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "dt[-1]",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "first_inter_event_sec",
+      "definition": "Initial inter-event gap t_1 - t_0",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "dt[1]",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "browsing_freq_per_min",
+      "definition": "Observed event velocity per minute",
+      "dtype": "float32",
+      "units": "events_per_min",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "k / (duration_min + 1)",
+      "missing_value_policy": "1_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "dwell_acceleration",
+      "definition": "Late-half mean gap over early-half mean gap (+1 smoothed)",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "(late_dt + 1) / (early_dt + 1)",
+      "missing_value_policy": "1_if_len_lt3",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "time_since_last_cart_sec",
+      "definition": "Seconds elapsed since most recent cart (duration + 1800 if no cart)",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "t_last - t_last_cart",
+      "missing_value_policy": "duration+1800_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "hour_sin",
+      "definition": "Sine of UTC hour-of-day at prediction timestamp",
+      "dtype": "float32",
+      "units": "unit_circle",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sin(2pi * utc_hour / 24)",
+      "missing_value_policy": "clock_computed",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "calendar_clock",
+      "timezone_sensitive": true
+    },
+    {
+      "name": "hour_cos",
+      "definition": "Cosine of UTC hour-of-day at prediction timestamp",
+      "dtype": "float32",
+      "units": "unit_circle",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "cos(2pi * utc_hour / 24)",
+      "missing_value_policy": "clock_computed",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "calendar_clock",
+      "timezone_sensitive": true
+    },
+    {
+      "name": "trans_c_to_v",
+      "definition": "Count of adjacent cart->view transitions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(c_to_v)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "trans_c_to_c",
+      "definition": "Count of adjacent cart->cart transitions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(c_to_c)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "trans_v_to_v_rate",
+      "definition": "Proportion of transitions that are view->view",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "v_to_v / max(1, k-1)",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "trans_v_to_c_rate",
+      "definition": "Proportion of transitions that are view->cart",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "v_to_c / max(1, k-1)",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "trans_c_to_v_rate",
+      "definition": "Proportion of transitions that are cart->view",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "c_to_v / max(1, k-1)",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "same_prod_v_to_c",
+      "definition": "Count of consecutive view->cart transitions on identical product",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(v->c & same_pid)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "same_prod_v_to_v",
+      "definition": "Count of consecutive view->view transitions on identical product",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(v->v & same_pid)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "transitions",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_decay_60s",
+      "definition": "Exponential recency-weighted cart sum (half-scale 60s)",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 60))",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_decay_1800s",
+      "definition": "Exponential recency-weighted cart sum (half-scale 1800s)",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 1800))",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "view_decay_60s",
+      "definition": "Exponential recency-weighted view sum (half-scale 60s)",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 60))",
+      "missing_value_policy": "0_if_no_view",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "view_decay_300s",
+      "definition": "Exponential recency-weighted view sum (half-scale 300s)",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 300))",
+      "missing_value_policy": "0_if_no_view",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "longest_cart_streak",
+      "definition": "Longest consecutive run of cart events in prefix",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "max_run(event==cart)",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "late_prod_revisit_ratio",
+      "definition": "Share of second-half events targeting already-seen products",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "revisits_2nd_half / len_2nd_half",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "first_event_is_cart",
+      "definition": "Indicator whether prefix event 0 is cart",
+      "dtype": "float32",
+      "units": "binary_{0,1}",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "1[ev[0] == cart]",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last2_cart_count",
+      "definition": "Cart event count among final 2 prefix events",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(ev[-2:] == cart)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last_prod_repeat_count",
+      "definition": "Prefix occurrences of final observed product",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "count(pid == pid[-1])",
+      "missing_value_policy": "1_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "mean_prod_cum_freq",
+      "definition": "Mean running product cumulative frequency across [0:k]",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "mean(cum_freq)",
+      "missing_value_policy": "1_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_prod_cum_freq_max",
+      "definition": "Maximum cumulative frequency achieved by any carted item",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "max(cum_freq[cart])",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "is_last_cart_on_repeat_prod",
+      "definition": "Indicator that final event is cart on a product seen >=2 times",
+      "dtype": "float32",
+      "units": "binary_{0,1}",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "1[ev[-1]==cart & cum_freq[-1]>=2]",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "first_cart_rel_pos",
+      "definition": "Normalized prefix position of first cart (1.5 sentinel if none)",
+      "dtype": "float32",
+      "units": "position",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "(idx[0]+1)/k",
+      "missing_value_policy": "1.5_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last_cart_rel_pos",
+      "definition": "Normalized prefix position of last cart (-0.5 sentinel if none)",
+      "dtype": "float32",
+      "units": "position",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "(idx[-1]+1)/k",
+      "missing_value_policy": "-0.5_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_span_ratio",
+      "definition": "Normalized span between first and last cart in prefix",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "(last_c - first_c)/max(1,k-1)",
+      "missing_value_policy": "0_if_lt2_carts",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "tail3_cart_ratio",
+      "definition": "Cart fraction among final 3 events",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(ev[-3:]==cart)/min(3,k)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "tail5_cart_count",
+      "definition": "Cart count among final 5 events",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(ev[-5:]==cart)",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "tail3_max_prod_freq",
+      "definition": "Maximum cumulative product frequency in final 3 events",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "max(cum_freq[-3:])",
+      "missing_value_policy": "1_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_to_view_decay_60s",
+      "definition": "Ratio of 60s cart decay to 60s view decay (+0.05)",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "cart_decay_60 / (view_decay_60 + 0.05)",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_to_view_decay_300s",
+      "definition": "Ratio of 300s cart decay to 300s view decay (+0.05)",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "cart_decay_300 / (view_decay_300 + 0.05)",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "view_decay_1800s",
+      "definition": "Exponential recency-weighted view sum (half-scale 1800s)",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 1800))",
+      "missing_value_policy": "0_if_no_view",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last3_mean_dt",
+      "definition": "Mean inter-event gap over up to final 3 intervals",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "mean(dt[-3:])",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last_to_mean_dt_ratio",
+      "definition": "Final gap divided by session mean gap (+1 smoothed)",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "(last_dt+1)/(mean_dt+1)",
+      "missing_value_policy": "1_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "dt_cv",
+      "definition": "Coefficient of variation of inter-event gaps",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "std_dt / (mean_dt + 1)",
+      "missing_value_policy": "0_if_len_le2",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "zero_dt_ratio",
+      "definition": "Fraction of consecutive intervals <= 1.0 second",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "mean(dt <= 1.0)",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "day_of_week_sin",
+      "definition": "Sine of UTC weekday at prediction timestamp",
+      "dtype": "float32",
+      "units": "unit_circle",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sin(2pi * dow / 7)",
+      "missing_value_policy": "clock_computed",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "calendar_clock",
+      "timezone_sensitive": true
+    },
+    {
+      "name": "day_of_week_cos",
+      "definition": "Cosine of UTC weekday at prediction timestamp",
+      "dtype": "float32",
+      "units": "unit_circle",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "cos(2pi * dow / 7)",
+      "missing_value_policy": "clock_computed",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "calendar_clock",
+      "timezone_sensitive": true
+    },
+    {
+      "name": "is_weekend",
+      "definition": "UTC weekend indicator (Saturday/Sunday)",
+      "dtype": "float32",
+      "units": "binary_{0,1}",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "1[dow >= 5]",
+      "missing_value_policy": "clock_computed",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "calendar_clock",
+      "timezone_sensitive": true
+    },
+    {
+      "name": "u_prior_24h_sessions",
+      "definition": "Customer sessions ended within 24h strictly before session start",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "causal_24h_sess_cnt",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_72h_sessions",
+      "definition": "Customer sessions ended within 72h strictly before session start",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "causal_72h_sess_cnt",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_7d_sessions",
+      "definition": "Customer sessions ended within 7d strictly before session start",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "causal_7d_sess_cnt",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_hours_since_last_sess",
+      "definition": "Hours elapsed since visitor's previous session end (168h cap)",
+      "dtype": "float32",
+      "units": "hours",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "min(168, gap_sec / 3600)",
+      "missing_value_policy": "168.0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_7d_views",
+      "definition": "Visitor view events in past 7d prior sessions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum_7d(views)",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_7d_carts",
+      "definition": "Visitor cart events in past 7d prior sessions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum_7d(carts)",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_7d_purchases",
+      "definition": "Visitor completed purchase sessions in past 7d",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum_7d(purchases)",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_24h_carts",
+      "definition": "Visitor cart events in past 24h prior sessions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum_24h(carts)",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_24h_purchases",
+      "definition": "Visitor completed purchase sessions in past 24h",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum_24h(purchases)",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_7d_purch_rate",
+      "definition": "Prior 7d purchase sessions per prior 7d session",
+      "dtype": "float32",
+      "units": "proportion_[0,1]",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "u_7d_purch / max(1, u_7d_sess)",
+      "missing_value_policy": "0_if_no_prior",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_7d_cart_to_view",
+      "definition": "Prior 7d carts divided by prior 7d views",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "u_7d_carts / max(1, u_7d_views)",
+      "missing_value_policy": "0_if_no_prior",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_last_sess_had_cart",
+      "definition": "Whether visitor's immediately prior session contained cart",
+      "dtype": "float32",
+      "units": "binary_{0,1}",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "1[last_sess_carts > 0]",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_last_sess_had_purch",
+      "definition": "Whether visitor's immediately prior session ended in purchase",
+      "dtype": "float32",
+      "units": "binary_{0,1}",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "1[last_sess_purch]",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_last_sess_n_events",
+      "definition": "Event count of visitor's immediately prior session",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "last_sess.n_events",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_last_sess_duration_sec",
+      "definition": "Duration in seconds of visitor's immediately prior session",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "last_sess.duration_sec",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_mean_prior_sess_events",
+      "definition": "Mean events per prior 7d session",
+      "dtype": "float32",
+      "units": "events",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "avg_7d(n_events)",
+      "missing_value_policy": "0_if_new_visitor",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "views_after_last_cart",
+      "definition": "Number of views after final cart in prefix",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(ev[last_cart+1:]==view)",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "views_before_first_cart",
+      "definition": "Number of views before first cart (or total views if none)",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(ev[:first_cart]==view)",
+      "missing_value_policy": "views_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "last_ev_view_after_cart",
+      "definition": "Indicator that prefix has a cart AND last event is view",
+      "dtype": "float32",
+      "units": "binary_{0,1}",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "1[has_cart & ev[-1]==view]",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_rate_per_min",
+      "definition": "Cart velocity per prefix minute (+1 min floor)",
+      "dtype": "float32",
+      "units": "carts_per_min",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "carts / (duration_min + 1)",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "cart_progression",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "cart_decay_10s",
+      "definition": "Ultra-short 10s exponential recency-weighted cart sum",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 10))",
+      "missing_value_policy": "0_if_no_cart",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "view_decay_10s",
+      "definition": "Ultra-short 10s exponential recency-weighted view sum",
+      "dtype": "float32",
+      "units": "decay_weight",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(exp(-dt_end / 10))",
+      "missing_value_policy": "0_if_no_view",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "dt_iqr",
+      "definition": "Interquartile range (P75 - P25) of consecutive event gaps",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "percentile(dt, 75) - percentile(dt, 25)",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "min_inter_event_sec",
+      "definition": "Minimum positive/non-negative consecutive inter-event gap",
+      "dtype": "float32",
+      "units": "seconds",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "min(dt[1:])",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "temporal_cadence",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "second_max_prod_freq",
+      "definition": "Second largest product visit frequency across prefix events",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sort(cum_freq)[-2]",
+      "missing_value_policy": "0_if_len1",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "prod_revisit_concentration",
+      "definition": "Ratio of second-visit item events to first-visit unique items",
+      "dtype": "float32",
+      "units": "ratio",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(cum_freq==2)/max(1,sum(cum_freq==1))",
+      "missing_value_policy": "0_default",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "product_focus",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_revisited_prod_cnt",
+      "definition": "Prefix item events matching items visited in past 30d prior sessions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(pid in prior_30d_prods)",
+      "missing_value_policy": "0_if_no_prior",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_carted_prod_match_cnt",
+      "definition": "Prefix item events matching items carted in past 30d prior sessions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(pid in prior_30d_carts)",
+      "missing_value_policy": "0_if_no_prior",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    },
+    {
+      "name": "u_prior_purchased_prod_match_cnt",
+      "definition": "Prefix item events matching items purchased in past 30d prior sessions",
+      "dtype": "float32",
+      "units": "count",
+      "source_datasets": [
+        "REES46",
+        "Retailrocket"
+      ],
+      "transformation": "sum(pid in prior_30d_purchs)",
+      "missing_value_policy": "0_if_no_prior",
+      "temporal_availability": "causal_observed_prefix_[0:k]_and_strict_prior_sessions_<t_sess_start",
+      "compatibility_status": "CANONICAL_DIRECTLY_MAPPED",
+      "behavioural_group": "customer_history",
+      "timezone_sensitive": false
+    }
+  ]
+}
