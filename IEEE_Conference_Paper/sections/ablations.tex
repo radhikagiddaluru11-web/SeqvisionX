@@ -1,0 +1,37 @@
+\section{Ablations and Robustness Analysis}
+
+\subsection{Feature and Architectural Ablations}
+Table~\ref{tab:ablations} reports PR-AUC value of different features, and ablation results on model architecture of EASP-Net (120k, 40k, and 80k for train, validation and test set). PR-AUC value of EASP-Net is 0.1294 when sequential branch of tabular GRU is removed, and 0.2239 when tabular GRU branch is removed.
+
+Using Transformer instead of GRU branch with 40k parameter budget gives PR-AUC value of 0.1992. When differentiable tree in EASP-Net is replaced with linear layer (\texttt{ablate\_linear\_head\_no\_tree}) the PR-AUC value becomes 0.2757 (ROC-AUC 0.7167, and F1 score 0.3337). Based on these values, EASP-Net with differentiable tree performs the best among the other comparable models.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Performance of Feature Group Removals and Architectural Variations of EASP-Net}
+\label{tab:ablations}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Study \& Variant} & \textbf{Params / Feats} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{F1} \\
+\midrule
+\multicolumn{5}{l}{\textbf{LightGBM Feature Groups (320k test)}} \\
+\texttt{all\_features\_62} & 62 feats & \textbf{0.2688} & \textbf{0.7077} & \textbf{0.3226} \\
+\texttt{without\_sequential\_40} & 40 feats & 0.2674 & 0.7072 & 0.3215 \\
+\texttt{without\_temporal\_50} & 50 feats & 0.2587 & 0.6967 & 0.3139 \\
+\texttt{without\_behavioural\_price\_34} & 34 feats & 0.2553 & 0.6872 & 0.3173 \\
+\midrule
+\multicolumn{5}{l}{\textbf{EASP-Net Architecture (80k subset)}} \\
+\texttt{full\_easp\_net\_gru\_tree} & 39,812 & 0.2379 & 0.6755 & 0.3168 \\
+\texttt{ablate\_no\_sequence\_branch} & 6,892 & 0.2239 & 0.6690 & 0.3097 \\
+\texttt{ablate\_no\_tabular\_branch} & 29,540 & 0.1294 & 0.5593 & 0.1993 \\
+\texttt{ablate\_concat\_no\_gate} & 39,860 & 0.2485 & 0.6920 & 0.3159 \\
+\texttt{ablate\_linear\_head\_no\_tree} & 39,321 & \textbf{0.2757} & \textbf{0.7167} & \textbf{0.3337} \\
+\texttt{variant\_transformer\_backbone} & 47,060 & 0.1992 & 0.6462 & 0.2787 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Robustness: Cohorts, Metadata Stress, Outage \& Verticals}
+For shorter prefixes ($k \le 3$, $n=142{,}154$), LightGBM generates a PR-AUC and F1 score of 0.2181 and 0.2491, respectively. EASP-Net achieves a score of 0.2254 and 0.2705 respectively. For medium and longer prefixes ($4 \le k \le 10$, $n=141{,}200$ and $k > 10$, $n=36{,}646$) LightGBM achieves score of 0.3010 and 0.3036 whereas EASP-Net scores 0.2848 and 0.2892, with an F1 score of 0.3580 and 0.3639 respectively. Removing features \texttt{brand} and \texttt{category\_code} from LightGBM results in a fall in the PR-AUC score from 0.2688 to 0.2570 ($-0.0118$). Evaluation of the \texttt{test\_outage} dataset ($n=80{,}000$, 1.57\% positive class) scores the ROC-AUC score of 0.6512 with F1 score of 0.0528 with EASP-Net, and a ROC-AUC score of 0.6490 with F1 score of 0.0502 with LightGBM. Some category score comparisons are, Electronics (12.95\% positive class, LightGBM 0.3225, EASP-Net 0.3186, F1 0.3660, 0.3726 respectively), Appliances (11.59\%, 0.2415, 0.2314), Unknown (9.35\%, 0.2212, 0.2099), Computers (6.74\%, 0.1942, 0.1852), Apparel (5.85\%, 0.1667, 0.1354), and Furniture (5.29\%, 0.1617, 0.1462).

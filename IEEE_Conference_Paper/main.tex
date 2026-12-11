@@ -1,0 +1,73 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{microtype}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+  }{}
+\fi
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% Allow clean line breaks after underscores inside monospaced identifiers
+\renewcommand{\_}{\textunderscore\hspace{0pt}}
+
+% Standard compact IEEE float & equation spacing
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{8pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{SeqVisionX: An Explainable Hybrid Platform for Early E-Commerce Purchase Intention Prediction Using Partial Behavioural Sequences}
+
+\author{%
+\IEEEauthorblockN{\fontsize{9.5pt}{11.5pt}\selectfont Mr. C. Sudharsana Reddy, Giddaluru Radhika, Syed Rizwana, Marapa Reddy Gari Kalyani, P. Gowtham Reddy}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering (Artificial Intelligence and Machine Learning)}\\
+\textit{Mohan Babu University, Tirupati, Andhra Pradesh, India}\\
+Email: [Faculty Official Email], \{23102A010020, 23102A010045, 23102A010017, 23102A010073\}@mbu.asia}%
+}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/dataset}
+\input{sections/features}
+\input{sections/methodology}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/ablations}
+\input{sections/explainability}
+\input{sections/system_engineering}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\makeatletter\if@firstcolumn\newpage\null\fi\makeatother\newpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

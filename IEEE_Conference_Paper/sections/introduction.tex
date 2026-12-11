@@ -1,0 +1,16 @@
+\section{Introduction}
+
+Users of e-commerce websites often interact with different items, category pages and add products to shopping carts. This behavior is captured by clickstream data. But of the total actions of REES46 users, purchase actions are very low (6.0945\%). Real-time, in-session predictions of a user's purchase intention would enable retailers to more effectively incentivize users to make a purchase. Prior work clickstream prediction studies, however, suffer from several flaws~\cite{P01,P18,P23}:
+\begin{enumerate}
+    \item \textbf{Experimental Data Leakage:} Random user/session splits~\cite{P08}, global future popularity features~\cite{P06}, dataset-wide normalization~\cite{P25}, and purchase-token or full-duration leakage~\cite{P05} produce ROC-AUC scores of more than 0.95. As a result, predictions using these features reflect only the degree of data leakage~\cite{P18}.
+    \item \textbf{Evaluation on Partial Session Data is Limited:} Many These models look at user sessions in their entirety~\cite{P01,P02,P11}, or balance the dataset to analyze only user sessions comprising 20\% to 80\% of the total number of actions in the session. Purchase events account for only 10.5\% of total events in the dataset.
+    \item \textbf{Trade-off of Accuracy and Interpretability:} Models using Gradient Boosting of Decision Trees, like LightGBM and XGBoost~\cite{P01,P06}, can utilize TreeSHAP~\cite{P33} to explain predictions but are unable to account for the sequential nature of events. Neural models, such as GRU, LSTM and Transformers~\cite{P03,P34,P35} can account for such sequences but explanations as to what each node inside the neural network does is complex~\cite{P22,P35}.
+    \item \textbf{Telemetry Log Integrity:} Telemetry logs can have several errors such as bot activity and duplicate identification IDs, which would lead to incorrect classification of sequential clicks in the absence of thorough data audit.
+\end{enumerate}
+
+Operating on modest hardware (8~GB RAM, no GPU), SeqVisionX features:
+(1)~Out-of-core DuckDB auditing to divide the 109.95M REES46 events into user disjoint sequences with no overlap, including an independent 37~h outage test set.
+(2)~SeqDT and EASP-Net combining GRU attention over click logs with tabular residual features, prefix length dependent adaptive gating and differentiable routing trees of depth 3.
+(3)~Sequence length 20--80\% prediction using 10 models evaluated on 320,000 sequence prefixes, with statistical analysis using bootstrap confidence intervals and McNemar test.
+(4)~Extensive ablation study was conducted to demonstrate routing trees models' PR-AUC increases by 0.0518 with adaptive gating. Explanations from the model were evaluated with TreeSHAP ($\rho = 0.9159$) and sequence prediction perturbation ($\rho = 0.282$).
+(5)~An interface developed using FastAPI and React to call the RecSys 2025 competition model, is tagged \texttt{NOT\_RUN\_MISSING\_LOCAL\_FILES}.

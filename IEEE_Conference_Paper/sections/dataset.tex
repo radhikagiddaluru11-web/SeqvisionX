@@ -1,0 +1,17 @@
+\section{Dataset Analysis, Cleaning \& Anti-Leakage Protocol}
+
+\subsection{Out-of-Core Raw Profiling \& Integrity Audits (REES46)}
+We analyzed the October and November 2019 partitions of the REES46 dataset (\texttt{2019-Oct.csv} with 42,448,764 records and \texttt{2019-Nov.csv} with 67,501,979 records) out-of-core with DuckDB using up to 2.2~GB of RAM. Out of the 109,950,743 records, 104,335,509 (94.89\%) were product views, 3,955,446 (3.60\%) add to cart and 1,659,788 (1.51\%) transactions by 5,316,649 users on 206,876 items over 23,016,650 sessions. Only 6.0945\% of sessions ended with a purchase. Ratio of non-purchase sessions to purchase sessions is 15.41.
+
+32.16\% (35,361,322) events have missing \texttt{category\_code} values, and 14.11\% (15,517,623) have missing \texttt{brand} values. We replace missing values with special tokens and include columns \texttt{missing\_cat\_ratio} and \texttt{missing\_brand\_ratio} to represent percent of missing values in each category and brand for each event. To normalize the data 130,739 duplicate events are first removed.
+\begin{enumerate}
+    \item \textbf{Duplicates \& Normalization:} 130,739 duplicate events of \texttt{(event\_time, event\_type, product\_id, user\_id, user\_session)} are removed. Correcting 2 negative prices and 2 empty user IDs left us with 109,820,004 (225,526 normalized) records.
+    \item \textbf{Automated Bot Quarantine:} 1,191 bot accounts with event activity exceeding 5,000 in a month or 1,000 in a day were removed (1,609,572, 1.47\%).
+    \item \textbf{Reconstruction of 30-Minute Sessions:} Raw user session IDs can be repeated up to 60 days. Sessions were split where the duration between events exceeds 30 minutes, giving 18,656,561 session records. Of these, 1,499,871 sessions resulted in a purchase (8.04\%).
+    \item \textbf{37-Hour Outage Quarantine:} Our audit system didn't find any purchase events during 21:00 UTC Nov 14th 2019 to 09:00 UTC Nov 16th 2019. Events in this interval were separated and added to the \texttt{test\_outage} dataset to avoid leak in training dataset.
+\end{enumerate}
+
+\subsection{Leakage-Free Splits, Prefixes \& Cross-Dataset Adapter}
+Users were divided into \texttt{train} (Oct 1--Nov 6; 120,000 sessions / 480,000 prefixes), validation (Nov 7--Nov 14 20:59; 40,000/160,000, 9.29\% positive), \texttt{test\_clean} (Nov 16 10:00--Nov 30; 80,000/320,000, 33,624 positive, 10.5075\%) and \texttt{test\_outage} (20,000/80,000, 1,256 positive, 1.57\%) splits, using temporal blocks. Checks (\texttt{src/preprocessing/data\_validation.py}) have ensured that users and sessions do not overlap between splits~\cite{P18}. To identify purchases that occur within 24 hours of prefix $S_{1:k}$ ($k_{\text{eff}} \ge 2$) end of sessions that contain 3--50 pre purchase actions, we truncate the input before the first purchase (0 purchase tokens in the input). We repeat this process four times to model different progress levels of a purchase (20\%, 40\%, 60\%, 80\%).
+
+To assess model performance on external data~\cite{P14,P15}, we use the \texttt{harmonize\_synerise\_tables} function in \texttt{src/evaluation/cross\_dataset.py} to adapt the 2025 Synerise RecSys Challenge schema to our 30 minute format. While we were unable to test this on the Synerise dataset, as raw parquet files were unavailable, we assessed REES46 for category shifts.

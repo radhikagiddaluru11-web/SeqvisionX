@@ -1,0 +1,8 @@
+\section{Limitations \& Threats to Validity}
+
+\begin{enumerate}
+    \item \textbf{Scope of Single-Platform:} No local copies of the logs of Synerise RecSys 2025 were stored (\texttt{NOT\_RUN\_MISSING\_LOCAL\_FILES}), so no multi-platform analysis could be conducted.
+    \item \textbf{CPU Budget:} For CPU execution, we 8~GB RAM, we set maximum sequence length as 50 with 1 single layer of size $d_{\text{model}} = 48$, of the sequence encoder. Using GPUs for training on more sequences with larger lengths and deeper layers of Transformers, could raise their overall performance capacity.
+    \item \textbf{Trade-off with Tree Heads:} In Section VIII-A we The subset utilizing the differentiable tree head of the proposed model EASP-Net yielded lower PR-AUC value compared to gated linear head of proposed model EASP-Net.
+    \item \textbf{Correlation vs.\ Causality:} Attributions show statistical associations rather than randomized treatment effects.
+\end{enumerate}

@@ -1,0 +1,3 @@
+\section{Experimental Setup \& Evaluation Methodology}
+
+Ten models, including Logistic Regression, Decision Tree, Random Forest, XGBoost, LightGBM, SeqDT, GRU, LSTM, Transformer and EASP-Net, were trained with 480,000 prefix samples of the train set, early stopped with F1 threshold on 160,000 prefixes of the validation set (the best LightGBM model was stopped after 149 iterations, custom PR-AUC evaluation metric). We evaluated models on 320,000 `clean' prefixes and 80,000 `outage' prefixes of the test sets, with 1,000 prefix samples, 95\% confidence intervals, and the McNemar test, using PyTorch on a machine with 6 threads, 8 CPU cores, and 8GB of RAM, with Python 3.12.

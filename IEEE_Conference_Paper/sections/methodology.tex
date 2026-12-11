@@ -1,0 +1,19 @@
+\section{Proposed Architectures: SeqDT \& EASP-Net}
+
+\subsection{SeqDT --- Interpretable Decision Tree for Sequences}
+SeqDT builds axis aligned binary trees with up to 10 levels and leaves containing at least 80 or 150 training samples, using a pruning parameter \texttt{ccp\_alpha} with 62 features. Features on deeper levels of the tree are down-weighted with length of the samples using a scaling factor $w_i = (k_i)^{-\gamma}$ ($\gamma \in \{0.0, 0.25, 0.5\}$) to eliminate prefixes. TreeSHAP value estimation of 1000 validation samples took on average 0.368~ms on a 10 level tree with 373 leaf nodes.
+
+\subsection{EASP-Net}
+EASP-Net allows prediction with sequences of varying length using a gated bottleneck layer and differential ensemble trees of depth 3 with 8 leaves ($M=4$, with 39,812 parameters)~\cite{P03,P35,P30,P31,P29}:
+\begin{enumerate}
+    \item \textbf{Causal GRU and Temporal Attention:} single layer GRU ($d_{\text{model}} = 48$) is used to map step tensors $x_t$ to sequence $H = [h_1,\ldots,h_k]$. Masks to calculate the attention are calculated using sum of the step tensors.
+    \begin{equation}
+        \alpha_t = \frac{\exp\!\left(w_a^\top \tanh(W_a h_t)\right)}{\sum_{j=1}^k \exp\!\left(w_a^\top \tanh(W_a h_j)\right)}, \quad h_{\text{seq}} = \sum_{t=1}^k \alpha_t h_t
+    \end{equation}
+    \item \textbf{Residual Tabular Branch and Adaptive Gate:} a layer normalization is used with a residual MLP of 48 dimensions and dropout of 0.15 to transform $z_{\text{tab}}$ to $h_{\text{tab}}$. Short sequences predictions of length 3 or less, are combined with the prediction of long sequences using a gating function to produce value of sequence prediction, using sigmoid activation as shown in:
+    \begin{align}
+        g &= \sigma\!\left(W_g [h_{\text{seq}}; h_{\text{tab}}; \log(1+k)] + b_g\right), \\
+        u &= g \odot h_{\text{seq}} + (1 - g) \odot h_{\text{tab}}
+    \end{align}
+    \item \textbf{Bottleneck and Differentiable Tree Ensemble:} Layer normalization, in conjunction with GELU, is used to represent $u$, resulting in a representation $c$ with dimension 16, to lower computational cost $\mathcal{O}(k^D)$ in comparison to DNDT~\cite{P31}. Prediction of the tree is made by selecting paths $p_{m,n}(c) = \sigma((w_{m,n}^\top c + b_{m,n})/\tau)$ with temperature $\tau$ varying from 1.0 to 0.35. Probability of choosing the left path in the tree is defined as $P(l \mid c) = \prod_{d=1}^{3} p_{m,a(l,d)}^{\,\text{is\_left}(l,d)} (1 - p_{m,a(l,d)})^{1-\text{is\_left}(l,d)}$. Probability predictions on the paths of the tree $\hat{y} = \frac{1}{M} \sum_{m,l} P(l \mid c)\ell_{m,l}$ is then used to update the network weights using focal binary cross entropy loss ($\gamma_f = 1.0$, $\text{lr} = 0.002$), path entropy loss ($\lambda_H = 0.01$), split balance loss ($\lambda_{\text{bal}} = 0.01\, 2^{-d}$~\cite{P30}) and weight decay loss ($\lambda_1 = 10^{-4}$).
+\end{enumerate}

@@ -1,0 +1,29 @@
+\section{Related Work \& Research Gap Synthesis}
+
+In this paper we analyze 35 studies published between 2016 and 2026. The publications studied here are published in IEEE, ACM, Springer, Elsevier, AAAI, ICLR, NeurIPS and Nature Machine Intelligence. These publications can be grouped into five categories as shown in Table~\ref{tab:related_work}.
+
+\textbf{Clickstream Prediction:} Toku\c{c} and Da\u{g}~\cite{P01,P02} constructed several models using LightGBM, GBDT, SVC, Decision Tree, Logistic Regression and REES46 hybrid aggregation. They neither used neural network models to predict on early-prefix clickstreams (lengths of 20\%--80\%), nor did they perform event attribution. Wen et al.~\cite{P06} used popularity based features, specifically MBT-POP and achieved a F1-score of 0.9031. Nartriani and Setiadi~\cite{P05} used sequences of sessions to train Bi-LSTM models to predict length of sessions. Wang and Kad{\i}o\u{g}lu~\cite{P08} used Seq2Pat pattern mining~\cite{P09}, LightGBM and LSTM, on 10 random splits~\cite{P07} and achieved an average ROC-AUC of 96.76\%. Sequence pattern destroys sequential features as showed by Ji et al.~\cite{P18}. Other publications on this topic include addressing sequence to pattern imbalance~\cite{P10}, meta classifiers~\cite{P11}, click stream fusion~\cite{P12} and PSO-LSTM models~\cite{P13}.
+
+\textbf{Early Classification of Time Series (ECTS):} Review of ECTS~\cite{P23,P25} and TEASER~\cite{P24} address models that attempt to predict sequences in advance. Most sequences are predicted after z-score normalization~\cite{P25}. Sequence prediction models~\cite{P17} including GRU4Rec~\cite{P34}, SASRec~\cite{P35}, Click2Buy Time~\cite{P03}, ClickstreamGPT~\cite{P04} and HySAR~\cite{P16} do not use trees to determine predictions.
+
+\textbf{Neural Trees and Sequential XAI:} Models like Soft Decision Trees~\cite{P30}, DNDT~\cite{P31}, SDTR~\cite{P27}, TabNet~\cite{P28} and NODE~\cite{P29} can model on tabular data, and use sequential neural networks and decision trees, respectively~\cite{P26}. Explanation models include SHAP~\cite{P32}, TreeSHAP~\cite{P33}, TimeSHAP~\cite{P19}, ShapTST~\cite{P20}, SHAPformer~\cite{P21} and ExplainTS~\cite{P22} are based on attention.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Recent Work Limitations Addressed by SeqVisionX}
+\label{tab:related_work}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{2.9cm}p{5.5cm}p{8.0cm}@{}}
+\toprule
+\textbf{Research Stream} & \textbf{Representative Work} & \textbf{Limitations SeqVisionX Addresses} \\
+\midrule
+Clickstream Tabular & Toku\c{c} \& Da\u{g}~\cite{P01,P02}, Wen et al.~\cite{P06}, Seq2Pat~\cite{P08} & Model inputs contain average user level data. \\
+Sequence \& Hybrids & GRU4Rec~\cite{P34}, SASRec~\cite{P35}, Click2Buy~\cite{P03}, ClickstreamGPT~\cite{P04} & Require large scale models to provide explainable but complex predictions. \\
+Early Time-Series & TEASER~\cite{P24}, Renault et al.~\cite{P23}, Akasiadis et al.~\cite{P25} & Models require fixed-length normalizations of clickstream data. \\
+Click Stream Trees & SDT~\cite{P30}, DNDT~\cite{P31}, SDTR~\cite{P27}, NODE~\cite{P29}, Survey~\cite{P26} & Can represent data in various formats such as tabular or image, as sequence data. \\
+Sequential XAI & SHAP~\cite{P32}, TreeSHAP~\cite{P33}, TimeSHAP~\cite{P19}, ExplainTS~\cite{P22} & Give estimates of predictions, but predictions provided by them are unreliable. \\
+\bottomrule
+\end{tabular}
+\end{table*}

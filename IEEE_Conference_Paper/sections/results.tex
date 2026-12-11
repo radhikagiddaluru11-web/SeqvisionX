@@ -1,0 +1,110 @@
+\section{Quantitative Results \& Early Prediction Analysis}
+
+\subsection{Overall 10-Model Performance (\texttt{test\_clean}, $n = 320{,}000$)}
+Table~\ref{tab:overall_benchmark} and Figures~\ref{fig:pr_curves}--\ref{fig:early_curves} report various evaluation results on 10 models, with classification, calibration and inference metrics. Out of all the models, EASP-Net achieved highest classification score of F1 equal to 0.3296 and ROC-AUC equal to 0.7131 with 95\% confidence interval [0.7098, 0.7162]. Scores of LightGBM and XGBoost models were 0.7077 and 0.7078 respectively, with GRU score of 0.7008 and Transformer score of 0.7009. Inference time for EASP-Net was 54.88~ms while inference time for Transformer was 166.19~ms for 1000 samples. LightGBM and XGBoost achieved highest values of PR-AUC with scores of 0.2688 and 0.2684 respectively. Of the Decision Tree based models, SeqDT outperformed standard Decision Tree with an F1 score of 0.3071, as compared to 0.3044. For 1000 samples SeqDT inference time was 0.368~ms.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Performance of 10 Models with \texttt{test\_clean} Dataset ($N = 320{,}000$ Prefixes with 10.51\% of the Data Are Positive)}
+\label{tab:overall_benchmark}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} & \textbf{Accuracy} & \textbf{Brier} & \textbf{Fit (s)} & \textbf{Inf (ms/1k)} \\
+\midrule
+Logistic Regression & 0.2553 & 0.6987 & 0.3217 & \textbf{0.2965} & 0.3516 & \textbf{0.8442} & 0.2305 & 11.00 & 0.100 \\
+Decision Tree & 0.2515 & 0.6921 & 0.3044 & 0.2391 & \textbf{0.4188} & 0.7989 & 0.2291 & \textbf{8.05} & \textbf{0.087} \\
+Random Forest & 0.2664 & 0.7051 & 0.3196 & 0.2681 & 0.3958 & 0.8229 & \textbf{0.2121} & 72.04 & 5.278 \\
+XGBoost & 0.2684 & 0.7078 & 0.3217 & 0.2703 & 0.3971 & 0.8240 & 0.2196 & 21.13 & 0.923 \\
+\textbf{LightGBM} & \textbf{0.2688} & 0.7077 & 0.3226 & 0.2762 & 0.3878 & 0.8289 & 0.2181 & 21.24 & 4.069 \\
+\textbf{SeqDT (Proposed)} & 0.2513 & 0.6900 & 0.3071 & 0.2473 & 0.4049 & 0.8080 & 0.2288 & 10.46 & 0.368 \\
+GRU & 0.2636 & 0.7008 & 0.3208 & 0.2730 & 0.3890 & 0.8269 & 0.2241 & 238.80 & 94.943 \\
+LSTM & 0.2633 & 0.7021 & 0.3189 & 0.2671 & 0.3956 & 0.8224 & 0.2229 & 331.42 & 57.485 \\
+Transformer & 0.2621 & 0.7009 & 0.3221 & 0.2826 & 0.3744 & 0.8344 & 0.2128 & 669.20 & 166.193 \\
+\textbf{EASP-Net (Proposed)} & 0.2618 & \textbf{0.7131} & \textbf{0.3296} & 0.2829 & 0.3949 & 0.8312 & 0.2298 & 382.16 & 54.877 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{pr_curves.png}
+    \caption{Precision recall curves for model trained on base rate 10.51\% model evaluated on \texttt{test\_clean} dataset ($N = 320{,}000$).}
+    \label{fig:pr_curves}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{roc_curves.png}
+    \caption{ROC curves of the models evaluated on \texttt{test\_clean}. EASP-Net achieves maximum ROC-AUC of 0.7131.}
+    \label{fig:roc_curves}
+\end{minipage}
+\end{figure*}
+
+\subsection{Early Prediction Trajectory (20\% to 80\% completion)}
+80,000 samples are evaluated per completion stage (Table~\ref{tab:early_trajectory}, Figure~\ref{fig:early_curves}). At 20\% completion stage, LightGBM model scores prediction F1 score 0.1525 (PR-AUC 0.1647 with 95\% confidence interval of [0.1595, 0.1709]). EASP-Net scores, at 20\% completion stage, prediction PR-AUC 0.1764 (95\% confidence interval [0.1702, 0.1819]). At each completion stage, prediction F1 scores of EASP-Net are 0.1958, 0.3028, 0.3657 and 0.3976 respectively. PR-AUC of EASP-Net at 20\% completion differs significantly from LightGBM with $\Delta = +0.01157$, from GRU with $+0.01008$ and from Transformer with $+0.00834$ ($p < 0.001$ in each case, Table~\ref{tab:paired_tests}). For 60--80\% completion stages, LightGBM scored 0.3412 compared to 0.3233 for EASP-Net. Both models are recommended to be implemented in the system.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{PR-AUC and F1 Score of the Early Prediction Model Trained for 20\% to 80\% Prefix Length Stages ($N=80{,}000$ Prefixes per Stage)}
+\label{tab:early_trajectory}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{20\% PR-AUC (F1)} & \textbf{40\% PR-AUC (F1)} & \textbf{60\% PR-AUC (F1)} & \textbf{80\% PR-AUC (F1)} \\
+\midrule
+Logistic Regression & 0.1566 (0.1130) & 0.2315 (0.2917) & 0.2846 (0.3624) & 0.3230 (0.3951) \\
+Decision Tree & 0.1532 (0.1923) & 0.2281 (0.2827) & 0.2824 (0.3359) & 0.3190 (0.3718) \\
+Random Forest & 0.1612 (0.1780) & 0.2408 (0.2953) & 0.2984 (0.3558) & 0.3388 (0.3947) \\
+XGBoost & 0.1651 (0.1648) & \textbf{0.2458} (0.2975) & 0.2990 (0.3564) & 0.3390 (0.3907) \\
+LightGBM & 0.1647 (0.1525) & 0.2445 (0.2973) & \textbf{0.3007} (0.3589) & \textbf{0.3412} (0.3913) \\
+SeqDT (Proposed) & 0.1524 (0.1892) & 0.2279 (0.2860) & 0.2824 (0.3399) & 0.3186 (0.3781) \\
+GRU & 0.1664 (0.1800) & 0.2398 (0.2978) & 0.2951 (0.3558) & 0.3339 (0.3878) \\
+LSTM & 0.1674 (0.1828) & 0.2395 (0.2947) & 0.2951 (0.3536) & 0.3325 (0.3839) \\
+Transformer & 0.1682 (0.1775) & 0.2379 (0.2941) & 0.2923 (0.3604) & 0.3297 (0.3942) \\
+\textbf{EASP-Net (Proposed)} & \textbf{0.1764 (0.1958)} & 0.2411 (\textbf{0.3028}) & 0.2928 (\textbf{0.3657}) & 0.3233 (\textbf{0.3976}) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{confusion_matrices_top4.png}
+    \caption{Confusion matrix on calibrated predictions of \texttt{test\_clean} on top 4 architectures.}
+    \label{fig:confusion_matrices}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{early_prediction_curves.png}
+    \caption{Prediction trajectories of 20\%--80\% stages comparing proposed model EASP-Net's early performance with GBDT's late precision.}
+    \label{fig:early_curves}
+\end{minipage}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Paired Bootstrap 95\% Significance and Exact McNemar Disagreement Tests on \texttt{test\_clean}}
+\label{tab:paired_tests}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Paired Comparison} & \textbf{$\Delta$PR-AUC ($p$)} & \textbf{$\Delta$ROC-AUC ($p$)} & \textbf{$\Delta$F1 ($p$)} & \textbf{McNemar $n_{10}/n_{01}$ ($p$)} \\
+\midrule
+EASP-Net vs.\ LightGBM (Overall) & $-0.00700$ ($p<0.001$) & $+0.00541$ ($p<0.001$) & $+0.00716$ ($p<0.001$) & $9699/8946$ ($p<0.001$) \\
+\textbf{EASP-Net vs.\ LightGBM (20\%)} & $\mathbf{+0.01157}$ ($p<0.001$) & $\mathbf{+0.02265}$ ($p<0.001$) & $\mathbf{+0.04274}$ ($p<0.001$) & $2094/3383$ ($p<0.001$) \\
+EASP-Net vs.\ GRU (Overall) & $-0.00181$ ($p=0.10$) & $+0.01229$ ($p<0.001$) & $+0.00892$ ($p<0.001$) & $10195/8824$ ($p<0.001$) \\
+EASP-Net vs.\ GRU (20\%) & $+0.01008$ ($p<0.001$) & $+0.01926$ ($p<0.001$) & $+0.01521$ ($p<0.001$) & $2345/2285$ ($p=0.386$) \\
+EASP-Net vs.\ Transformer (20\%) & $+0.00834$ ($p<0.001$) & $+0.01769$ ($p<0.001$) & $+0.01769$ ($p<0.001$) & $2206/2363$ ($p=0.021$) \\
+SeqDT vs.\ Decision Tree (Overall) & $-0.00011$ ($p=0.733$) & $-0.00204$ ($p<0.001$) & $+0.00276$ ($p<0.001$) & $6159/3259$ ($p<0.001$) \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,41 @@
+\section{Explainable AI Audit: Consistency \& Faithfulness}
+
+We used TreeSHAP (LightGBM, XGBoost, SeqDT), inspected model activations, analyzed sensitivity to input modifications and generated counterfactuals (Figs.~\ref{fig:shap_lgb}--\ref{fig:local_exp}). Based on this, we can make the following four observations.
+\begin{enumerate}
+    \item \textbf{Feature Importance (mean $|\text{SHAP}|$ values for LightGBM, Fig.~\ref{fig:shap_lgb}):} \texttt{hour\_sin}: 0.18160, \texttt{hour\_cos}: 0.05971, \texttt{std\_nonzero\_price}: 0.16794, \texttt{category\_entropy}: 0.11003, \texttt{missing\_brand\_ratio}: 0.07352, \texttt{last\_prod\_repeat\_count}: 0.06743, \texttt{max\_product\_repeat\_count}: 0.05432, \texttt{n\_carts}: 0.04690, \texttt{cart\_decay\_300s}: 0.04266, and \texttt{prefix\_duration\_sec}: 0.04465.
+    \item \textbf{Feature Ranking Stability:} Globally computed average $|\text{SHAP}|$ values for LightGBM, XGBoost and SeqDT correlate with rank correlation 0.9159 and 0.7271 (Fig.~\ref{fig:shap_seqdt}). When rankings were computed using 20\% and 80\% random samples they correlated with value of 0.9462.
+    \item \textbf{Variation in Activation Gating Function (Fig.~\ref{fig:easp_gate}):} With increase in completion of a sequence from 20\% to 80\% the gating function of EASP-Net model increases the emphasis given to features from tabular values. Values of gating sequence for tabular feature: 0.4761, 0.5183. Feature sequence gating values: 0.5239, 0.5017, 0.4937, 0.4817
+    \item \textbf{Attention vs Perturbation Gap (Fig.~\ref{fig:local_exp}):} As seen in~\cite{P22,P35}, average attention weights, denoted as $\alpha_t$, showed a minor correlation with prediction score drops ($n = 120$, $\rho = 0.282$). This means predictions made by the model have some sensitivity to sequence variability. Prediction score for transitioning from product view to add to cart changed from 0.463 to 0.832 for session \texttt{353600697\_6}. For session \texttt{512876729\_2} the prediction score changed from 0.567 to 0.824. Hence, attention weights vary similarly to prediction scores for these transitions.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{global_shap_lightgbm.png}
+    \caption{Mean overall ranking of SHAP values of causal features of LightGBM.}
+    \label{fig:shap_lgb}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{global_shap_seqdt.png}
+    \caption{Global mean $|\text{SHAP}|$ values ranking of features of SeqDT.}
+    \label{fig:shap_seqdt}
+\end{minipage}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=3.4cm,keepaspectratio]{easp_gate_by_completion.png}
+    \caption{Values of fusion gate for sequence lengths 20\% to 80\%.}
+    \label{fig:easp_gate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=3.4cm,keepaspectratio]{local_explanation_example.png}
+    \caption{Changes in predicted purchase probability when the event is removed, in comparison to average attention weight $\alpha_t$.}
+    \label{fig:local_exp}
+\end{minipage}
+\end{figure*}

@@ -1,0 +1,15 @@
+\begin{abstract}
+Predicting what products users are planning to buy on an e-commerce website during a session allows websites to provide timely product recommendations. Clickstream based models suffer from the issue of class imbalance, where the total number of user sessions resulting in a purchase is significantly lower than user sessions on other products. Moreover, these models lack interpretability since they generate predictions based on very short event sequences.
+
+In this work we propose `SeqViVisionX' to predict purchase intentions of online shoppers using sequential clickstream data corresponding to 20\%, 40\%, 60\% and 80\% user activity within a 24 hour period. To test the models, we first collected 109,950,743 clickstream events (5,316,649 users) from the REES46 OpenCDP.
+
+Among those events, we removed 130,739 duplicate clicks and 1,609,572 clicks from 1,191 bot accounts. User sessions lasting more than a day (18,656,561 click stream events in total) were broken down to sessions lasting 30 minutes.
+
+We also deleted the click stream data recorded during the 37 hour downtime of the website between Nov 14--16, 2019. This is because models can then be evaluated against the validation data. Along with 8 sequence and tabular models, we also evaluate SeqDT (a interpretable sequence model based on prefix trees) and EASP-Net (interpretable neural model with dynamic causal GRU attention with behavioural residual connections and adaptive gating corresponding to prefix length, with a differentiable tree prediction head). Out of 320,000 sequence prefixes with 10.51\% positive instances, the best F1-score with ROC-AUC value of 0.7131 was obtained using EASP-Net as 0.3296. For the first 20\% prefixes, LightGBM model had a PR-AUC value of 0.1647, and EASP-Net model had a PR-AUC value of 0.1764 ($p < 0.001$).
+
+PR-AUC for sequence prefixes from 60 to 80\% of LightGBM is 0.2688 and was the best in this case. Adaptive gating improved the value of margin more than tree routing, which reduced margin from 0.2757 to 0.2379. Explanations from each model based on Tree SHAP was identical (mean correlation 0.9159, stage-wise mean correlation 0.9462). The explanation of models is valid since correlation value between variance of features and values of attention was 0.282.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Early purchase prediction, clickstream sequence classification, explainable AI, TreeSHAP, hybrid neural decision trees, data leakage prevention, e-commerce analytics.
+\end{IEEEkeywords}
